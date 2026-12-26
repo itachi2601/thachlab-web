@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguồn điện · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Nguồn điện (L11 Bài 24) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Bản thử, chưa chạy lớp ảo.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Không có thí nghiệm thật bắt buộc.</b> Ba thí nghiệm của bài (tụ – pin, đo $U$ theo $I$, nối tắt pin) dùng clip dựng lại. Nếu có sẵn: một pin tiểu, vôn kế, hộp điện trở để cho lớp thấy vôn kế ở hai cực pin tụt khi mắc tải. <b>Không nối tắt ắc quy, pin lithium</b> trước lớp.</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net) và 3 clip. Mở trước khi vào lớp; ở mỗi màn clip bấm ▶ rồi ↺ để máy tải sẵn.</li>
+  <li>Cuối tiết làm <b>đề 1219 "Kiểm tra nhanh — Bài 24. Nguồn điện"</b> (20 câu, 15 phút, mục 210) trên điện thoại: màn m6b có mã QR (đã giải mã lại, ra đúng <code>thachlab.id.vn/kiem-tra/lam/?id=1219&amp;item=210</code>) và số đề để gõ tay ở trang Quét mã. Hỏi trước lớp có đủ điện thoại + mạng; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li><b>PhET "Bộ lắp ráp mạch điện: DC"</b> (dự phòng d2, bấm G mới thấy, chỉ khi dư giờ): màn <b>Lab</b>, mở <b>Cao cấp</b> để có thanh Điện trở trong; dựng sẵn pin 9 V – điện trở 10 Ω – vôn kế ở hai cực pin.</li>
+  <li><b>Chiếu tivi 50 inch:</b> 28 màn chính, thêm màn về nhà và 2 màn dự phòng; mỗi màn một ý, ≤ 30 chữ (không kể khung đề, phương án, đáp án). Trên tivi đầu màn chỉ có mã trang/ô Tập; <b>phím G</b> hiện thêm "bước · phút" và màn dự phòng, tắt G trước khi chiếu. Chữ thường = 5,2% chiều cao màn (khoảng 3,2 cm trên tivi 50"). Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ cần ghi vào dòng Ghi chú của Tập; góc phải màn ghi trang và dòng Ghi chú. Ở màn có nút "Mở: chữ cần ghi", chữ đó ẩn tới khi bấm: cho lớp nghĩ 20–30 giây rồi mới mở.</li>
+  <li><b>Ba clip</b> (m2c, m4b trong luồng; d1 dự phòng; cần mạng) gần vuông, có giọng đọc và phụ đề dưới hình (mở tiếng tivi); bỏ phần mở đầu (câu dự đoán của clip), mỗi clip tự dừng ở các mốc dưới đây. <b>Enter</b> (Space, bấm clip, nút ▶) = phát tiếp; ↺ xem lại đoạn; lần dừng cuối Enter sang màn sau. Số liệu trong clip là <b>số liệu mô phỏng</b>, nói rõ với lớp.
+    <ul>
+      <li>Màn m2c tụ – pin (16,1 → 57,2 s): ① 60 s: tụ 1,48 V, pin 2,98 V (bảng trong clip tới 100 s: tụ 0,99 V) → hỏi miệng "5 phút sau tụ còn bao nhiêu?"; ② 5 phút: tụ 0,13 V → lớp ghi "Rút ra" vào Ghi chú 1 <i>trước</i> khi phát tiếp; cuối: clip vẽ đồ thị và nêu kết luận.</li>
+      <li>Màn m4b đo $U$ theo $I$ (13,95 → 35,3 s): ① K mở: 1,50 V → "đóng K, giảm R, vôn kế thế nào?" (nói, chưa ghi); cuối: bảng đủ 5 hàng $R$, $I$, $U$. Clip dừng trước phần đồ thị và giải thích hao trong pin, để lớp tự tính ở màn m4c.</li>
+      <li>Màn d1 nối tắt (12,7 → 54,0 s): ① pin mới 5,0 A → khớp số vừa tính ở màn m5b, ghi "cỡ … A" vào Ghi chú 5, hỏi "pin đã dùng lớn hay nhỏ hơn?"; ② pin đã dùng 1,5 A → tính $r$; cuối: clip giải thích điện trở trong, cảnh báo ắc quy, pin lithium; màn hiện $r=0{,}3$ Ω và $1{,}0$ Ω.</li>
+    </ul></li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời của Tập in</small></h2>
+<table>
+<thead><tr><th>Bước</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>m3d</td><td>Câu 1 (tr.30): <b>D</b></td></tr>
+<tr><td>7</td><td>cau2</td><td>Câu 2 (tr.30): <b>B</b></td></tr>
+<tr><td>7</td><td>cau3</td><td>Câu 3 (tr.30): <b>B</b></td></tr>
+<tr><td>7</td><td>m5d</td><td>Câu 4 (tr.30): <b>A</b></td></tr>
+<tr><td>7</td><td>tap1</td><td>Câu 5 (tr.31): <b>D</b> · Câu 6 (tr.31): <b>C</b>, còn giờ thì làm</td></tr>
+<tr><td>9</td><td>m9</td><td>Dạng 2 · Tự làm (tr.38): <b>7,3</b> V, bài tự làm</td></tr>
+</tbody>
+</table>
+<p class="nho">Câu 1–4 đứng sau dòng Ghi chú mà nó hỏi. Câu 5, 6 hỏi $U$ hai cực (Ghi chú 4, 5) nên chiếu sau Câu 4, trước ghép nguồn, dù Tập in ở tr.31.</p>
+
+<h2>Trình tự 11 bước theo Tập <small>bản 24/12/2026</small></h2>
+<table>
+<thead><tr><th>Bước</th><th>Màn</th><th>Phút</th><th>Ô trong Tập</th></tr></thead>
+<tbody>
+<tr><td>1 · Nhắc Bài 23</td><td>nb</td><td>0–1</td><td>không ghi</td></tr>
+<tr><td>2 · Câu hỏi mở: đèn pha</td><td>m1a, m1b</td><td>1–3</td><td>tr.29 · Dự đoán</td></tr>
+<tr><td>3 · Hiện tượng: tụ và pin</td><td>m2c</td><td>3–5</td><td>tr.29 · Ghi chú 1</td></tr>
+<tr><td>4–5 · Nguồn điện</td><td>m2b, m2a</td><td>5–8</td><td>tr.29 · Ghi chú 1</td></tr>
+<tr><td>5, 4 · Lực lạ, suất điện động</td><td>m3a, m3b, m3c</td><td>8–12</td><td>tr.29 · Ghi chú 2 → 3</td></tr>
+<tr><td>7 · Câu 1, 2</td><td>m3d, cau2</td><td>12–13</td><td>tr.30 · Câu 1, 2</td></tr>
+<tr><td>5–6 · Điện trở trong, $U=\mathcal E-Ir$</td><td>m4a, m4b, m4c, m4d</td><td>13–18</td><td>tr.30 · Ghi chú 4</td></tr>
+<tr><td>7 · Câu 3</td><td>cau3</td><td>18–19</td><td>tr.30 · Câu 3</td></tr>
+<tr><td>5–6 · Ohm toàn mạch, đoản mạch</td><td>m5a, m5b</td><td>19–21</td><td>tr.30 · Ghi chú 5</td></tr>
+<tr><td>7 · Câu 4 (Câu 5, 6)</td><td>m5d, tap1</td><td>21–22</td><td>tr.30 · Câu 4, tr.31 · Câu 5, 6</td></tr>
+<tr><td>5 · Ghép nguồn</td><td>m6a</td><td>22–24</td><td>tr.31 · Ghi chú 6</td></tr>
+<tr><td>8 · Bài mẫu</td><td>m8a, m8b</td><td>24–26</td><td>tr.34–35 · ô 34·4</td></tr>
+<tr><td>9 · Học sinh tự làm</td><td>m9</td><td>26–28</td><td>tr.38 · Dạng 2 · Tự làm</td></tr>
+<tr><td>10 · Khép bài: đèn pha + tóm tắt</td><td>m6ct, m14</td><td>28–30</td><td>tr.29 · Dự đoán, tr.31 · Ghi chép thêm</td></tr>
+<tr><td>11 · Đề 1219 + về nhà</td><td>m6b, m6c</td><td>30–45</td><td>điểm trên web</td></tr>
+</tbody>
+</table>
+<p class="nho">m0 là màn tên bài. So với bản trước: clip tụ – pin lên trước định nghĩa; thêm màn nhắc bài cũ, bài mẫu ô 34·4, bài tự làm và tóm tắt. Clip nối tắt (d1) và PhET (d2) nằm ở màn dự phòng: số đo nối tắt đã đưa vào màn m5b. Hai clip giữ trong luồng vì mỗi clip dạy một ý (m2c: nguồn phải duy trì được hiệu điện thế; m4b: $U$ tụt khi $I$ tăng).</p>
+
+<h2>1–2 · Nhắc Bài 23, câu hỏi mở <small>phút 0–3 · tr.29 · Dự đoán</small></h2>
+<ul>
+  <li>Màn nb: hỏi miệng, mở. Nối: "hôm nay tìm xem cái gì giữ được $U$ đó".</li>
+  <li><span class="k">Gợi mở:</span> "Sáng sớm đề xe, ai để ý đèn pha lúc bấm đề?" Màn m1a: hình đèn pha và mô tơ đề cùng mắc vào hai cực ắc quy (y hình Tập).</li>
+  <li>Màn m1b: khoanh vào Tập, đánh dấu chắc/không chắc, viết "Vì sao". Không mở đáp án: ghi tỉ lệ biểu quyết lên góc bảng, hẹn cuối giờ tính được hai cực ắc quy tụt bao nhiêu vôn (màn m6ct).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A (nút đề "chia điện"): đèn vẫn nối thẳng hai cực, chỉ hiệu điện thế hai cực đổi. Chọn D: dây chưa kịp nóng trong một giây.</div>
+
+<h2>3 · Hiện tượng: tụ và pin <small>phút 3–5 · tr.29 · Ghi chú 1</small></h2>
+<ul>
+  <li>Màn m2c: trước khi phát, hỏi "cùng một điện trở, vôn kế bên tụ hay bên pin tụt?", cho giơ tay. Lớp ghi số hai vôn kế (60 s và 300 s) vào Ghi chú 1.</li>
+  <li>Ở lần dừng ② lớp viết "Rút ra" rồi mới cho clip chạy kết luận. Chưa định nghĩa nguồn điện ở màn này.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ "có hiệu điện thế là nguồn" nên tụ cũng là nguồn.</div>
+
+<h2>4–5 · Nguồn điện <small>phút 5–8 · tr.29 · Ghi chú 1</small></h2>
+<ul>
+  <li>Màn m2b: đọc định nghĩa; nói thêm "duy trì = giữ cho hiệu điện thế không về 0 dù dòng vẫn chạy". Gọi 3 em kể nguồn điện.</li>
+  <li>Màn m2a: hỏi từng dòng ("electron đi đâu sang đâu? dòng điện thế nào? một lát sau?"), bấm "Mở: chữ cần ghi", lớp chép vào Ghi chú 1. Câu hỏi nhỏ đầu màn trả lời bằng chữ <i>duy trì</i>.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> lẫn chiều electron (B → A) với chiều dòng điện (A → B).</div>
+
+<h2>5, 4 · Lực lạ, suất điện động <small>phút 8–12 · tr.29 · Ghi chú 2, 3</small></h2>
+<ul>
+  <li>Màn m3a: hỏi "điện tích dương trong nguồn phải đi từ cực nào sang cực nào? lực điện đẩy nó về đâu?" rồi mở. Ví như bơm nước: nước tự chảy xuống, muốn lên bể cao phải có bơm.</li>
+  <li>Màn m3b: lực lạ trong pin, máy phát; vòng kín. Đây cũng là Bẫy 2 ở ô 34·3: trong nguồn dòng đi từ (−) lên (+).</li>
+  <li>Màn m3c: lớp chép khả năng thực hiện công, $\mathcal E=A/q$, V, J, lực lạ, điện tích dương dịch chuyển.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ lực điện đưa điện tích từ (−) sang (+).</div>
+
+<h2>7 · Câu 1, 2 <small>phút 12–13 · tr.30</small></h2>
+<ul>
+  <li>Màn m3d (Câu 1): 30 giây, biểu quyết rồi mở. Màn cau2 (Câu 2): tương tự.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đọc "1,5 V" là hiệu điện thế hai cực lúc dùng, hoặc "1,5 C mỗi giây".</div>
+
+<h2>5–6 · Điện trở trong, $U=\mathcal E-Ir$ <small>phút 13–18 · tr.30 · Ghi chú 4</small></h2>
+<ul>
+  <li>Màn m4a: hai ý đầu của Ghi chú 4 (cản trở là va chạm với vật chất của nguồn; hở mạch $U=\mathcal E$). Câu "mạch kín $U$ so với $\mathcal E$" cho lớp đoán, chưa trả lời: clip m4b đo, màn m4d chốt $U&lt;\mathcal E$ để ghi vào Tập.</li>
+  <li>Màn m4b: clip đo $U$ theo $I$ (mốc ở mục chuẩn bị). Lớp nói trước "giảm $R$ thì vôn kế thế nào".</li>
+  <li><span class="k">Màn m4c chia dãy:</span> dãy trái tính hàng 14, 9; dãy giữa hàng 4; dãy phải hàng 2 và 1,5 (1 phút); gọi đọc số, "Mở: số", mọi hàng ra $1{,}0$ Ω, rồi "Mở: rút ra".</li>
+  <li>Màn m4d: đồ thị của bài web ($\mathcal E=1{,}50$ V, đoản mạch $1{,}5$ A). Kẻ đường thẳng qua 5 điểm ở hình Tập: về nhà.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> lấy $U/I$ (ra $R$ = 14, 9, …) thay vì $(\mathcal E-U)/I$; cho rằng $U$ luôn bằng số ghi trên vỏ pin (Bẫy 1). "Độ dốc bằng $r$" (thiếu dấu trừ): chấp nhận nếu em nói được "đường đi xuống".</div>
+
+<h2>7 · Câu 3 <small>phút 18–19 · tr.30</small></h2>
+<ul>
+  <li>Màn cau3: 30 giây, biểu quyết rồi mở. Hỏi thêm "14 Ω ở phương án D là gì?" (điện trở mạch ngoài).</li>
+</ul>
+
+<h2>5–6 · Ohm toàn mạch, đoản mạch <small>phút 19–21 · tr.30 · Ghi chú 5</small></h2>
+<ul>
+  <li>Màn m5a: "công nguồn đi đâu?", "Mở: nhiệt", chia hai vế cho $It$, "Mở: công thức".</li>
+  <li>Màn m5b: lớp tự tính 2 dòng đoản mạch rồi "Mở: số". "Mở: số đo mô phỏng": nối tắt pin tiểu (như clip d1); $r$ tương ứng $0{,}3$ Ω và $1{,}0$ Ω, hỏi miệng cho lớp tính. Lớp ghi "dây nóng lên" và "$r$ càng nhỏ càng nguy hiểm" vào Ghi chú 5. Dư giờ: bấm G, chiếu clip d1; khi đó đừng bấm "Mở: số đo mô phỏng" trước, vì clip hỏi lớp đoán dòng của pin đã dùng.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nhầm dòng đoản mạch với dòng định mức; nghĩ pin đã dùng yếu vì $\mathcal E$ giảm (hai pin cùng 1,5 V khi hở mạch, chỉ $r$ khác).</div>
+
+<h2>7 · Câu 4, 5, 6 <small>phút 21–22 · tr.30, tr.31</small></h2>
+<ul>
+  <li>Màn m5d (Câu 4): tự làm 30 giây; mở lời giải, nhấn "kiểm bằng hai cách".</li>
+  <li>Màn tap1 (Câu 5, 6): còn giờ thì làm 1–2 phút, hết giờ thì về nhà.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> quên cộng $r$ ($2{,}4$ A); Câu 6 chọn A (lấy $\mathcal E$).</div>
+
+<h2>5 · Ghép nguồn <small>phút 22–24 · tr.31 · Ghi chú 6</small></h2>
+<ul>
+  <li>Màn m6a: trên lớp làm nối tiếp, song song và 6 pin; xung đối, $n$ dãy × $m$ nguồn để về nhà. "Mở: bảng", lớp chép; rồi tự tính 6 pin của hình, "Mở: 6 pin" ($4{,}5$ V; $0{,}9$ Ω).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> song song cũng cộng $\mathcal E$; quên chia $r$ cho số dãy.</div>
+
+<h2>8 · Bài mẫu <small>phút 24–26 · tr.34–35 · ô 34·4</small></h2>
+<ul>
+  <li>Dặn gấp Tập (lời giải in sẵn ở tr.35). Màn m8a: đọc đề thành tiếng, hỏi "phải tìm đại lượng nào trước?", "Mở: bảng đọc đề".</li>
+  <li>Màn m8b: mở a), b) nhanh, nhấn kiểm $U$ bằng hai cách vì bài tự làm hỏi đúng bước này; c), d) cho lớp nói miệng rồi mở.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> dùng $U=\mathcal E$ ở câu b; quên $r$ khi thay $R'$.</div>
+
+<h2>9 · Học sinh tự làm <small>phút 26–28 · tr.38 · Dạng 2 · Tự làm</small></h2>
+<ul>
+  <li>Cùng dạng câu a, b của bài mẫu, đổi số (9,0 V; 1,2 Ω; 5,0 Ω). 2 phút làm một mình, ghi ô Đáp số tr.38, <b>không</b> mở đáp án. $I=9{,}0/6{,}2$, giữ nguyên số trong máy rồi nhân $5{,}0$: $U=7{,}26$, làm tròn <b>7,3</b> V.</li>
+  <li>Tỉ lệ đúng câu này là số đo chính của tiết. Không bỏ bước này khi thiếu giờ.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> ghi $9{,}0$ (coi $U=\mathcal E$); ghi $1{,}7$ (tính $Ir$); ghi $1{,}5$ (dừng ở $I$); làm tròn $I=1{,}5$ rồi nhân ra $7{,}5$.</div>
+
+<h2>10 · Khép bài <small>phút 28–30 · tr.29 · Dự đoán → tr.31 · Ghi chép thêm</small></h2>
+<ul>
+  <li>Màn m6ct: ắc quy $r=0{,}05$ Ω, đề $60$ A, lớp tính rồi mở ($U=9{,}6$ V, đáp án C). Lật tr.29 ghi đáp án cạnh dòng Dự đoán, đúng/sai; đối chiếu Bẫy 1 ở ô 34·3. Đánh dấu Mục tiêu.</li>
+  <li>Màn m14: viết 3 điều dễ quên nhất vào Ghi chép thêm tr.31, <b>rồi</b> mới mở tóm tắt để tự sửa bằng bút khác màu.</li>
+</ul>
+
+<h2>11 · Đề 1219 + về nhà <small>phút 30–45</small></h2>
+<ul>
+  <li>Màn m6b: chiếu mã QR, cả lớp làm 15 phút, xem điểm trên web. Màn m6c: đọc "Về nhà theo Tập"; ô Đề BTVN ở tr.36. Dạng 2 Tự làm đã làm trên lớp; bài toán mẫu đã chữa.</li>
+</ul>
+
+<div class="sai"><b>Đề 1219 so với phần học trên lớp:</b> chưa đối chiếu được từng câu (không đọc DB). Xem đề trên web trước giờ: câu nào chạm phần về nhà (ghép xung đối, ghép hỗn hợp, Bẫy 3 pin cũ) thì nhắc trước 1 câu ở màn m6a.</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu, số liệu khác mọi câu đã chữa</small></h2>
+<ol>
+<li>Pin có $\mathcal E=1{,}5$ V. Lực lạ làm công $6{,}0$ J. Điện tích dương đã dịch chuyển qua nguồn: A. $9{,}0$ C · B. $4{,}0$ C · C. $0{,}25$ C · D. $7{,}5$ C</li>
+<li>Nguồn $\mathcal E=8{,}0$ V, $r=1{,}0$ Ω nối với $R=3{,}0$ Ω. Cường độ dòng điện: A. $2{,}7$ A · B. $8{,}0$ A · C. $4{,}0$ A · D. $2{,}0$ A</li>
+<li>Cũng mạch Câu 2. Hiệu điện thế hai cực nguồn: A. $8{,}0$ V · B. $2{,}0$ V · C. $6{,}0$ V · D. $10$ V</li>
+<li>Vôn kế lí tưởng ở hai cực nguồn chỉ $6{,}0$ V khi hở mạch, chỉ $5{,}0$ V khi nối hai cực với $R=5{,}0$ Ω. Điện trở trong: A. $1{,}0$ Ω · B. $5{,}0$ Ω · C. $0{,}20$ Ω · D. $6{,}0$ Ω</li>
+<li>4 pin giống nhau ($2{,}0$ V; $0{,}5$ Ω) ghép 2 dãy, mỗi dãy 2 pin nối tiếp. Bộ nguồn có: A. $8{,}0$ V; $2{,}0$ Ω · B. $4{,}0$ V; $1{,}0$ Ω · C. $4{,}0$ V; $0{,}5$ Ω · D. $2{,}0$ V; $0{,}125$ Ω</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>B</td><td>$q=A/\mathcal E=6{,}0/1{,}5=4{,}0$ C</td><td>A: nhân · C: chia ngược · D: cộng</td></tr>
+<tr><td>2</td><td>D</td><td>$I=8{,}0/(3{,}0+1{,}0)=2{,}0$ A</td><td>A: quên $r$ · B: dòng đoản mạch $\mathcal E/r$ · C: lấy $R-r$</td></tr>
+<tr><td>3</td><td>C</td><td>$U=IR=2{,}0\cdot3{,}0=6{,}0$ V $=8{,}0-2{,}0\cdot1{,}0$</td><td>A: lấy $\mathcal E$ · B: lấy $Ir$ · D: cộng $Ir$ vào $\mathcal E$</td></tr>
+<tr><td>4</td><td>A</td><td>$I=5{,}0/5{,}0=1{,}0$ A; $r=(6{,}0-5{,}0)/1{,}0=1{,}0$ Ω</td><td>B: $U/I$ là $R$ · C: $(\mathcal E-U)/R$ · D: $\mathcal E/I$</td></tr>
+<tr><td>5</td><td>C</td><td>$\mathcal E_b=2\cdot2{,}0=4{,}0$ V; $r_b=2\cdot0{,}5/2=0{,}5$ Ω</td><td>A: nối tiếp cả 4 · B: quên chia số dãy · D: song song cả 4</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: bỏ màn tap1; ở màn m6a chỉ làm dòng 6 pin; bài mẫu chỉ làm a), b). Không cắt màn m9 và giờ làm đề 1219.</li>
+  <li>Dư: bấm G chiếu clip nối tắt (d1) hoặc PhET (d2); hoặc thử thách ⭐⭐⭐ tr.36 (ắc quy 12,6 V, đề 60 A, $U\ge9{,}0$ V → $r\le0{,}060$ Ω).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình (đồ thị $U$–$I$, hình ghép 6 pin) có đọc được không.</li>
+  <li>Tỉ lệ đoán đúng (C) đầu giờ; tỉ lệ đúng lần đầu ở Câu 1–4; <b>tỉ lệ đúng bài tự làm ở m9</b>.</li>
+  <li>Màn m4c chia dãy: mất bao lâu; bao nhiêu em lấy $U/I$ thay vì $(\mathcal E-U)/I$.</li>
+  <li>Đề 1219: điểm trung bình lớp, câu sai nhiều nhất, số em chưa nộp kịp.</li>
+  <li>Bước nào vượt mốc phút (dự đoán: phút 13–21).</li>
+</ul>
+</body>
+</html>

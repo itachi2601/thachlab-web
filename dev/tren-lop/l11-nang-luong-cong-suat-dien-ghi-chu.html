@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Năng lượng điện và công suất điện · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Năng lượng điện và công suất điện (L11 Bài 25) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Lớp ảo 3 lượt chạy trên bản trước khi sắp 11 bước (thu-lop-ao/gop-y.md); bản 11 bước chưa chạy lại.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Chiếu tivi 50 inch:</b> 29 màn chính, thêm màn về nhà và 1 màn dự phòng; mỗi màn một ý, ≤ 30 chữ, mở toàn màn hình (F11 hoặc ⌃⌘F). Trên tivi đầu màn chỉ có mã trang/ô Tập; <b>phím G</b> hiện thêm "bước · phút" và màn dự phòng, tắt G trước khi chiếu. Cần mạng để tải công thức (KaTeX) và hai clip; mở trước giờ cho trình duyệt nhớ sẵn.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ cần ghi vào dòng Ghi chú của Tập; góc phải màn ghi trang và dòng Ghi chú. Tập in số trang thật của quyển: bài này là <b>tr.45–58</b>, dòng Ghi chú 1–6 ở <b>tr.45–46</b>. Đọc to: "chữ gạch chân là chữ ghi vào dòng Ghi chú".</li>
+  <li><b>Hai clip tự dựng</b> (có điểm dừng, Enter/Space/bấm video = phát tiếp): đèn xe máy 12 V – 21 W (màn m3c, 4 lần dừng), hai pin AA + hộp điện trở (màn m4c, 3 lần dừng). Giữ cả hai trong luồng vì dạy hai ý khác nhau (công suất theo nhãn; hiệu suất nguồn) và Ghi chú 3, Ghi chú 5 dựa vào số đo của từng clip. Clip gần vuông, có giọng đọc và phụ đề dưới hình: mở tiếng tivi. Không có PhET hợp bài.</li>
+  <li>Mang sẵn một hoá đơn tiền điện thật (hoặc ảnh) để chỉ dòng "kWh" ở màn m1 và m6ct.</li>
+  <li>Cuối tiết làm <b>đề 1220 (19 câu, 15 phút, mục 213)</b> trên điện thoại: màn m6b có mã QR (đã giải mã lại, mở đúng đề). Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời của Tập in</small></h2>
+<table>
+<thead><tr><th>Bước</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>m2d</td><td>Câu 1 (tr.45): <b>B</b></td></tr>
+<tr><td>7</td><td>m3e</td><td>Câu 2 (tr.46): <b>A</b></td></tr>
+<tr><td>7</td><td>cau3</td><td>Câu 3 (tr.46): <b>D</b></td></tr>
+<tr><td>7</td><td>m5e</td><td>Câu 4 (tr.47): <b>C</b></td></tr>
+<tr><td>7</td><td>cau5</td><td>Câu 5 (tr.47): <b>A</b></td></tr>
+<tr><td>9</td><td>m9</td><td>Dạng 3 · Tự làm (tr.53): <b>2,7 kJ</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Câu đứng ngay sau dòng Ghi chú mà nó hỏi. Màn m5b (chọn cầu chì A–C) và hai màn bẫy m5c, m5d không in trong Kiểm tra nhanh; nội dung nằm ở ô 50·1, 50·2.</p>
+
+<h2>Trình tự 11 bước theo Tập <small>bản 24/12/2026</small></h2>
+<table>
+<thead><tr><th>Bước</th><th>Màn</th><th>Phút</th><th>Ô trong Tập</th></tr></thead>
+<tbody>
+<tr><td>1 · Nhắc Bài 24</td><td>nb</td><td>0–1</td><td>không ghi</td></tr>
+<tr><td>2 · Câu hỏi mở: hoá đơn</td><td>m1</td><td>1–2</td><td>tr.45 · Dự đoán</td></tr>
+<tr><td>3 · Hiện tượng: công tơ tăng số</td><td>ht</td><td>2–3</td><td>xem, chưa ghi</td></tr>
+<tr><td>4–5, 7 · Năng lượng điện, kWh, Câu 1</td><td>m2a, m2b, m2c, m2d</td><td>3–7</td><td>tr.45 · Ghi chú 1, Câu 1</td></tr>
+<tr><td>4, 7 · Công suất điện, Câu 2</td><td>m3a, m3e</td><td>7–9</td><td>tr.45 · Ghi chú 2, tr.46 · Câu 2</td></tr>
+<tr><td>5–6 · Nhãn, đèn xe máy</td><td>m3b, m3c, m3d</td><td>9–13</td><td>tr.46 · Ghi chú 3</td></tr>
+<tr><td>4–7 · Công suất nguồn, hiệu suất, Câu 3</td><td>m4a, m4b, m4c, cau3, m4d</td><td>13–18</td><td>tr.46 · Ghi chú 4, 5, Câu 3</td></tr>
+<tr><td>5, 7 · Đoản mạch, cầu chì, Câu 4, 5, bẫy 1</td><td>m5a, m5b, m5e, cau5, m5c</td><td>18–21</td><td>tr.46 · Ghi chú 6, tr.47 · Câu 4, 5, tr.50 · ô 50·2</td></tr>
+<tr><td>8 · Bài mẫu: bộ sấy</td><td>m8a, m8b</td><td>21–25</td><td>tr.50 · ô 50·3</td></tr>
+<tr><td>9 · Học sinh tự làm</td><td>m9</td><td>25–27</td><td>tr.53 · Dạng 3 · Tự làm</td></tr>
+<tr><td>10 · Khép bài: hoá đơn + tóm tắt</td><td>m6ct, m14</td><td>27–30</td><td>tr.45 · Dự đoán, tr.47 · Ghi chép thêm</td></tr>
+<tr><td>11 · Kiểm tra lý thuyết, đề 1220</td><td>m6b, m6c</td><td>30–45</td><td>điểm trên web</td></tr>
+</tbody>
+</table>
+<p class="nho">So với bản trước: thêm màn nhắc Bài 24, màn hiện tượng công tơ trước khi có công thức, bài mẫu ô 50·3, bài tự làm, tóm tắt. Màn Trả bài bỏ (tóm tắt thay việc nhớ lại). Bẫy 2 chuyển sang dự phòng. Bài dày: 29 màn chính trong 30 phút, xem mục thiếu giờ.</p>
+
+<h2>1–2 · Nhắc Bài 24, câu hỏi mở <small>phút 0–2 · tr.45 · Dự đoán</small></h2>
+<ul>
+  <li>Màn nb: hỏi miệng, mở $U=\mathcal E-Ir$. Nói "hôm nay nhân hai vế với $I$" (dùng lại ở màn m4a).</li>
+  <li>Màn m0 nêu ba câu cuối giờ tự trả lời được.</li>
+  <li><span class="k">Gợi mở:</span> "Ai từng xem hoá đơn tiền điện? Nhà trả tiền cho cái gì: công suất, thời gian hay thứ khác?" Khoanh, đánh dấu chắc/không chắc, viết "Vì sao". Ghi tỉ lệ lên góc bảng, không mở đáp án, hẹn màn "Quay lại hoá đơn".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> A (100 số, quên nhân thời gian), B (1000, quên chia 1000), D (10, lấy số giờ).</div>
+
+<h2>3 · Hiện tượng: công tơ tăng số <small>phút 2–3</small></h2>
+<ul>
+  <li>Màn ht: số liệu là ví dụ đọc công tơ ở ô 48·1 (ấm 1800 W, 10 phút, 1234,5 lên 1234,8 kWh). Chỉ hỏi "công tơ đếm cái gì?", chưa đưa công thức. Số tính để tới màn m2c.</li>
+  <li>Clip "Hai ấm điện, hai công tơ" có trên trang bài và ở tr.51 của Tập (mã QR), không chiếu trong tiết này.</li>
+</ul>
+
+<h2>4–7 · Năng lượng điện, kWh <small>phút 3–7 · tr.45 · Ghi chú 1 → Câu 1</small></h2>
+<ul>
+  <li>Màn m2a: hỏi từng dòng rồi ghi. Nói thêm: bàn là (nhiệt), quạt (cơ), sạc pin (hoá), đèn LED (quang).</li>
+  <li>Màn m2b: công tơ đếm năng lượng (kWh), không đo công suất; 1 kWh là thiết bị 1 kW dùng 1 giờ.</li>
+  <li>Màn m2c: lớp tính 30 giây rồi mở. Công tơ đọc tới 0,1 kWh nên chỉ chắc tới $\pm0{,}1$.</li>
+  <li>Màn m2d = Câu 1: nhắc ghi thêm kWh ($0{,}22$ kWh).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đổi 15 phút ra giờ sai (0,15 h); lẫn kW (công suất) với kWh (năng lượng).</div>
+
+<h2>4–6 · Công suất, nhãn, đèn xe máy <small>phút 7–13 · tr.45 · Ghi chú 2 → tr.46 · Ghi chú 3</small></h2>
+<ul>
+  <li>Màn m3a: công suất là năng lượng điện tiêu thụ trong một giây (không in trên màn, đọc cho lớp ghi Ghi chú 2).</li>
+  <li>Màn m3e = Câu 2. Gợi ý: so 110 với 220 rồi bình phương.</li>
+  <li>Màn m3b: "định mức" là con số cho dùng đúng $U_{\text{đm}}$. Lớp tự tính $I_{\text{đm}}$ của đèn 100 W ($R$ đã có ở Câu 2), rồi $R$ đèn 60 W (đúng câu ở Ghi chú 3: $\approx807\ \Omega$). Nhớ: "U bình phương chia P ra R".</li>
+  <li><span class="k">Clip m3c:</span> lớp ghi $1{,}75$; $1{,}55$; $1{,}30$ A. Dừng ①: 12 V ra 21 W, đúng nhãn; đoán công suất ở 6 V (đáp án B). Dừng ②: tính $P$ ở 9 V, 6 V. Dừng ③: $13{,}95$; $7{,}8$ W, tính $R$.</li>
+  <li>Màn m3d: đèn mờ thì dây tóc nguội hơn nên $R$ nhỏ hơn; "coi $R$ không đổi" là gần đúng.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chia đôi $U$ thì chia đôi công suất (50 W); nghĩ "định mức" là giá trị tối đa.</div>
+
+<h2>4–7 · Công suất nguồn, hiệu suất <small>phút 13–18 · tr.46 · Ghi chú 4, 5 → Câu 3</small></h2>
+<ul>
+  <li>Màn m4a: nhân $U=\mathcal E-Ir$ với $I$. Nói thêm: sạc dự phòng ấm lên khi xả dòng lớn là do $I^2r$ toả ngay trong pin.</li>
+  <li>Màn m4b: $U\ne IR$ khi có quạt, động cơ, pin đang sạc, nên chỉ dùng $H=U/\mathcal E$.</li>
+  <li><span class="k">Clip m4c:</span> lớp tự tính $I=\mathcal E/(R+r)$ rồi $H=U/\mathcal E$: $50;\ 66{,}7;\ 80;\ 90\ \%$. Dừng ② biểu quyết A–D; clip chỉ cho số, đáp án Câu 3 mở ở màn cau3.</li>
+  <li>Màn cau3 = Câu 3 (khoanh vào Tập, cùng câu vừa biểu quyết trong clip); rồi màn m4d chốt bằng đồ thị.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> cho rằng $H$ càng cao càng tốt cho mọi mục đích (mạch ngoài nhận công suất lớn nhất khi $R=r$, lúc đó $H=50\ \%$).</div>
+
+<h2>5, 7 · Đoản mạch, cầu chì, bẫy <small>phút 18–21 · tr.46 · Ghi chú 6 → tr.47 · Câu 4, 5</small></h2>
+<ul>
+  <li>Màn m5a: hai cực nối thẳng, $R\to0$; chỗ chạm không đi qua cầu chì nên cầu chì không cứu được. Cầu chì chỉ ngắt khi đoản mạch xảy ra ở phần mạch sau nó. Màn m5b: aptomat cũng làm việc như cầu chì; ấm 1800 W cần khoảng 8,2 A, chọn 10 A.</li>
+  <li>Màn m5e = Câu 4 (Bẫy 3, "đèn công suất lớn luôn sáng hơn"): tính $R$ từng đèn trước; nối tiếp dùng $P=I^2R$, song song dùng $P=U^2/R$.</li>
+  <li>Màn cau5 = Câu 5. Màn m5c = Bẫy 1 kW và kWh.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn cầu chì 5 A (đứt ngay); nghĩ đèn công suất lớn luôn sáng hơn.</div>
+
+<h2>8 · Bài mẫu: nguồn nuôi bộ sấy <small>phút 21–25 · tr.50 · ô 50·3</small></h2>
+<ul>
+  <li>Dặn gấp phần lời giải (ô 50·3 in sẵn). Màn m8a: đọc đề, hỏi "tính gì trước?". Màn m8b: mở từng ý; sau b) kiểm $20+4{,}0=24$ W; ở d) đổi 10 phút ra 600 s.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> lấy $I=\mathcal E/R$ (quên $r$); lẫn công suất nguồn với công suất mạch ngoài; để 10 phút.</div>
+
+<h2>9 · Học sinh tự làm <small>phút 25–27 · tr.53 · Dạng 3 · Tự làm</small></h2>
+<ul>
+  <li>Cùng dạng bài mẫu (nguồn nối điện trở), đổi số và hỏi công của nguồn. 2 phút làm một mình ngay ô Đáp số tr.53, <b>không</b> mở màn. Kết quả 2,7 kJ. Đáp án phần tự làm in ngược ở cuối tr.55, dặn không lật.</li>
+  <li>Tỉ lệ đúng câu này là số đo chính của tiết. Không bỏ bước này khi thiếu giờ.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> ra 2,4 (lấy $UIt$, mạch ngoài); ra 0,045 kJ (để 5 phút thành 5 s); quên đổi J ra kJ (ghi 2700).</div>
+
+<h2>10 · Khép bài <small>phút 27–30 · tr.45 · Dự đoán → tr.47 · Ghi chép thêm</small></h2>
+<ul>
+  <li>Màn m6ct: hỏi lại câu đầu giờ, mở đáp án C. Lật tr.45 ghi đáp án, đúng/sai, đánh dấu Mục tiêu.</li>
+  <li>Màn m14: viết 3 điều dễ quên nhất, <b>rồi</b> mới mở tóm tắt để tự sửa bằng bút khác màu.</li>
+</ul>
+
+<h2>11 · Đề 1220 + về nhà <small>phút 30–45</small></h2>
+<ul>
+  <li>Chiếu mã QR, làm đề 1220 (19 câu, 15 phút), xem điểm trên web. Xem trước đề khi có mạng, soát câu chạm phần chưa học trên lớp (chưa đối chiếu từng câu).</li>
+  <li>Màn "Về nhà theo Tập": chụp lại.</li>
+</ul>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>4 câu, số liệu khác câu đã chữa</small></h2>
+<ol>
+<li>Bàn là 220 V, 2,0 A dùng 30 phút. Năng lượng tiêu thụ: A. $0{,}22$ kWh · B. $0{,}44$ kWh · C. $13{,}2$ kWh · D. $0{,}11$ kWh</li>
+<li>Đèn 6,0 V – 3,0 W. Điện trở (coi không đổi): A. $0{,}50\ \Omega$ · B. $12\ \Omega$ · C. $2{,}0\ \Omega$ · D. $18\ \Omega$</li>
+<li>Nguồn $\mathcal E=6{,}0$ V, $r=0{,}50\ \Omega$ nối với $R=2{,}5\ \Omega$. Công suất của nguồn: A. $10$ W · B. $2{,}0$ W · C. $12$ W · D. $14$ W</li>
+<li>Pin $\mathcal E=4{,}5$ V, $r=0{,}30\ \Omega$ bị nối tắt hai cực. Công suất toả nhiệt trong pin: A. $15$ W · B. $4{,}5$ W · C. $1{,}35$ W · D. $67{,}5$ W</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A</td><td>$A=UIt=220\cdot2{,}0\cdot0{,}5\ \mathrm h=220$ Wh $=0{,}22$ kWh</td><td>B: lấy 1 giờ · C: để 30 phút thành 30 h · D: quên nhân $I$</td></tr>
+<tr><td>2</td><td>B</td><td>$R=U^2/P=36/3{,}0=12\ \Omega$</td><td>A: lấy $P/U$ (ra dòng) · C: lấy $U/P$ · D: nhân $U\cdot P$</td></tr>
+<tr><td>3</td><td>C</td><td>$I=6{,}0/3{,}0=2{,}0$ A; $P_{ng}=\mathcal EI=12$ W</td><td>A: công suất mạch ngoài · B: $I^2r$ · D: cộng $I^2r$ hai lần</td></tr>
+<tr><td>4</td><td>D</td><td>$I=\mathcal E/r=15$ A; $P=I^2r=225\cdot0{,}30=67{,}5$ W</td><td>A: lấy số của $I$ · B: lấy $Ir$ · C: lấy $\mathcal E r$</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: màn m2c nói miệng; clip m3c chiếu tới dừng ② rồi sang m3d; bỏ màn m5c (Bẫy 1 về nhà), Câu 5 về nhà. Không cắt bước 9 và giờ làm đề 1220.</li>
+  <li>Dư: bấm G chiếu màn m5d (Bẫy 2: $18$ W và $16$ W); hoặc thử thách tr.51.</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; hình công tơ, nhãn đèn có rõ không.</li>
+  <li>Tỉ lệ đoán đúng (C) đầu giờ; tỉ lệ đúng lần đầu ở Câu 1–5; <b>tỉ lệ đúng bài tự làm tr.53</b>.</li>
+  <li>Đề 1220: điểm trung bình, câu sai nhiều nhất, số em chưa nộp kịp.</li>
+  <li>Bước nào vượt mốc phút (dự đoán: phút 9–18, hai clip).</li>
+</ul>
+
+</body>
+</html>

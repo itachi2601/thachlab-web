@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Năng lượng. Công cơ học · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Năng lượng. Công cơ học (L10 Bài 23) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Đã chạy lớp ảo 22/11 và sửa theo góp ý (xem <code>thu-lop-ao/gop-y.md</code>).</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Dụng cụ (không bắt buộc):</b> quả bóng tennis + thước dựng đứng (làm thật trước clip bóng nảy), một cặp giày/xe lăn để minh hoạ đẩy-buông nếu có. Không có thì hai clip đủ cho tiết này.</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net) và hai clip. Mở trước giờ để trình duyệt nhớ sẵn.</li>
+  <li>Cuối tiết làm <b>đề 1244 "Kiểm tra lý thuyết — Bài 23"</b> (20 câu, 15 phút, mục id 233) trên điện thoại: màn cuối có mã QR (đã giải mã lại, ra đúng <code>thachlab.id.vn/kiem-tra/lam/?id=1244&amp;item=233</code>) và số đề để gõ tay ở trang Quét mã. Thiếu điện thoại/mạng thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li><b>Điểm đề 1244 xem trên web</b> (Tập không có ô ghi điểm).</li>
+  <li><b>Chiếu tivi 50 inch:</b> 22 màn, mỗi màn một ý, một cột. Chữ thường = 5,2% chiều cao màn. Mở toàn màn hình (F11 hoặc ⌃⌘F). Hình trên màn là đúng hình trong Tập (nhãn từ 0,67 cỡ chữ thường trở lên; máy đo ≥ 0,75 ở các hình chính).</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ để ghi vào dòng Ghi chú trong Tập; góc phải màn ghi trang và dòng Ghi chú.</li>
+  <li><b>Hai clip</b> (bóng nảy ở màn 2c, mặt nghiêng ở màn 5a; cần mạng): clip bên trái, chữ to bên phải, tự dừng ở điểm có câu hỏi (clip bóng nảy dừng 3 lần: câu hỏi ở 13,5 s, đáp án ở 33,2 s, kết luận ở 48,2 s; clip mặt nghiêng dừng 3 lần: câu hỏi 12,4 s, bảng số 35,0 s, kết luận 51,9 s). <b>Enter</b> (hoặc Space, bấm clip, nút ▶) = phát tiếp; ↺ xem lại đoạn vừa chiếu; lần dừng cuối Enter sang màn sau. Clip bỏ phần "Bẫy" và "Chốt lại" của chính nó vì Tập đã có. Rời màn thì clip tự dừng. Clip mặt nghiêng có giọng đọc, phụ đề dưới hình: mở tiếng tivi. Mốc dừng đã đối chiếu với khung hình thật (không lộ đáp án trước biểu quyết); chưa chiếu trên máy lớp.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp (bút trình chiếu thường gửi PageDown/PageUp).</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+  <li>Các câu chiếu — in thẳng trên trang Ghi chú trên lớp của Tập, số Câu theo Tập (khác số bài web cũ). Thứ tự chiếu: bảng ngay dưới. Học sinh khoanh ngay tại câu, mở đáp án thì tự sửa. Màn câu hỏi chỉ ghi "Tự kiểm tra · Câu N", không báo trước là câu bẫy; Kiểm tra nhanh (ba bẫy) các em xem phần "Ba cái bẫy" (ô 6·2, tr.6) ở nhà, <b>không giải trước</b>.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời và đúng mạch của Tập in; bản 22/12/2026</small></h2>
+<table>
+<thead><tr><th>Điểm dừng</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>m2c</td><td>Câu 1 (tr.1): <b>B</b></td></tr>
+<tr><td>3</td><td>m4b</td><td>Câu 2 (tr.2): <b>D</b></td></tr>
+<tr><td>3</td><td>m4c</td><td>Câu 3 (tr.2): <b>A</b></td></tr>
+<tr><td>5</td><td>m5a</td><td>Câu 4 (tr.2): <b>C</b></td></tr>
+<tr><td>5</td><td>m5c</td><td>Câu 5 (tr.3): <b>C</b></td></tr>
+<tr><td>5</td><td>m5d</td><td>Câu 6 (tr.3): <b>B</b></td></tr>
+<tr><td>5</td><td>m5e</td><td>Câu 7 (tr.3): <b>D</b></td></tr>
+<tr><td>6</td><td>m6d</td><td>Câu 8 (tr.3): <b>A</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Câu đứng ngay sau dòng Ghi chú mà nó hỏi. Màn "làm trong Tập" gộp các câu còn lại: còn giờ thì làm, hết giờ thì bỏ qua, về nhà làm nốt. Cả bài 22 màn.</p>
+
+<h2>Đi theo Tập bài 23 <small>tóm tắt, chữ to: tr.1 → tr.2 → tr.3 (ghi chú trên lớp) · tr.4–7 tóm tắt đọc ở nhà</small></h2>
+<p class="nho">Câu hỏi in ngay trên trang Ghi chú trên lớp: không cần lật trang khác; viết lời giải Câu 2 (tr.2) rồi mới khoanh chữ cái. Thứ tự màn khớp thứ tự dòng Ghi chú trong Tập.</p>
+<table>
+<thead><tr><th>Điểm dừng</th><th>Phút</th><th>Chỗ ghi trong Tập</th><th>Ghi trên lớp</th></tr></thead>
+<tbody>
+<tr><td>1 · Dự đoán sân trường</td><td>0–2</td><td>tr.1 · Dự đoán</td><td>đọc Tập, ghi vào dòng Ghi chú tương ứng</td></tr>
+<tr><td>2 · Năng lượng + clip bóng nảy</td><td>2–7</td><td>tr.1 · Ghi chú 1</td><td>đọc Tập, ghi vào dòng Ghi chú tương ứng; khoanh Câu 1 (tr.1)</td></tr>
+<tr><td>3 · Công cơ học, dấu của công</td><td>7–12</td><td>tr.2 · Ghi chú 3 → tr.2 · Ghi chú 4</td><td>đọc Tập, ghi vào dòng Ghi chú tương ứng; khoanh Câu 2, 3 (tr.2)</td></tr>
+<tr><td>4 · Trọng lực, ma sát, làm nhanh</td><td>12–17</td><td>tr.2 · Ghi chú 5</td><td>đọc Tập, ghi vào dòng Ghi chú tương ứng</td></tr>
+<tr><td>5 · Clip mặt nghiêng, đọc số liệu, ba câu</td><td>17–23</td><td>tr.6 · ô 6·1</td><td>đọc Tập, ghi vào dòng Ghi chú tương ứng; khoanh Câu 4 (tr.2), Câu 5, 6, 7 (tr.3)</td></tr>
+<tr><td>6 · Trả bài, bài toán mẫu, quay lại sân trường, đề 1244</td><td>23–30, đề 30–45</td><td>tr.1–2 · Ghi chú 2, 4 → tr.6 · ô 6·3 → tr.1 · Dự đoán · ghi đáp án, đúng/sai</td><td>đọc Tập, ghi vào dòng Ghi chú tương ứng; khoanh Câu 8 (tr.3)</td></tr>
+</tbody>
+</table>
+<p class="nho">Mỗi điểm dừng chỉ ghi vài dòng Ghi chú (điểm dừng 5 nặng nhất: clip dừng 3 lần). Phần chưa kịp: mục "Về nhà theo Tập" ở màn cuối liệt kê đúng trang và mã ô.</p>
+
+<h2>Điểm dừng 1 · Dự đoán sân trường <small>phút 0–2 · tr.1 · Dự đoán</small></h2>
+<ul>
+  <li><span class="k">Gợi mở:</span> "Ai từng xách cặp đứng chờ mỏi tay? Mỏi có phải là có công không?" Màn 1: hình Minh ôm ba lô, Lan đẩy Hà (3 m), cạnh câu hỏi chép y Tập.</li>
+  <li>Khoanh vào Tập, đánh dấu chắc/không chắc, viết một dòng "Vì sao". Ghi tỉ lệ biểu quyết lên góc bảng, nói "cuối giờ quay lại câu này" (màn "Quay lại sân trường", dòng Dự đoán tr.1).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A hoặc C (đo công bằng cảm giác mỏi) — hỏi "ba lô có dịch chuyển không?". Chọn D — "công có đòi vật nóng lên không?".</div>
+
+<h2>Điểm dừng 2 · Năng lượng + clip bóng nảy <small>phút 2–7 · tr.1 · Ghi chú 1 → Câu 1 (tr.1)</small></h2>
+<ul>
+  <li>Màn 2a: đọc từng dòng, cho ghi vào Ghi chú 1 (dạng · chuyển hoá · truyền · sinh ra · mất đi · vô · jun · $4{,}184$ · động · thế). Nhắc 1 cal = 4,184 J (số làm tròn 4,18 dùng ở thử thách ⭐⭐).</li>
+  <li>Màn 2b: lớp đoán dạng năng lượng chủ yếu của bốn tình huống rồi bấm "Mở: bốn dạng".</li>
+  <li><span class="k">Clip bóng nảy (màn 2c, khoảng 1,5 phút):</span> dừng ① (13,5 s) biểu quyết Câu 1 tr.1 (đáp án B, lúc chạm sàn), khoanh vào Tập. Phát tiếp, dừng ② (33,2 s): cột đỏ chỉ tăng khi chạm sàn — ghi vào Ghi chú 2 (động, nhiệt, âm). Dừng ③ (48,2 s): $0{,}093+0{,}466=0{,}559$ J bằng thế năng lúc thả — trả lời dòng "Bóng nằm yên. Năng lượng lúc thả đi đâu?" (thành nhiệt và âm, không mất).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn D (chia đều cả ba lúc); nghĩ bóng nằm yên là năng lượng "mất". Hỏi "cột đỏ có bao giờ giảm không?".</div>
+
+<h2>Điểm dừng 3 · Công cơ học, dấu của công <small>phút 7–12 · tr.2 · Ghi chú 3 → tr.2 · Ghi chú 4 → Câu 2, 3 (tr.2)</small></h2>
+<ul>
+  <li>Màn 3a (hình Tập Ghi chú 3): đọc, chép 9 chỗ. Hỏi "phần nào của $F$ kéo vật dọc đường đi?" trước khi mở ($F\cos\alpha$).</li>
+  <li>Màn 3b (ba góc 45°, 90°, 135°, hình Tập): cả lớp ghi bảng góc → dấu → tên gọi (Ghi chú 4) trước khi bấm mở (hỏi "nếu $\alpha=180^\circ$ thì công bằng bao nhiêu?"). Dòng "chuyển động đều vẫn có thể sinh công" nối với Câu 3 ở điểm dừng 4.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ công luôn dương; nhầm $\alpha$ với góc giữa lực và mặt đất.</div>
+
+<h2>Điểm dừng 4 · Trọng lực, ma sát, làm nhanh <small>phút 12–17 · tr.2 · Ghi chú 5</small></h2>
+<ul>
+  <li>Màn 4a (hình dốc): $A_P=\pm Ph$ (xuống +, lên −), đi ngang 0; $h=s\sin\theta$; ma sát $A_{ms}=-F_{ms}s$, góc $180^\circ$, công luôn âm.</li>
+  <li><span class="k">Câu 2 (vali, 30 giây):</span> viết lời giải vào Câu 2 (tr.2) rồi biểu quyết. Đáp án D ($500$ J). <span class="k">Câu 3 (thang máy, 30 giây):</span> đáp án A (công âm). Ghi chữ cái vào Kiểm tra nhanh.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 2 chọn A (quên cos) hoặc B (dùng sin). Câu 3 chọn C (chuyển động đều nên công bằng 0) hoặc D (lấy chiều trọng lực).</div>
+
+<h2>Điểm dừng 5 · Clip mặt nghiêng, đọc số liệu, ba câu <small>phút 17–23 · tr.6 · ô 6·1 → Câu 4 (tr.2), Câu 5, 6, 7 (tr.3)</small></h2>
+<ul>
+  <li><span class="k">Clip mặt nghiêng (màn 5a, khoảng 2 phút):</span> bảng ô 6·1 (tr.6) đã in sẵn đủ bốn hàng $s$, $F$ và $Fs$; lớp đối chiếu số chỉ lực kế trên clip với số in, không cần úp Tập. Dừng ① (12,4 s): biểu quyết Câu 4 tr.2 (đáp án C, gần như không đổi), khoanh vào Tập. Dừng ② (35,0 s): clip đo ba lần (máng 40 cm, máng 80 cm, thẳng đứng), hiện cả $F$ lẫn công; hàng $1{,}00$ m chỉ có trong Tập, các em tự tính $A=Fs$ hàng này rồi so với bảng in. Dừng ③ (51,9 s): $F\cdot s$ sát $0{,}40$ J, $A_P=-0{,}40$ J ở cả bốn đường; phần nhỉnh hơn $0{,}40$ J là công thắng ma sát.</li>
+  <li>Màn 5b (đọc số liệu): chia bốn dãy mỗi dãy một dòng tích $Fs$ (20 giây) rồi "Mở: tích $Fs$"; hỏi "lần nào lệch nhiều nhất, phần dôi ra đi đâu?" rồi "Mở: rút ra" (lợi về lực, thiệt về đường đi, không lợi về công). Dòng "phần dôi ra" nếu thiếu giờ thì về nhà.</li>
+  <li>Màn 5c, 5d, 5e (Câu 5 xách xô, Câu 6 ngồi ghế xoay đẩy mép bàn, Câu 7 kéo thùng lên dốc, mỗi câu 30 giây): đáp án C, B, D; khoanh Câu 5, 6, 7 (tr.3). Sau khi mở đáp án mới nói "ba câu này khớp ba bẫy ở ô 6·2 (tr.6), về nhà đọc lại".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> clip chọn B (gấp đôi). Câu 5 chọn A hoặc B (quên góc 90°); Câu 6 chọn A hoặc C (lấy 2 m của người); Câu 7 chọn A (lấy góc dốc làm $\alpha$).</div>
+
+<h2>Điểm dừng 6 · Trả bài, bài toán mẫu, quay lại sân trường, đề 1244 <small>phút 23–30 · 30–45 làm đề · tr.1–2 · Ghi chú 2, 4 → tr.6 · ô 6·3 → tr.1 · Dự đoán · ghi đáp án, đúng/sai → Câu 8 (tr.3)</small></h2>
+<ul>
+  <li><span class="k">Trả bài (màn 6a, 2 phút):</span> Ghi chú 2 (tr.1) và Ghi chú 4 (tr.2). Viết <b>1 phút, chưa bấm Mở</b>, rồi mở từng câu để các em tự sửa bằng bút khác màu. Các Ghi chú còn lại về nhà.</li>
+  <li><span class="k">Bài toán mẫu (màn 6b, 6c, 6d):</span> phân tích đề (lớp tự nêu 4 dòng, 1 phút, rồi "Mở: phân tích đề"; Tập in lời giải ở ô 6·3, tr.6–7); giải: hỏi "$N$ có bằng $P=300$ N không?" rồi mở ba nấc: công kéo $\approx 520$ J và $A_P=A_N=0$ → $N=280$ N, $F_{ms}=14$ N, $A_{ms}=-210$ J → tổng $\approx 310$ J. Câu 8 (30 giây): đáp án A ($-420$ J), khoanh Câu 8 (tr.3). Đọc lại phần "Tự kiểm" (đẩy chếch xuống) ở ô 6·3 ở nhà.</li>
+  <li><span class="k">Quay lại sân trường (màn 6e, 1 phút):</span> lớp tự trả lời, rồi mở: Lan thực hiện công (đáp án B), Minh $d=0$, xe Hà lăn 3 m sau khi Lan buông nên Lan không còn tác dụng lực. Lật tr.1, dòng Dự đoán: ghi đáp án, đánh dấu đoán đúng/sai, điều em hiểu sai. <b>20 giây: đánh dấu Mục tiêu tr.1</b> (mục tiêu).</li>
+  <li>Chiếu mã QR, quét, làm đề 1244 trong 15 phút. Nộp xong ghi "Đề 1244: ……/20 · câu sai ……" vào dòng tiêu đề Kiểm tra nhanh.</li>
+  <li>Đọc màn "Về nhà theo Tập": liệt kê đúng trang và mã ô; Đề BTVN tr.8: ghi đề BTVN, nói rõ "thachlab → lớp → bài 23 → Bài tập về nhà".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> bài toán mẫu: lấy $N=mg=300$ N (quên phần lực kéo hướng lên) hay quên dấu trừ của công ma sát; chọn D ở Câu 6.</div>
+<div class="sai"><b>Đề 1244 so với phần học trên lớp:</b> chưa đối chiếu từng câu (phiên dựng không đọc nội dung đề). Sau buổi dạy xem câu sai nhiều nhất có rơi vào phần về nhà không.</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu, số liệu khác mọi câu đã chữa</small></h2>
+<ol>
+<li>Kéo hộp bằng dây hợp với phương ngang $30^\circ$, lực $80$ N, hộp đi thẳng $10$ m trên sàn ngang. Công của lực kéo: A. $800$ J · B. $693$ J · C. $400$ J · D. $-693$ J</li>
+<li>Nâng đều thùng $12$ kg lên bàn cao $0{,}8$ m ($g=10\ \text{m/s}^2$). Công của trọng lực: A. $+96$ J · B. $-96$ J · C. $0$ · D. $9{,}6$ J</li>
+<li>Kéo vali bằng lực ngang $30$ N, vali đi <b>đều</b> $20$ m trên sàn ngang. Công của lực ma sát: A. $+600$ J · B. $0$ · C. $-600$ J · D. $-30$ J</li>
+<li>Xách túi $5$ kg ($50$ N) đi ngang $12$ m, túi giữ độ cao không đổi. Công của lực tay lên túi: A. $600$ J · B. $-600$ J · C. $0$ · D. $4{,}2$ J</li>
+<li>Đẩy tủ trượt thẳng $5$ m trên sàn ngang, lực đẩy $120$ N song song sàn, ma sát trượt $90$ N. Tổng công các lực lên tủ: A. $600$ J · B. $150$ J · C. $-450$ J · D. $1050$ J</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>B</td><td>$A=80\cdot10\cos30^\circ\approx693$ J</td><td>A: quên $\cos\alpha$ · C: dùng $\sin30^\circ$ · D: gán dấu trừ cho góc nhọn</td></tr>
+<tr><td>2</td><td>B</td><td>Đi lên: $A_P=-Ph=-120\cdot0{,}8=-96$ J</td><td>A: quên dấu · C: nghĩ vuông góc · D: bỏ $g$</td></tr>
+<tr><td>3</td><td>C</td><td>Đi đều: $F_{ms}=30$ N; $A_{ms}=-30\cdot20=-600$ J</td><td>A: quên dấu · B: nghĩ đều thì công 0 · D: lấy lực làm công</td></tr>
+<tr><td>4</td><td>C</td><td>Lực tay hướng lên, đi ngang: $\alpha=90^\circ$, $A=0$</td><td>A: quên góc · B: nhầm công cản · D: chia $F/s$</td></tr>
+<tr><td>5</td><td>B</td><td>$A_F=120\cdot5=600$; $A_{ms}=-90\cdot5=-450$; $P,N$ vuông góc: 0. Tổng $=150$ J</td><td>A: chỉ lực đẩy · C: chỉ ma sát · D: cộng không dấu</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: màn 2b chỉ đọc; màn 5b chỉ mở tích rồi nêu kết luận; bỏ Câu 6 hoặc Câu 7 trên màn (cho các em tự làm ở nhà); không cắt giờ làm đề 1244 — chưa xong thì làm nốt ở nhà trong ngày.</li>
+  <li>Dư: "Thử sức đổi chiều" của bài web (đẩy từ phía sau, lực chếch xuống: $N=320$ N, $F_{ms}=16$ N, $A_{ms}=-240$ J, xem bài web) hoặc thử thách ⭐ tr.8 ($30$ J).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình dấu của công (45°, 90°, 135°) và hình ván trượt có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu ở câu dự đoán sân trường, ở clip mặt nghiêng (có em chọn B "gấp đôi"), Câu 5 (xách xô) và Câu 7 (góc dốc); điểm dừng 5 có kịp trong 6 phút không.</li>
+  <li>Đề 1244: điểm trung bình lớp, câu sai nhiều nhất, số em chưa nộp kịp trong 15 phút.</li>
+  <li>Điểm dừng nào vượt mốc phút; màn nào chữ nhỏ ở cuối lớp; hai clip có dừng đúng chỗ khi chiếu thật.</li>
+</ul>
+</body>
+</html>

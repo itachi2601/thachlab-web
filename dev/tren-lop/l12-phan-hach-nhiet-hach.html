@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân hạch, nhiệt hạch · trên lớp</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>/* Bản chiếu cho TIVI 50 inch: một cột, mỗi màn một ý, cỡ chữ tính theo chiều cao màn (vh)
+   nên lên 1080p hay 4K chữ vẫn chiếm cùng tỉ lệ. Chữ thường = 5,2% chiều cao màn (~3,2 cm trên tivi 50"). */
+/* Màu = token nền sáng của web (app/globals.css, docs/MAU-NEN-SANG.md): ink/muted/primary/ok/warn/danger.
+   Lệch có chủ ý: nền trắng (web #f5f7fa) và đường kẻ đậm hơn (web rgba .10) để rõ trên tivi xa 6–8 m. */
+:root{
+  --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:rgba(15,23,42,.2);
+  --accent:#1d4ed8; --ok:#047857; --ok-bg:#ecfdf5; --no:#b91c1c; --warn-bg:#fffbeb; --warn:#b45309;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}  /* iPad/iPhone không tự phóng chữ */
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:min(5.2vh,2.95vw);line-height:1.32}
+.man{height:100vh;scroll-snap-align:start;padding:2.5vh 4vw 2vh;display:flex;flex-direction:column;gap:1.6vh;border-bottom:4px solid var(--line);overflow:hidden}
+.top{display:flex;align-items:center;gap:.8em;font-size:.62em;color:var(--muted);font-weight:700}
+.top .so{color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+.top .tap{margin-left:auto}
+.tap{display:inline-block;font-weight:800;color:var(--warn);background:var(--warn-bg);border:3px solid #e8b04a;border-radius:999px;padding:.05em .7em;white-space:nowrap;font-size:1.15em}
+h1,h2{margin:0;line-height:1.15}
+h1{font-size:2.4em} h2{font-size:1.3em}
+p{margin:0}
+ul{margin:0;padding-left:1.1em} li{margin:.12em 0}
+/* ul.cap = ý mẹ (đậm) + ý con thụt vào, đầu dòng ◦ (không dùng gạch "–": dễ nhầm dấu âm trước kí hiệu/số, thầy chốt 19/12/2026): mỗi ý một dòng, phân cấp (thầy chốt 18/12/2026) */
+/* ul.sai = giải thích phương án sai, mỗi phương án một dòng (thầy chốt 18/12/2026) */
+ul.sai{list-style:none;padding-left:0} ul.sai li{margin:.05em 0}
+ul.cap>li{font-weight:700} ul.cap ul{font-weight:400;list-style:"◦  ";padding-left:1.3em}
+.giua{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6vh}
+.hoi{font-weight:800}
+/* Đề bài: lời chữ thường, chỉ thông số (.ts, de_bai.py gắn lúc build) và nhãn "Câu n." đậm (thầy chiếu thử tivi, 23/12/2026) */
+.hoi.de-c{font-weight:400} .hoi.de-c b,.ts{font-weight:800} .ts{white-space:nowrap} .ts .katex{font-weight:700}
+.ts .katex .mathnormal{font-weight:700}
+ol.opt{list-style:none;margin:0;padding:0;display:grid;gap:.7vh}
+ol.opt li{border:4px solid var(--line);border-radius:14px;padding:.12em .55em}
+ol.opt li b{display:inline-block;min-width:1.5em}
+ol.opt.hang{grid-template-columns:repeat(4,1fr);text-align:center}
+ol.opt.hang li b{min-width:0;margin-right:.3em}
+.lo .dung{border-color:var(--ok);background:var(--ok-bg)}
+button.mo,a.mo,button.vn{align-self:flex-start;display:inline-block;text-decoration:none;font:inherit;font-size:.68em;font-weight:800;color:#fff;background:var(--accent);
+  border:0;border-radius:999px;padding:.35em 1.1em;cursor:pointer;min-height:44px}
+button.mo[aria-expanded="true"]{background:#94a3b8}
+button.vn.phu{background:#64748b}
+.nut{display:flex;gap:.6em;flex-wrap:wrap}
+.an[hidden]{display:none}
+.an{border-left:10px solid var(--ok);background:var(--ok-bg);border-radius:0 14px 14px 0;padding:.25em .7em}
+.an.nhap{border-color:var(--warn);background:var(--warn-bg)}
+.nho{font-size:.7em;color:var(--muted)}
+.fig{display:flex;justify-content:center;min-height:0}
+.fig svg{height:100%;width:auto;max-width:100%;color:var(--ink)}
+/* chữ gạch chân xanh = đúng chữ của ô trống trong Tập (mục 19 góp ý) */
+.o{color:var(--accent);text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.14em}
+.hai{flex:1;min-height:0;display:flex;gap:3vw;align-items:center}
+.hai>.fig{flex:none;width:44%;height:100%;align-items:center}
+.hai>.ben{gap:1.6vh}
+ol.opt.hai-cot{grid-template-columns:1fr 1fr}
+.gian{flex:1;min-height:0} .gian svg{height:100%}
+.f4 svg{height:100%}
+/* Khung "phải nhớ" giống trang bài trên web (app/globals.css .tl-fx/.tl-keep, thầy chốt 21/10/2026): viền màu mực,
+   nền surface-2, huy hiệu tròn 📌 ở góc phải trên. Nét viền 4px thay 2px của web để rõ trên tivi.
+   .fx = công thức (tuỳ chọn .ten tên công thức, ul.dn bảng "trong đó" như .tl-fx-def) · .chot = Chốt mục (.nhan + 🎯 .chot-h)
+   .bay = bẫy ⚠️ (.tl-trap, màu warn) · .kw = dòng 🔑 từ khoá in đậm ngay dưới tiêu đề mục, chép đúng chữ của web. */
+.fx,.chot,.bay{position:relative;border:4px solid var(--ink);border-radius:16px;background:#eef1f6;padding:.12em .6em .1em;margin-top:.32em}
+.fx{padding-left:1em;padding-right:1em}  /* chừa chỗ huy hiệu 📌, công thức vẫn giữa khung */
+.fx::before,.chot::before,.bay::before{content:"📌";position:absolute;top:-.5em;right:.5em;width:1.24em;height:1.24em;display:grid;place-items:center;
+  border-radius:50%;background:#fff;border:4px solid var(--ink);font-size:.82em;line-height:1;transform:rotate(8deg)}
+.bay{border-color:var(--warn);background:#fff8ec} .bay::before{content:"⚠️";border-color:var(--warn)}
+.fx{font-size:1.45em;text-align:center}
+.fx .ten,.chot .nhan,.bay .nhan{font-size:.62em;font-weight:800;text-align:left;padding-right:2em}
+.fx ul.dn{list-style:none;font-size:.62em;margin:.3em 0 0;padding:.3em 0 0;border-top:3px dashed var(--line);display:grid;grid-template-columns:max-content 1fr;gap:.15em .5em;text-align:left}
+.fx ul.dn>li{display:contents} .fx ul.dn .ky{text-align:right;white-space:nowrap} .fx ul.dn .ky::after{content:" :"}
+.chot .chot-h{font-weight:700;margin:.15em 0 .3em}
+.kw{font-weight:800}
+/* Hình lấy từ trang bài (<!--HINHn-->, build.py): ảnh <img> cũng vừa khung như SVG; .hso = "Hình n" đúng số trên web */
+.fig img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.fig .h3d{height:100%;max-width:100%} .fig .h3d>img{height:100%!important;object-fit:contain}  /* ảnh 3D + lớp vectơ: cùng thu vừa khung nên không lệch nhau */
+.fig{position:relative} .hso{position:absolute;left:0;bottom:0;font-size:.55em;color:var(--muted);font-weight:700}
+table{border-collapse:collapse;width:100%}
+th,td{border:3px solid var(--line);padding:.12em .4em;text-align:left;vertical-align:middle}
+th{background:#eef2f7;font-size:.8em}
+td.trong{min-width:4.5em;font-weight:800;color:var(--accent);text-align:center;outline:none}
+td.trong:focus{background:#eef4ff}
+td.ns{color:var(--ok);font-weight:400;text-align:center}
+/* màn clip: video dọc 9:16 bên trái cao hết màn, cột phải chữ to (câu hỏi ở điểm dừng) — N8, V2, V12 */
+.vg{flex:1;min-height:0;display:flex;gap:3vw}
+.vg video{height:100%;aspect-ratio:9/16;flex:none;background:#000;border-radius:12px;cursor:pointer}
+.vg.ngang{gap:2.5vw}
+.vg.ngang video{height:auto;width:min(60vw,calc(78vh*16/9));aspect-ratio:16/9;align-self:center}
+/* clip gần vuông 1000×972: phụ đề một dòng NGAY DƯỚI hình, tối đa nửa màn để cột câu hỏi không bị ép (N8) */
+.vg.vuong{gap:2.5vw}
+.vk{flex:none;width:min(48vw,calc(70vh*1000/972));align-self:center;display:flex;flex-direction:column;gap:.8vh}
+.vk video{height:auto;width:100%;aspect-ratio:1000/972}
+.pd{margin:0;min-height:1.35em;font-size:.68em;line-height:1.35;font-weight:600;text-align:center}
+.ben{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.buoc{display:none;flex-direction:column;gap:2vh} .buoc.hien{display:flex}
+.nhin{font-weight:800;border-left:10px solid var(--accent);padding-left:.5em}
+.so-lon{font-size:1.45em;font-weight:800;color:var(--accent)}
+.bang td,.bang th{text-align:center}
+/* bảng bốn ý Đúng/Sai: câu dài → canh trái, chữ gần cỡ thân màn (N8, C2) */
+.bang.ds .katex{white-space:nowrap} .bang.ds td{text-align:left;font-size:.94em;padding:.12em .4em} .bang.ds td:first-child{font-weight:800;width:2em}
+.vnut{display:flex;align-items:center;gap:.6em}
+.moc{display:flex;gap:.35em;margin-left:.4em} .moc i{width:.5em;height:.5em;border-radius:50%;border:3px solid var(--accent)} .moc i.qua{background:var(--accent)}
+.qr svg{display:block;height:62vh;width:auto;margin:0 auto}
+.made{font-size:1.5em;text-align:center}
+.made b{color:var(--accent)}
+/* N1, N4: dòng giáo viên + màn dự phòng ẩn trên tivi, phím G bật (khung.js gắn .gv-chi) */
+.top .gv-chi,.man.du-phong{display:none}
+body.gv .top .gv-chi{display:inline} body.gv .man.du-phong{display:flex}
+.dk{display:none} body.gv .dk{display:block}  /* dòng gợi ý phím đè chữ đáy màn → chỉ hiện ở chế độ G */
+.man.du-phong .top .so::before{content:"Dự phòng · "}
+.dk{position:fixed;right:12px;bottom:10px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+@media (max-width:760px){
+  html{scroll-snap-type:none}
+  body{font-size:18px}
+  .man{height:auto;min-height:0;padding:18px 16px 22px;overflow:visible}
+  .fig,.gian{height:auto!important;flex:none} .hai{flex-direction:column} .hai>.fig{width:100%;height:auto} .fig svg{width:100%;height:auto}
+  .vg{flex-direction:column} .vg video{height:70vh;align-self:center} .vg.ngang video{height:auto;width:100%} .vk{width:100%} .vk video{height:auto}
+  ol.opt.hang{grid-template-columns:1fr 1fr}
+  .qr svg{height:auto;width:100%;max-width:320px}
+  .top{flex-wrap:wrap}
+  .dk{display:none}
+}
+@media print{html{scroll-snap-type:none}.man{height:auto;page-break-after:always}button.mo,a.mo,.dk,video,.vnut{display:none}.buoc{display:flex}.an[hidden]{display:block}.top .gv-chi{display:inline}.man.du-phong{display:flex}}
+
+/* riêng bài (chuyen-khung.py tách từ CSS cũ) */
+.f1{height:100%}
+.f2{height:84vh}
+.f1 svg text[font-size="14"],.f1 svg text[font-size="15"]{font-size:16.5px}
+.hai>.fig.flo,.hai>.fig.fph{width:50%}
+.f2 svg text[font-size="11"]{font-size:13px}
+.f2 svg text[font-size="13"]{font-size:14px}
+.fph svg text[font-size="13.2"]{font-size:14px}
+.fnh{height:30vh}
+.ki{font-size:4.6em;margin:0;text-align:center;line-height:1}
+.fk{align-items:center}
+table.mh td{font-size:.86em;vertical-align:top;width:29%}
+table.mh th{font-size:.8em}
+table.gon td,table.gon th{font-size:.8em;padding:.04em .35em}
+@media (max-width:760px){.f1,.f2,.f3,.f4,.fnh,.gian{height:auto;flex:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= Màn mở ================= -->
+<section class="man" id="m0">
+  <div class="top"><span class="so">Vật lí 12 · Bài 22 (IV) và Bài 24 (web: Bài 16)</span><span>6 điểm dừng · 15 phút cuối làm đề</span><span class="tap">Tập · tr.32</span></div>
+  <div class="giua">
+    <h1>Phân hạch · Nhiệt hạch</h1>
+    <p class="hoi">Hôm nay:</p>
+    <ul>
+      <li>Phản ứng hạt nhân bảo toàn gì?</li>
+      <li>Tính năng lượng toả ra $W$ từ khối lượng</li>
+      <li>Lò giữ $k=1$ ra sao? Mặt trời "cháy" bằng gì?</li>
+    </ul>
+    <p class="nho">Đoán trước, giơ tay A/B/C/D, rồi mới mở đáp án.</p>
+  </div>
+  <p class="nho">Phím → ← sang màn · Enter mở ô kế tiếp</p>
+</section>
+
+<!-- ================= 1. Dự đoán ================= -->
+<section class="man" id="m1">
+  <div class="top"><span class="so">1/6 · Dự đoán</span><span>phút 0–3</span><span class="tap">tr.32 · Dự đoán</span></div>
+  <div class="hai">
+    <div class="fig flo" style="width:43%"><img src="/assets/openstax/l12-phan-hach-nhiet-hach/hinh-lo-ap-luc-d2.webp" alt="Sơ đồ nhà máy điện hạt nhân lò nước áp lực: thanh nhiên liệu và thanh điều khiển trong lò, bộ trao đổi nhiệt, tua bin hơi, máy phát điện, bình ngưng" width="1000" height="611"><span class="nho hso">Hình 1</span></div>
+    <div class="ben">
+      <p class="hoi">Nhà máy điện hạt nhân không đốt than, không đốt khí: trong lò chỉ có những thanh nhiên liệu urani ngâm trong nước. Trong lò, thứ gì biến đổi để sinh ra nhiệt?</p>
+      <ol class="opt" style="font-size:.87em">
+          <li><b>A.</b> Phản ứng hoá học giữa urani với nước</li>
+          <li><b>B.</b> Bản thân hạt nhân urani</li>
+          <li><b>C.</b> Nhiệt còn lại trong lòng đất</li>
+          <li><b>D.</b> Ma sát giữa nước và thanh nhiên liệu</li>
+        </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. Phản ứng hạt nhân, bảo toàn, W ================= -->
+<section class="man" id="m2a">
+  <div class="top"><span class="so">2/6 · Phản ứng hạt nhân</span><span>phút 3–9</span><span class="tap">tr.32 · Ghi chú 1</span></div>
+  <div class="giua">
+    <p class="kw">🔑 Biến hạt nhân này thành hạt nhân khác</p>
+    <p>Tự <b class="o">phát</b> hoặc <b class="o">kích thích</b> <span class="nho">(phóng xạ; va chạm hạt khác)</span></p>
+    <p>Bảo toàn: <b class="o">điện tích</b> · số <b class="o">nuclôn</b> · <b class="o">năng lượng</b> toàn phần · <b class="o">động lượng</b></p>
+    <p><b>Không</b>: <b class="o">khối lượng nghỉ</b> <span class="nho">(phần hụt là năng lượng)</span></p>
+    <div class="fx" style="font-size:1.15em">$A_1+A_2=$ <b class="o">$A_3+A_4$</b> &emsp;&emsp; $Z_1+Z_2=$ <b class="o">$Z_3+Z_4$</b></div>
+  </div>
+</section>
+
+<section class="man" id="cau1">
+    <div class="top"><span class="so">2/6 · Câu 1</span><span>phút 3–9 · 30 giây</span><span class="tap">tr.32 · Câu 1</span></div>
+      <div class="giua">
+        <p class="hoi de-c"><b>Câu 1.</b> Cho phản ứng phân hạch ${}^{235}_{92}\mathrm{U}+{}^{1}_{0}\mathrm{n}\to{}^{137}_{52}\mathrm{Te}+{}^{97}_{40}\mathrm{Zr}+x\,{}^{1}_{0}\mathrm{n}$. Giá trị của $x$ là:</p>
+        <ol class="opt lo hang">
+          <li><b>A.</b> $x=1$</li>
+          <li data-dung><b>B.</b> $x=2$</li>
+          <li><b>C.</b> $x=3$</li>
+          <li><b>D.</b> $x=4$</li>
+        </ol>
+        <button class="mo" data-mo="acau1">Mở đáp án</button>
+        <div class="an" id="acau1" hidden><p><b>B.</b> Bảo toàn số khối: $235+1=137+97+x$, nên $x=2$.</p></div>
+      </div>
+    </section>
+
+<section class="man" id="m2c">
+  <div class="top"><span class="so">2/6 · Năng lượng toả ra</span><span>phút 3–9</span><span class="tap">tr.32 · Ghi chú 2</span></div>
+  <div class="giua">
+    <p class="kw">🔑 Trước nặng hơn thì toả</p>
+    <div class="fx">$W=($<b class="o">$m_1+m_2-m_3-m_4$</b>$)\,c^2$</div>
+    <p>$1\ \mathrm{u}=$ <b class="o">$931{,}5$</b> MeV/$c^2$ &nbsp;·&nbsp; $1\ \mathrm{MeV}=$ <b class="o">$1{,}6\cdot10^{-13}$</b> J</p>
+    <p>Khối lượng nghỉ <b>giảm</b> ⇒ $W$ <b class="o">&gt;</b> 0: phản ứng <b class="o">toả</b>.</p>
+    <p>Khối lượng nghỉ <b>tăng</b> ⇒ $W$ <b class="o">&lt;</b> 0: <b class="o">thu</b>.</p>
+    <p class="nho">Khối lượng tính bằng u thì $W$ (MeV) $=\Delta m\times931{,}5$.</p>
+  </div>
+</section>
+
+<section class="man" id="m2d">
+  <div class="top"><span class="so">2/6 · Câu 2</span><span>phút 3–9 · 30 giây</span><span class="tap">tr.33 · Câu 2</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 2.</b> Phản ứng có tổng khối lượng nghỉ của các hạt trước nhỏ hơn của các hạt sau thì:</p>
+    <ol class="opt lo">
+          <li><b>A.</b> toả năng lượng, vì khối lượng giảm.</li>
+          <li data-dung><b>B.</b> thu năng lượng, phải cấp thêm năng lượng cho phản ứng.</li>
+          <li><b>C.</b> không trao đổi năng lượng, vì khối lượng bảo toàn.</li>
+          <li><b>D.</b> toả năng lượng, vì khối lượng tăng.</li>
+        </ol>
+    <p class="nho">Khoanh đáp án ngay tại Câu 2 (tr.33) trước khi mở.</p>
+    <button class="mo" data-mo="a2">Mở đáp án</button>
+    <div class="an" id="a2" hidden><p><b>B.</b> Sau nặng hơn ⇒ $W&lt;0$: thu. C sai: khối lượng nghỉ không bảo toàn.</p></div>
+  </div>
+</section>
+
+<!-- ================= 3. Phân hạch, dây chuyền ================= -->
+<section class="man" id="m3a">
+  <div class="top"><span class="so">3/6 · Phân hạch</span><span>phút 9–15</span><span class="tap">tr.33 · Ghi chú 3</span></div>
+  <div class="hai">
+    <div class="fig fph"><img src="/assets/openstax/l12-phan-hach-nhiet-hach/hinh-phan-hach-4-buoc-d2.webp" alt="Bốn bước phân hạch: nơtron đến gần hạt nhân nặng, hạt nhân biến dạng thắt ở giữa, tách thành hai mảnh mang điện dương đẩy nhau, rồi hai mảnh vỡ bay ra cùng nơtron mới" width="661" height="1000"><span class="nho hso">Hình 2</span></div>
+    <div class="ben">
+      <p class="kw">🔑 Nơtron chậm làm vỡ uranium</p>
+      <p><b class="o">Nặng</b> + <b class="o">nơtron</b> chậm → <b class="o">hai</b> mảnh + <b class="o">2</b>–<b class="o">3</b> nơtron + <b class="o">$\gamma$</b></p>
+      <p>Mảnh bền hơn: $E_{lkr}$ <b class="o">tăng</b>, khối lượng nghỉ <b class="o">giảm</b></p>
+      <p>Mỗi phân hạch ≈ <b class="o">200</b> MeV</p>
+      <p class="nho">Phản ứng trong hình toả 173 MeV; trung bình mọi cặp mảnh ≈ 200 MeV. Nơtron chậm dễ bị U-235 hấp thụ hơn nơtron nhanh.</p>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m3b">
+  <div class="top"><span class="so">3/6 · Câu 3</span><span>phút 9–15 · 30 giây</span><span class="tap">tr.33 · Câu 3</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 3.</b> Phân hạch U-235 toả năng lượng vì:</p>
+    <ol class="opt lo">
+          <li data-dung><b>A.</b> tổng khối lượng nghỉ sau phản ứng nhỏ hơn trước.</li>
+          <li><b>B.</b> nơtron bắn vào bị hấp thụ, động năng của nó thành nhiệt.</li>
+          <li><b>C.</b> hai hạt nhân urani kết hợp lại thành hạt nhân nặng hơn.</li>
+          <li><b>D.</b> êlectron của nguyên tử urani chuyển mức, phát sáng.</li>
+        </ol>
+    <button class="mo" data-mo="a3">Mở đáp án</button>
+    <div class="an" id="a3" hidden><p><b>A.</b></p><ul class="nho sai"><li><b>B:</b> nơtron chậm chỉ mồi</li><li><b>C:</b> kết hợp là chiều ngược (nhiệt hạch)</li><li><b>D:</b> chỉ cỡ eV, quá nhỏ</li></ul></div>
+  </div>
+</section>
+
+<section class="man" id="m3c">
+  <div class="top"><span class="so">3/6 · Dây chuyền · hệ số k</span><span>phút 9–15</span><span class="tap">tr.33 · Ghi chú 4</span></div>
+  <div class="hai">
+    <div class="fig f1" style="width:62%"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="8 8 396 286" role="img" aria-label="Đồ thị số nơtron theo thế hệ, cùng xuất phát 4 nơtron: k bằng 1,5 tăng 4, 6, 9; k bằng 1 giữ 4; k bằng 0,5 giảm 4, 2, 1"><text x="14" y="22" fill="currentColor" font-size="16.8" text-anchor="start">Số nơtron theo từng thế hệ</text><line x1="60" y1="220" x2="300" y2="220" stroke="currentColor" stroke-width="2" opacity="1"/><line x1="60" y1="220" x2="60" y2="56" stroke="currentColor" stroke-width="2" opacity="1"/><line x1="60" y1="56" x2="60" y2="48" stroke="currentColor" stroke-width="2" opacity="1"/><path d="M55.5,55.8 L60.0,48.0 L64.5,55.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt"/><line x1="300" y1="220" x2="306" y2="220" stroke="currentColor" stroke-width="2" opacity="1"/><path d="M298.2,215.5 L306.0,220.0 L298.2,224.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt"/><text x="70" y="54" fill="currentColor" font-size="15.68" text-anchor="start">số nơtron</text><line x1="56" y1="188" x2="60" y2="188" stroke="currentColor" stroke-width="1.6" opacity="1"/><line x1="60" y1="188" x2="290" y2="188" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.25"/><text x="50" y="193" fill="currentColor" font-size="15.68" text-anchor="end">2</text><line x1="56" y1="156" x2="60" y2="156" stroke="currentColor" stroke-width="1.6" opacity="1"/><line x1="60" y1="156" x2="290" y2="156" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.25"/><text x="50" y="161" fill="currentColor" font-size="15.68" text-anchor="end">4</text><line x1="56" y1="124" x2="60" y2="124" stroke="currentColor" stroke-width="1.6" opacity="1"/><line x1="60" y1="124" x2="290" y2="124" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.25"/><text x="50" y="129" fill="currentColor" font-size="15.68" text-anchor="end">6</text><line x1="56" y1="92" x2="60" y2="92" stroke="currentColor" stroke-width="1.6" opacity="1"/><line x1="60" y1="92" x2="290" y2="92" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.25"/><text x="50" y="97" fill="currentColor" font-size="15.68" text-anchor="end">8</text><text x="50" y="225" fill="currentColor" font-size="15.68" text-anchor="end">0</text><line x1="110" y1="220" x2="110" y2="224" stroke="currentColor" stroke-width="1.6" opacity="1"/><text x="110" y="241" fill="currentColor" font-size="15.68" text-anchor="middle">1</text><line x1="200" y1="220" x2="200" y2="224" stroke="currentColor" stroke-width="1.6" opacity="1"/><text x="200" y="241" fill="currentColor" font-size="15.68" text-anchor="middle">2</text><line x1="290" y1="220" x2="290" y2="224" stroke="currentColor" stroke-width="1.6" opacity="1"/><text x="290" y="241" fill="currentColor" font-size="15.68" text-anchor="middle">3</text><text x="316" y="241" fill="currentColor" font-size="15.68" text-anchor="start">thế hệ</text><polyline fill="none" stroke="#b3261e" stroke-width="1.87" points="110,156 200,124 290,76"/><circle cx="110" cy="156" r="4" fill="#b3261e"/><circle cx="200" cy="124" r="4" fill="#b3261e"/><circle cx="290" cy="76" r="4" fill="#b3261e"/><polyline fill="none" stroke="#17693c" stroke-width="1.87" points="110,156 200,156 290,156"/><circle cx="110" cy="156" r="4" fill="#17693c"/><circle cx="200" cy="156" r="4" fill="#17693c"/><circle cx="290" cy="156" r="4" fill="#17693c"/><polyline fill="none" stroke="#1f5fa8" stroke-width="1.87" points="110,156 200,188 290,204"/><circle cx="110" cy="156" r="4" fill="#1f5fa8"/><circle cx="200" cy="188" r="4" fill="#1f5fa8"/><circle cx="290" cy="204" r="4" fill="#1f5fa8"/><circle cx="110" cy="156" r="4.5" fill="currentColor"/><text x="316" y="81" fill="#b3261e" font-size="15.68" text-anchor="start"><tspan font-style="italic">k</tspan> = 1,5</text><text x="316" y="99" fill="#b3261e" font-size="15.68" text-anchor="start">tăng nhanh</text><text x="316" y="152" fill="#17693c" font-size="15.68" text-anchor="start"><tspan font-style="italic">k</tspan> = 1</text><text x="316" y="170" fill="#17693c" font-size="15.68" text-anchor="start">giữ nguyên</text><text x="316" y="196" fill="#1f5fa8" font-size="15.68" text-anchor="start"><tspan font-style="italic">k</tspan> = 0,5</text><text x="316" y="214" fill="#1f5fa8" font-size="15.68" text-anchor="start">tắt dần</text><text x="14" y="268" fill="currentColor" font-size="15.68" text-anchor="start">Mỗi chấm: số nơtron của một thế hệ.</text><text x="14" y="288" fill="currentColor" font-size="15.68" text-anchor="start"><tspan font-style="italic">k</tspan> = số nơtron thế hệ sau ÷ thế hệ trước.</text></svg><span class="nho hso">Hình 3</span></div>
+    <div class="ben">
+      <p class="kw">🔑 Mỗi nơtron sinh thêm vài nơtron</p>
+      <div class="fx" style="font-size:.95em">$k=$ <b class="o">$N_{\text{sau}}$</b> / <b class="o">$N_{\text{trước}}$</b></div>
+      <p>$k&lt;1$: <b class="o">tắt dần</b></p>
+      <p>$k=1$: <b class="o">tự duy trì</b></p>
+      <p>$k&gt;1$: <b class="o">tăng nhanh</b></p>
+      <p>Khối lượng tới hạn: lượng nhiên liệu <b class="o">tối thiểu</b> để giữ $k\ge1$ <span class="nho">(ít quá, nơtron thoát ra ngoài)</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="cau4">
+    <div class="top"><span class="so">3/6 · Câu 4</span><span>phút 9–15 · 30 giây</span><span class="tap">tr.33 · Câu 4</span></div>
+      <div class="giua">
+        <p class="hoi de-c"><b>Câu 4.</b> Về mô hình bàn ghim, phát biểu nào sau đây <b>sai</b>?</p>
+        <ol class="opt lo">
+          <li><b>A.</b> Ghim cắm càng sát, số ghim đổ càng nhiều.</li>
+          <li><b>B.</b> Ghim cắm sát hơn giống $k$ lớn hơn: khi $k\gt1$ thì dây chuyền lan rộng dần.</li>
+          <li><b>C.</b> Ghim đổ làm đổ ghim bên cạnh, như nơtron mồi phân hạch tiếp theo.</li>
+          <li data-dung><b>D.</b> Từ bàn ghim tìm được khối lượng tới hạn của urani.</li>
+        </ol>
+        <button class="mo" data-mo="acau4">Mở đáp án</button>
+        <div class="an" id="acau4" hidden><p><b>D.</b> Ghim không phải urani: mô hình không cho số đo khối lượng tới hạn.</p><ul class="nho sai"><li><b>A, B, C:</b> phát biểu đúng</li></ul></div>
+      </div>
+    </section>
+
+<!-- ================= 4. Lò phản ứng + clip ================= -->
+<section class="man" id="m4a">
+  <div class="top"><span class="so">4/6 · Lò phản ứng</span><span>phút 15–21</span><span class="tap">tr.34 · Ghi chú 5</span></div>
+  <div class="hai">
+    <div class="fig flo"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 404 146" role="img" aria-label="Sơ đồ nhà máy điện hạt nhân"><defs><marker id="nmd" viewBox="0 0 19.22 18.68" markerWidth="19.22" markerHeight="18.68" refX="14.43" refY="9.34" markerUnits="userSpaceOnUse" orient="auto"><path d="M2.4,2.4 L14.43,9.34 L2.4,16.29" fill="none" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="8" stroke="context-stroke"/></marker></defs><rect x="2" y="58" width="82" height="56" rx="3" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="43" y="92" font-size="20.16" fill="#1c2540" text-anchor="middle">Lò</text><line x1="85" y1="86" x2="105" y2="86" stroke="#1c2540" stroke-width="2.02" marker-end="url(#nmd)"/><rect x="106" y="58" width="82" height="56" rx="3" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="147" y="82" font-size="20.16" fill="#1c2540" text-anchor="middle">Trao đổi</text><text x="147" y="104" font-size="20.16" fill="#1c2540" text-anchor="middle">nhiệt</text><line x1="189" y1="86" x2="209" y2="86" stroke="#1c2540" stroke-width="2.02" marker-end="url(#nmd)"/><rect x="210" y="58" width="82" height="56" rx="3" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="251" y="82" font-size="20.16" fill="#1c2540" text-anchor="middle">Tua</text><text x="251" y="104" font-size="20.16" fill="#1c2540" text-anchor="middle">bin</text><line x1="293" y1="86" x2="313" y2="86" stroke="#1c2540" stroke-width="2.02" marker-end="url(#nmd)"/><rect x="314" y="58" width="82" height="56" rx="3" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="355" y="82" font-size="20.16" fill="#1c2540" text-anchor="middle">Máy</text><text x="355" y="104" font-size="20.16" fill="#1c2540" text-anchor="middle">phát</text><rect x="26" y="12" width="10" height="44" fill="#5b6478" stroke="#1c2540" stroke-width="2"/><rect x="46" y="12" width="10" height="44" fill="#5b6478" stroke="#1c2540" stroke-width="2"/><text x="68" y="38" font-size="20.16" fill="#1c2540" text-anchor="start">thanh điều khiển</text><text x="355" y="139" font-size="22.4" fill="#b3261e" text-anchor="middle">điện</text></svg></div>
+    <div class="ben">
+      <p class="kw">🔑 Giữ $k = 1$ bằng thanh điều khiển</p>
+      <p>Thanh (bo, cađimi) <b class="o">hấp thụ</b> nơtron:<br>đẩy vào ⇒ $k$ <b class="o">giảm</b>; kéo ra ⇒ $k$ <b class="o">tăng</b></p>
+      <p>Giữ $k=$ <b class="o">1</b>: công suất không đổi</p>
+      <p>Nhiệt → <b class="o">bộ trao đổi nhiệt</b> → <b class="o">tua bin</b></p>
+      <p class="nho">Nhiên liệu: urani làm giàu (vài % U-235).</p>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m4b">
+  <div class="top"><span class="so">4/6 · Thí nghiệm dựng lại</span><span>phút 15–21 · 46 giây + 3 lần dừng</span><span class="tap">tr.34 · Ghi chú 5</span></div>
+  <div class="vg vuong" data-bat="0.4" data-het="46.5">
+    <div class="vk"><video data-phude="[[0.4, 7.29, &quot;Ghim đổ kéo ghim bên cạnh&quot;], [27.24, 32.84, &quot;Bìa cắt bớt đường lan&quot;], [47.58, 54.55, &quot;Ghim cách nhau xa hơn&quot;]]" src="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l12-phanbach-02-20261226-3.mp4" poster="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l12-phanbach-02-20261226-3.webp" preload="metadata" playsinline title="Che dần bàn ghim"></video><p class="pd"></p></div>
+    <div class="ben">
+      <div class="buoc" data-t="-1"><p class="nhin">Nhìn vào: che bớt lưới ghim thì dây chuyền đổi thế nào?</p><p class="nho">Clip dừng 3 lần cho lớp đoán.</p></div>
+      <div class="buoc" data-t="0.4"><p class="hoi">Ghim đổ làm đổ ghim bên cạnh,<br>như nơtron mồi phân hạch tiếp theo.</p><p class="hoi">Tấm bìa che bớt lưới ghim.</p></div>
+      <div class="buoc" data-t="14.5" data-dung><p class="hoi de-c">Lấy bìa che <b class="ts">30 %</b> rồi <b class="ts">60 %</b> lưới ghim. Số ghim đổ sẽ:</p>
+        <ol class="opt lo" style="font-size:.86em"><li><b>A.</b> Giảm theo đúng tỉ lệ phần bị che</li><li><b>B.</b> Gần như không đổi cho tới khi che kín</li><li data-dung><b>C.</b> Giảm mạnh, có mức che làm dây chuyền tắt sớm</li><li><b>D.</b> Tăng lên vì bi chỉ rơi vào phần còn hở</li></ol></div>
+      <div class="buoc" data-t="14.6"><p class="hoi">Thả bi ở ba mức che, đếm ghim đổ.</p></div>
+      <div class="buoc" data-t="26.0" data-dung><table class="bang"><tr><td>che 0 %</td><td class="ns">36 · 34 · 37</td></tr><tr><td>che 30 %</td><td class="ns">12 · 10 · 11</td></tr><tr><td>che 60 %</td><td class="ns">4 · 5 · 3</td></tr></table><p class="hoi de-c">Che <b class="ts">30 %</b> mà còn chỉ khoảng 1/3. Đáp án dự đoán? Vì sao giảm mạnh thế?</p></div>
+      <div class="buoc" data-t="26.1"><p class="so-lon">C: giảm mạnh, tắt sớm</p><p class="hoi">Ghim bị che còn cắt mọi nhánh lan tiếp từ nó: $k$ tụt dưới 1.</p></div>
+      <div class="buoc" data-t="38.6" data-dung><p class="so-lon">"Thanh điều khiển làm nguội lò."</p><p class="hoi">Đúng hay sai? Vì sao?</p></div>
+      <div class="buoc" data-t="38.7"><p class="hoi">Sai: thanh hấp thụ nơtron, giảm $k$.</p></div>
+      <div class="buoc" data-t="46.5"><p class="so-lon">Đẩy thanh vào: $k$ giảm · kéo ra: $k$ tăng</p><p class="hoi de-c">Lò chạy ổn định: giữ <b class="ts">$k=1$</b>.</p><p class="nho">Cảnh cuối clip (ghim 3 cm) không chiếu: để ôn trên web.</p></div>
+    </div>
+  </div>
+    <div class="vnut"><button class="vn" data-v="tiep">▶ Phát</button><button class="vn phu" data-v="lai">↺ Xem lại đoạn</button><span class="moc"></span></div>
+</section>
+
+<!-- ================= 5. Nhiệt hạch, bài toán mẫu ================= -->
+<section class="man" id="m5a">
+  <div class="top"><span class="so">5/6 · Nhiệt hạch</span><span>phút 21–27</span><span class="tap">tr.34 · Ghi chú 6</span></div>
+  <div class="giua">
+    <div class="fig fnh"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 322 100" role="img" aria-label="Phản ứng nhiệt hạch đơteri với triti"><defs><marker id="nh" viewBox="0 0 15.32 14.89" markerWidth="15.32" markerHeight="14.89" refX="11.5" refY="7.45" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.91,1.91 L11.5,7.45 L1.91,12.98" fill="none" stroke-width="1.91" stroke-linejoin="miter" stroke-miterlimit="8" stroke="context-stroke"/></marker></defs><circle cx="34" cy="50" r="26" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text font-size="14.78" fill="#1c2540" text-anchor="end"><tspan x="23.656" y="46.1">2</tspan><tspan x="23.656" y="61.5">1</tspan></text><text x="25.656" y="56" font-size="24.64" fill="#1c2540">H</text><text x="76" y="58" fill="#1c2540" font-size="29.12" text-anchor="middle">+</text><circle cx="118" cy="50" r="26" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text font-size="14.78" fill="#1c2540" text-anchor="end"><tspan x="107.656" y="46.1">3</tspan><tspan x="107.656" y="61.5">1</tspan></text><text x="109.656" y="56" font-size="24.64" fill="#1c2540">H</text><line x1="152" y1="50" x2="178" y2="50" stroke="#1c2540" stroke-width="2.02" marker-end="url(#nh)"/><circle cx="214" cy="50" r="30" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text font-size="16.13" fill="#1c2540" text-anchor="end"><tspan x="202.352" y="45.2">4</tspan><tspan x="202.352" y="62">2</tspan></text><text x="204.352" y="56" font-size="26.88" fill="#1c2540">He</text><text x="261" y="58" fill="#1c2540" font-size="29.12" text-anchor="middle">+</text><circle cx="296" cy="50" r="10" fill="#fff" stroke="#1f5fa8" stroke-width="2.02"/><text x="296" y="92" fill="#1f5fa8" font-size="22.4" text-anchor="middle">n</text></svg></div>
+    <p class="kw">🔑 Nhiệt độ cực cao · Mật độ lớn · Đủ lâu</p>
+    <p>Hạt nhân <b class="o">nhẹ</b> kết hợp → <b class="o">nặng hơn</b></p>
+    <p class="nho">D + T → He + n, toả cỡ 17,6 MeV</p>
+    <p>Cần <b class="o">$10^7$–$10^8$</b> K (thực tế), mật độ <b class="o">đủ lớn</b>, <b class="o">đủ lâu</b> · tự nhiên: <b class="o">Mặt trời, các sao</b></p>
+  </div>
+</section>
+
+<section class="man" id="m5b">
+  <div class="top"><span class="so">5/6 · Mặt trời là lò nhiệt hạch</span><span>phút 21–27</span><span class="tap">tr.34 · Ghi chú 6 · hình p–p</span></div>
+  <div class="fig f2"><div class="h3d" style="position:relative;aspect-ratio:440/222"><img class="figure" src="/assets/bai-hoc-3d/phan-hach-h4-nhiet-hach.webp" alt="a) Bốn prôtôn kết hợp thành hạt nhân heli gồm 2 prôtôn và 2 nơtron, phát ra 2 positron và 2 neutrino, toả 26,7 MeV. b) Mặt trời: lõi khoảng 15 triệu K, lực hấp dẫn ép khối khí vào lõi" width="1200" height="605" loading="lazy" decoding="async" style="display:block;width:100%;max-width:none;height:auto;margin:0;padding:0;background:none;border-radius:0;box-shadow:none"><svg viewBox="0 0 440 222" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="inherit" style="position:absolute;inset:0;width:100%;height:100%"><text x="14" y="22" fill="currentColor" font-size="15" font-weight="600" text-anchor="start">a) Phản ứng nhiệt hạch</text><text x="362" y="22" fill="currentColor" font-size="16" font-weight="600" text-anchor="middle">b) Mặt trời</text><text x="26.0" y="87.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><text x="26.0" y="118.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><text x="57.0" y="87.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><text x="57.0" y="118.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><text x="144.5" y="90.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><text x="169.5" y="90.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">n</text><text x="144.5" y="115.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">n</text><text x="169.5" y="115.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><line x1="80" y1="97.5" x2="102.7" y2="97.5" stroke="#f87171" stroke-width="2.8"/><path d="M120.0,97.5 L96.2,103.5 L102.2,97.5 L96.2,91.5 Z" fill="#f87171"/><text x="98" y="56" fill="#f87171" font-size="14" font-weight="600" text-anchor="middle">kết hợp</text><text x="150" y="152" fill="#34d399" font-size="14" font-weight="600" text-anchor="middle">He-4 = 2p + 2n</text><line x1="186" y1="84" x2="198.0" y2="75.5" stroke="#38bdf8" stroke-width="2.8"/><path d="M207.0,69.0 L197.2,81.9 L197.6,75.8 L191.6,74.1 Z" fill="#38bdf8"/><text x="212" y="70" fill="#38bdf8" font-size="14" font-weight="600" text-anchor="start">2e⁺</text><line x1="186" y1="111" x2="198.0" y2="119.5" stroke="#38bdf8" stroke-width="2.8"/><path d="M207.0,126.0 L191.6,120.9 L197.6,119.2 L197.2,113.1 Z" fill="#38bdf8"/><text x="212" y="134" fill="#38bdf8" font-size="14" font-weight="600" text-anchor="start">2 neutrino</text><text x="14" y="188" fill="#fb923c" font-size="15" font-weight="600" text-anchor="start">toả 26,7 MeV</text><text x="14" y="210" fill="currentColor" font-size="14" font-weight="600" text-anchor="start">điện tích: 4 = 2 (He) + 2 (e⁺)</text><text x="362" y="105" fill="#431407" font-size="14" font-weight="800" text-anchor="middle">lõi</text><path d="M408.2 119.1L416.5 122.6" fill="none" stroke="#fb923c" stroke-width="2.4"/><path d="M381.1 146.2L384.6 154.5" fill="none" stroke="#fb923c" stroke-width="2.4"/><path d="M342.9 146.2L339.4 154.5" fill="none" stroke="#fb923c" stroke-width="2.4"/><path d="M315.8 119.1L307.5 122.6" fill="none" stroke="#fb923c" stroke-width="2.4"/><path d="M315.8 80.9L307.5 77.4" fill="none" stroke="#fb923c" stroke-width="2.4"/><path d="M342.9 53.8L339.4 45.5" fill="none" stroke="#fb923c" stroke-width="2.4"/><path d="M381.1 53.8L384.6 45.5" fill="none" stroke="#fb923c" stroke-width="2.4"/><path d="M408.2 80.9L416.5 77.4" fill="none" stroke="#fb923c" stroke-width="2.4"/><line x1="392.4" y1="130.4" x2="383.1" y2="121.1" stroke="#7f1d1d" stroke-width="2.6"/><path d="M376.1,114.1 L389.0,120.8 L383.4,121.4 L382.8,127.0 Z" fill="#7f1d1d"/><line x1="331.6" y1="130.4" x2="340.9" y2="121.1" stroke="#7f1d1d" stroke-width="2.6"/><path d="M347.9,114.1 L341.2,127.0 L340.6,121.4 L335.0,120.8 Z" fill="#7f1d1d"/><line x1="331.6" y1="69.6" x2="340.9" y2="78.9" stroke="#7f1d1d" stroke-width="2.6"/><path d="M347.9,85.9 L335.0,79.2 L340.6,78.6 L341.2,73.0 Z" fill="#7f1d1d"/><line x1="392.4" y1="69.6" x2="383.1" y2="78.9" stroke="#7f1d1d" stroke-width="2.6"/><path d="M376.1,85.9 L382.8,73.0 L383.4,78.6 L389.0,79.2 Z" fill="#7f1d1d"/><text x="362" y="188" fill="currentColor" font-size="14" font-weight="600" text-anchor="middle">lõi ~15 triệu K</text><text x="362" y="208" fill="#f87171" font-size="14" font-weight="600" text-anchor="middle">hấp dẫn ép vào lõi</text></svg></div><span class="nho hso">Hình 4</span></div>
+</section>
+
+<section class="man" id="cau5">
+    <div class="top"><span class="so">5/6 · Câu 5</span><span>phút 21–27 · 30 giây</span><span class="tap">tr.34 · Câu 5</span></div>
+      <div class="giua">
+        <p class="hoi de-c"><b>Câu 5.</b> Điều kiện để phản ứng nhiệt hạch xảy ra là:</p>
+        <ol class="opt lo">
+          <li><b>A.</b> có nơtron chậm bắn vào các hạt nhân nhẹ.</li>
+          <li><b>B.</b> nhiệt độ phòng, áp suất thấp, duy trì đủ lâu.</li>
+          <li data-dung><b>C.</b> nhiệt độ $10^7$–$10^8$ K, mật độ lớn, duy trì đủ lâu.</li>
+          <li><b>D.</b> chỉ cần đặt hai hạt nhân nhẹ sát nhau.</li>
+        </ol>
+        <button class="mo" data-mo="acau5">Mở đáp án</button>
+        <div class="an" id="acau5" hidden><p><b>C.</b> Cần đủ cả ba: rất nóng, đủ đặc, đủ lâu.</p><ul class="nho sai"><li><b>A:</b> đó là phân hạch</li><li><b>B, D:</b> hạt nhân đẩy nhau, phải rất nóng mới lại gần được</li></ul></div>
+      </div>
+    </section>
+
+<section class="man" id="m5d">
+  <div class="top"><span class="so">5/6 · Câu 6</span><span>phút 21–27 · 30 giây</span><span class="tap">tr.34 · Câu 6</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 6.</b> Phân hạch khác nhiệt hạch ở chỗ:</p>
+    <ol class="opt lo">
+          <li><b>A.</b> phân hạch toả năng lượng, còn nhiệt hạch thu năng lượng.</li>
+          <li><b>B.</b> phân hạch cần nhiệt độ rất cao, nhiệt hạch xảy ra ở nhiệt độ thường.</li>
+          <li><b>C.</b> phân hạch chỉ có trong lòng sao, nhiệt hạch chỉ có trong lò phản ứng.</li>
+          <li data-dung><b>D.</b> phân hạch: hạt nhân nặng vỡ ra; nhiệt hạch: hạt nhân nhẹ kết hợp lại.</li>
+        </ol>
+    <button class="mo" data-mo="a6">Mở đáp án</button>
+    <div class="an" id="a6" hidden><p><b>D.</b> Cả hai đều toả năng lượng.</p><ul class="nho sai"><li><b>A:</b> nhiệt hạch cũng toả</li><li><b>B:</b> đổi chỗ điều kiện nhiệt độ</li><li><b>C:</b> đổi chỗ nơi xảy ra</li></ul></div>
+  </div>
+</section>
+
+<section class="man" id="m5e">
+  <div class="top"><span class="so">5/6 · Bài toán mẫu</span><span>phút 21–27</span><span class="tap">tr.45 · ô 45·1 · khoanh Đúng/Sai</span></div>
+  <p>${}^{1}_{0}\mathrm{n}+{}^{235}_{92}\mathrm{U}\to{}^{140}_{54}\mathrm{Xe}+{}^{94}_{38}\mathrm{Sr}+x\,{}^{1}_{0}\mathrm{n}$</p>
+  <p class="nho">$m_{\mathrm U}=235{,}0439$; $m_{\mathrm n}=1{,}0087$; $m_{\mathrm{Xe}}=139{,}9216$; $m_{\mathrm{Sr}}=93{,}9154$ (u); $M_{\mathrm U}=235$ g/mol; $N_A=6{,}02\cdot10^{23}\ \text{mol}^{-1}$</p>
+  <table class="bang ds">
+    <tbody>
+      <tr><td>a)</td><td>Mỗi phân hạch này sinh ra 3 nơtron.</td></tr>
+      <tr><td>b)</td><td>Năng lượng toả ra của một phân hạch xấp xỉ 185 MeV.</td></tr>
+      <tr><td>c)</td><td>1,0 g U-235 phân hạch hết toả khoảng $7{,}6\cdot10^{10}$ J.</td></tr>
+      <tr><td>d)</td><td>Lò có $k=1{,}02$ thì công suất lò đang giảm dần.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="man" id="m5f">
+  <div class="top"><span class="so">5/6 · Bài toán mẫu</span><span>phút 21–27</span><span class="tap">tr.45 · ô 45·1 · giải</span></div>
+  <div class="giua">
+    <div class="an nhap"><p><b>Làm mẫu a) Sai.</b> $1+235=140+94+x$<br>→ $x=2$</p></div>
+    <button class="mo" data-mo="m5gb">Mở b)</button>
+    <div class="an" id="m5gb" hidden><p><b>Đúng.</b> $\Delta m=236{,}0526-235{,}8544=0{,}1982$ u<br>$W=0{,}1982\cdot931{,}5\approx185$ MeV</p></div>
+    <button class="mo" data-mo="m5gc">Mở c)</button>
+    <div class="an" id="m5gc" hidden><p><b>Đúng.</b> $N=\frac{1}{235}\cdot6{,}02\cdot10^{23}\approx2{,}56\cdot10^{21}$<br>$W\approx2{,}56\cdot10^{21}\cdot184{,}6\cdot1{,}6\cdot10^{-13}\approx7{,}6\cdot10^{10}$ J</p></div>
+    <button class="mo" data-mo="m5gd">Mở d)</button>
+    <div class="an" id="m5gd" hidden><p><b>Sai.</b> $k=1{,}02>1$: số phân hạch tăng dần, công suất <b>tăng</b></p></div>
+  </div>
+</section>
+
+<section class="man" id="m5g">
+  <div class="top"><span class="so">5/6 · Câu 7</span><span>phút 21–27 · 30 giây</span><span class="tap">tr.35 · Câu 7</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 7.</b> Mỗi phân hạch U-235 toả trung bình <b class="ts">$200\ \mathrm{MeV}$</b>; <b class="ts">$1\ \mathrm{MeV}=1{,}6\cdot10^{-13}\ \mathrm{J}$</b>. Số phân hạch cần để toả ra <b class="ts">$1\ \mathrm{J}$</b> là:</p>
+    <ol class="opt lo hang">
+          <li data-dung><b>A.</b> $3{,}1\cdot10^{10}$</li>
+          <li><b>B.</b> $3{,}1\cdot10^{13}$</li>
+          <li><b>C.</b> $1{,}25\cdot10^{10}$</li>
+          <li><b>D.</b> $6{,}25\cdot10^{12}$</li>
+        </ol>
+    <button class="mo" data-mo="a7">Mở đáp án</button>
+    <div class="an" id="a7" hidden><p><b>A.</b> $200\cdot1{,}6\cdot10^{-13}=3{,}2\cdot10^{-11}$ J; $1/3{,}2\cdot10^{-11}\approx3{,}1\cdot10^{10}$. Ghi luôn vào Câu 7 (tr.35).</p>
+      <ul class="nho sai"><li><b>B:</b> lấy 1 MeV $=1{,}6\cdot10^{-16}$ J</li><li><b>C:</b> lấy 500 MeV</li><li><b>D:</b> quên nhân 200</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= 6. Bẫy, trả bài, quay lại, đề 1193 ================= -->
+<section class="man" id="m6a">
+  <div class="top"><span class="so">6/6 · Ba cái bẫy</span><span>phút 27–30 · 20 giây</span><span class="tap">tr.38 · ô 38·3</span></div>
+  <div class="giua">
+    <div class="bay"><p class="nhan">Bẫy 1–3 <span class="nho">· đánh dấu ☐ bẫy từng sập</span></p><ul>
+      <li><b>"U-235 tự vỡ."</b> Cần <b>nơtron</b> bắn vào.</li>
+      <li><b>"Khối lượng bảo toàn."</b> Khối lượng nghỉ <b>không</b>.</li>
+      <li><b>"Phân hạch, nhiệt hạch là một."</b> Nặng vỡ – nhẹ ghép.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="man" id="m6b">
+  <div class="top"><span class="so">6/6 · Trả bài</span><span>phút 27–30 · viết 1 phút rồi mới mở</span><span class="tap">tr.33 · Ghi chú 3, 4</span></div>
+  <div class="giua">
+    <p class="hoi">3. Phân hạch là gì? Vì sao phân hạch U-235 toả năng lượng?</p>
+    <button class="mo" data-mo="t3">Mở Ghi chú 3</button>
+    <div class="an" id="t3" hidden><p>Hạt nhân rất nặng hấp thụ nơtron, vỡ thành hai mảnh nhẹ hơn. Hai mảnh bền hơn ($E_{lkr}$ tăng) nên tổng khối lượng nghỉ giảm.</p></div>
+    <p class="hoi">4. Hệ số nhân nơtron $k$ là gì? Ý nghĩa ba trường hợp?</p>
+    <button class="mo" data-mo="t4">Mở Ghi chú 4</button>
+    <div class="an" id="t4" hidden><p>$k=N_{\text{sau}}/N_{\text{trước}}$ · $k&lt;1$ tắt dần · $k=1$ tự duy trì (công suất không đổi) · $k&gt;1$ tăng nhanh.</p></div>
+  </div>
+</section>
+
+<section class="man" id="m6c">
+  <div class="top"><span class="so">6/6 · Quay lại nhà máy</span><span>phút 29–30</span><span class="tap">tr.32 · Dự đoán · ghi đáp án, đúng/sai</span></div>
+  <div class="hai">
+    <div class="fig fph"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 330 190" role="img" aria-label="Phân hạch urani-235"><defs><marker id="phu" viewBox="0 0 15.7 15.26" markerWidth="15.7" markerHeight="15.26" refX="11.78" refY="7.63" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.96,1.96 L11.78,7.63 L1.96,13.3" fill="none" stroke-width="1.96" stroke-linejoin="miter" stroke-miterlimit="8" stroke="context-stroke"/></marker></defs><circle cx="16" cy="95" r="8" fill="#fff" stroke="#1f5fa8" stroke-width="2.02"/><text x="16" y="78" font-size="20.16" fill="#1f5fa8" text-anchor="middle">n</text><line x1="28" y1="95" x2="54" y2="95" stroke="#1f5fa8" stroke-width="2.02" marker-end="url(#phu)"/><circle cx="98" cy="95" r="38" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text font-size="18.82" fill="#1c2540" text-anchor="end"><tspan x="100.8" y="91.6">235</tspan><tspan x="100.8" y="110.4">92</tspan></text><text x="102.3" y="103.96000000000001" font-size="31.36" fill="#1c2540" text-anchor="start">U</text><line x1="134" y1="74" x2="170" y2="50" stroke="#1c2540" stroke-width="2.02" marker-end="url(#phu)"/><line x1="134" y1="116" x2="170" y2="140" stroke="#1c2540" stroke-width="2.02" marker-end="url(#phu)"/><circle cx="204" cy="38" r="32" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text font-size="14.78" fill="#1c2540" text-anchor="end"><tspan x="201.4" y="35.4">144</tspan><tspan x="201.4" y="50.1">56</tspan></text><text x="202.9" y="45.04" font-size="24.64" fill="#1c2540" text-anchor="start">Ba</text><circle cx="204" cy="152" r="32" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text font-size="14.78" fill="#1c2540" text-anchor="end"><tspan x="198.5" y="149.4">89</tspan><tspan x="198.5" y="164.1">36</tspan></text><text x="200.0" y="159.04" font-size="24.64" fill="#1c2540" text-anchor="start">Kr</text><line x1="142" y1="95" x2="262" y2="95" stroke="#1f5fa8" stroke-width="2.02" stroke-dasharray="6 4" marker-end="url(#phu)"/><circle cx="278" cy="73" r="8" fill="#fff" stroke="#1f5fa8" stroke-width="2.02"/><circle cx="278" cy="95" r="8" fill="#fff" stroke="#1f5fa8" stroke-width="2.02"/><circle cx="278" cy="117" r="8" fill="#fff" stroke="#1f5fa8" stroke-width="2.02"/><text x="294" y="101" font-size="22.4" fill="#1f5fa8" text-anchor="start">3n</text><path d="M98 50 q-7 -7 0 -14 t0 -14 t0 -8" fill="none" stroke="#b3261e" stroke-width="1.8"/><text x="78" y="24" font-size="24.64" fill="#b3261e" text-anchor="middle"><tspan font-style="italic">γ</tspan></text></svg></div>
+    <div class="ben">
+      <p class="nhin">Không có lửa, nhiệt lấy từ đâu?</p>
+      <button class="mo" data-mo="a8">Mở: năng lượng đến từ…</button>
+      <div class="an" id="a8" hidden><p><b>B.</b> Hạt nhân urani vỡ ra; phần khối lượng nghỉ hụt thành năng lượng $W=\Delta m\,c^2$.</p>
+        <ul class="nho sai"><li><b>A:</b> hoá học chỉ đụng lớp êlectron, toả ít hơn hàng triệu lần</li><li><b>C, D:</b> không phải nguồn nhiệt của lò</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m6d">
+  <div class="top"><span class="so">6/6 · Kiểm tra lý thuyết</span><span>phút 30–45</span><span class="tap">xem điểm …/19 trên web</span></div>
+  <div class="qr"><svg viewBox="-4 -4 41 41" role="img" aria-label="Mã QR mở đề 1193" shape-rendering="crispEdges"><rect x="-4" y="-4" width="41" height="41" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM17 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM1 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM23 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM0 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM11 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM19 31h1v1h-1zM23 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM24 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1z" fill="#000"/></svg></div>
+  <p class="made">Mã đề <b>1193</b> · 19 câu · 15 phút</p>
+  <p class="nho" style="text-align:center">thachlab → Quét mã, hoặc gõ số đề 1193 · làm một mình, nộp xong mới cất máy</p>
+</section>
+
+<section class="man ve-nha" id="m6e">
+  <div class="top"><span class="so">Về nhà theo Tập, Bài 22 (IV) và Bài 24</span><span class="tap">chụp lại màn này</span></div>
+  <ul>
+    <li><b>tr.32</b> viết đáp án đúng ở dòng "Dự đoán:" · đọc lại Mục tiêu</li>
+    <li><b>Kiểm tra nhanh:</b> câu nào trên lớp chưa khoanh thì làm nốt, câu sai thì tự sửa</li>
+    <li><b>tr.32–34</b> dòng Ghi chú 1–7: trả lời các dòng còn trống (dòng đã ghi trên lớp thì bỏ)</li>
+    <li><b>tr.40</b> ô Đề BTVN: ghi đề thầy giao trên web</li>
+    <li><b>tr.41–45</b> bài tập mẫu theo dạng (làm theo lời thầy dặn)</li>
+    <li><b>tr.36–38</b> Tóm tắt lý thuyết, đọc tại nhà</li>
+  </ul>
+</section>
+
+<section class="man du-phong" id="m2b">
+  <div class="top"><span class="so">Dự phòng · Tự kiểm tra 1</span><span>phút 3–9</span><span class="tap">Câu thêm · không in trong Tập</span></div>
+  <div class="giua">
+    <p class="hoi" style="font-size:1.1em;text-align:center">${}^{235}_{92}\mathrm{U}+{}^{1}_{0}\mathrm{n}\to{}^{144}_{56}\mathrm{Ba}+{}^{89}_{36}\mathrm{Kr}+x\,{}^{1}_{0}\mathrm{n}$</p>
+    <p>Cộng $A$ hai vế: …… ⇒ $x=$ …… &nbsp;<span class="nho">(30 giây, tự làm ra nháp)</span></p>
+    <button class="mo" data-mo="g2">Mở</button>
+    <div class="an" id="g2" hidden><p>$235+1=144+89+x$ ⇒ $x=3$</p>
+      <p class="nho">Kiểm điện tích: $92+0=56+36$ khớp. Quên nơtron bắn vào ở vế trái thì ra $x=2$.</p></div>
+  </div>
+</section>
+
+<section class="man du-phong" id="m3d">
+  <div class="top"><span class="so">Dự phòng · Câu thêm</span><span>phút 9–15</span><span class="tap">Câu thêm · không in trong Tập</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu thêm.</b> Ba thế hệ nơtron liên tiếp: <b class="ts">5 000; 4 000; 3 200</b>. Hệ số nhân và dây chuyền?</p>
+    <ol class="opt lo hai-cot">
+      <li data-dung><b>A.</b> $k=0{,}8$: tắt dần</li>
+      <li><b>B.</b> $k=1{,}25$: tăng nhanh</li>
+      <li><b>C.</b> $k=1$: tự duy trì</li>
+      <li><b>D.</b> $k=0{,}2$: tắt dần</li>
+    </ol>
+    <button class="mo" data-mo="a4">Mở đáp án</button>
+    <div class="an" id="a4" hidden><p><b>A.</b> $4\,000/5\,000=3\,200/4\,000=0{,}8&lt;1$.</p><ul class="nho sai"><li><b>B:</b> chia ngược</li><li><b>C:</b> "giảm đều" chưa phải $k=1$</li><li><b>D:</b> lấy phần giảm $1\,000/5\,000$</li></ul></div>
+  </div>
+</section>
+
+<section class="man du-phong" id="m5c">
+  <div class="top"><span class="so">Dự phòng · Câu thêm</span><span>phút 21–27</span><span class="tap">Câu thêm · không in trong Tập</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu thêm.</b> Lò nhiệt hạch trên Trái Đất cần nhiệt độ cỡ <b class="ts">$10^8$ K</b> chủ yếu để:</p>
+    <ol class="opt lo" style="font-size:.88em">
+      <li data-dung><b>A.</b> Hạt nhân đủ động năng thắng lực đẩy điện giữa chúng</li>
+      <li><b>B.</b> Nơtron chậm lại, dễ bị hấp thụ</li>
+      <li><b>C.</b> Nhiên liệu vượt khối lượng tới hạn</li>
+      <li><b>D.</b> Các hạt nhân nhẹ tự vỡ ra như chất phóng xạ</li>
+    </ol>
+    <button class="mo" data-mo="a5">Mở đáp án</button>
+    <div class="an" id="a5" hidden><p><b>A.</b></p><ul class="nho sai"><li><b>B, C:</b> là chuyện của phân hạch</li><li><b>D:</b> nhiệt hạch là kết hợp, không phải vỡ ra</li></ul></div>
+  </div>
+</section>
+
+<script>(function(){
+  function toggle(btn){
+    var id=btn.getAttribute('data-mo'), box=document.getElementById(id), open=btn.getAttribute('aria-expanded')==='true';
+    if(box){ box.hidden=open; }
+    document.querySelectorAll('.an-o[data-o="'+id+'"]').forEach(function(s){ s.style.visibility=open?'hidden':'visible'; });
+    btn.setAttribute('aria-expanded', open?'false':'true');
+    btn.textContent = open ? btn.dataset.label : btn.dataset.label.replace(/^Mở:?\s*/, 'Ẩn ');
+    // mở đáp án của câu biểu quyết thì tô phương án đúng trong cùng màn
+    var sec=btn.closest('.man');
+    if(sec && (/^(a|r)/.test(id) || btn.hasAttribute('data-to'))){ sec.querySelectorAll('ol.opt li[data-dung]').forEach(function(li){ li.classList.toggle('dung', !open); }); }
+  }
+  document.querySelectorAll('[data-chep]').forEach(function(d){ var s=document.querySelector('#'+d.dataset.chep+' .fig svg'); if(s) d.appendChild(s.cloneNode(true)); });
+  document.querySelectorAll('button.mo').forEach(function(b){
+    b.dataset.label=b.textContent; b.setAttribute('aria-expanded','false');
+    var id=b.getAttribute('data-mo'); if(document.getElementById(id)) b.setAttribute('aria-controls',id);
+    b.addEventListener('click',function(){toggle(b)});
+  });
+  document.querySelectorAll('.an-o').forEach(function(s){ s.style.visibility='hidden'; });
+  // Dòng giáo viên (bước "2/6 · …", phút, ghi chú) và màn .du-phong chỉ hiện khi bấm G — tivi chỉ để mã trang/ô Tập.
+  document.querySelectorAll('.top>span:not(.tap)').forEach(function(x){ if(!x.classList.contains('so') || /^\s*\d+\s*\/\s*\d+\s*·/.test(x.textContent)) x.classList.add('gv-chi'); });
+  try{ if(localStorage.getItem('tren-lop-gv')==='1') document.body.classList.add('gv'); }catch(e){}
+  var tatCa=[].slice.call(document.querySelectorAll('.man'));
+  function ds(){ return tatCa.filter(function(s){ return s.getClientRects().length>0; }); }
+  var mans=tatCa;
+  function cur(){ mans=ds(); var y=window.scrollY+window.innerHeight*0.35, k=0; mans.forEach(function(s,i){ if(s.offsetTop<=y) k=i; }); return k; }
+  function go(d){ var k=Math.max(0,Math.min(ds().length-1,cur()+d)); mans[k].scrollIntoView({behavior:'smooth'}); }
+  function manHien(){ var k=cur(); return mans[k]; }
+  function doiGv(){ var c=manHien(); var on=document.body.classList.toggle('gv'); try{ localStorage.setItem('tren-lop-gv',on?'1':'0'); }catch(e){} canCo(); if(c && c.getClientRects().length) c.scrollIntoView(); }
+  // clip có điểm dừng: bắt đầu từ data-bat, tự dừng ở mỗi .buoc[data-dung] và ở data-het; Enter/Space/bấm video = phát tiếp
+  var vgs=[].slice.call(document.querySelectorAll('.vg')).map(function(g){
+    var v=g.querySelector('video'), sec=g.closest('.man'), bs=[].slice.call(g.querySelectorAll('.buoc'));
+    var bat=+g.dataset.bat, het=+g.dataset.het, raf=0, chay=false, o=-1;
+    var dung=bs.filter(function(b){return b.hasAttribute('data-dung')}).map(function(b){return +b.dataset.t}).concat([het]);
+    var qua=dung.map(function(){return false});
+    var moc=sec.querySelector('.moc'), nutTiep=sec.querySelector('[data-v="tiep"]');
+    dung.forEach(function(){ moc.appendChild(document.createElement('i')); });
+    var pdO=g.querySelector('.pd'), pds=v.dataset.phude?JSON.parse(v.dataset.phude):[];
+    function phuDe(){ if(!pdO) return; var t=v.currentTime, x=(!chay||v.paused)?null:pds.filter(function(p){return t>=p[0]&&t<p[1]})[0]; var c=x?x[2]:''; if(pdO.textContent!==c) pdO.textContent=c; }
+    function ve(){
+      phuDe();
+      var t=chay?v.currentTime:-1, hien=bs[0];
+      if(o>=0) t=dung[o];   // đang đứng ở điểm dừng: hiện đúng ô của điểm đó
+      bs.forEach(function(b){ if(+b.dataset.t<=t+0.001) hien=b; });
+      bs.forEach(function(b){ b.classList.toggle('hien', b===hien); });
+      [].forEach.call(moc.children,function(c,i){ c.classList.toggle('qua', qua[i]); });
+      nutTiep.textContent = qua[qua.length-1] ? '→ Sang màn sau' : (!chay ? '▶ Phát' : (v.paused ? '▶ Phát tiếp' : '❚❚ Tạm dừng'));
+    }
+    function lap(){
+      var t=v.currentTime;
+      for(var i=0;i<dung.length;i++){ if(!qua[i] && t>=dung[i]-0.02){ qua[i]=true; o=i; v.pause(); break; } }
+      ve(); if(!v.paused) raf=requestAnimationFrame(lap);
+    }
+    v.addEventListener('play',function(){ o=-1; cancelAnimationFrame(raf); raf=requestAnimationFrame(lap); ve(); });
+    v.addEventListener('pause',ve);
+    function tiep(){
+      // <body data-mo-truoc>: clip đang dừng mà bước hiện tại còn nút "Mở" chưa bấm → phím Tiếp mở đáp án trước (bài Lực ma sát)
+      var mo=document.body.hasAttribute('data-mo-truoc') && g.querySelector('.buoc.hien button.mo[aria-expanded="false"]');
+      if(v.paused && mo){ toggle(mo); ve(); return; }
+      if(qua[qua.length-1]){ go(1); return; }
+      if(!chay){ chay=true; v.currentTime=bat; }
+      if(v.paused) v.play(); else v.pause();
+    }
+    function lai(){
+      if(!chay) return;
+      var t=v.currentTime, tu=bat;
+      dung.forEach(function(d,i){ if(qua[i] && d<t-0.3) tu=d; });
+      dung.forEach(function(d,i){ if(d>tu+0.001) qua[i]=false; });
+      o=-1; v.currentTime=tu; v.play();
+    }
+    v.addEventListener('click',tiep);
+    nutTiep.addEventListener('click',tiep);
+    sec.querySelector('[data-v="lai"]').addEventListener('click',lai);
+    ve();
+    return {sec:sec, tiep:tiep};
+  });
+  document.addEventListener('keydown',function(e){
+    var t=e.target;
+    if(t.isContentEditable){ if(e.key==='Enter'||e.key==='Escape'){ e.preventDefault(); t.blur(); } return; }
+    if(t.closest && (t.closest('button')||t.closest('video')) && (e.key==='Enter'||e.key===' ')) return;
+    var vg=vgs.filter(function(x){return x.sec===manHien()})[0];
+    if(vg && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); vg.tiep(); return; }
+    if((e.key==='g'||e.key==='G') && !e.ctrlKey && !e.metaKey){ e.preventDefault(); doiGv(); return; }
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); go(1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(-1); }
+    else if(e.key==='Enter'){ var b=manHien().querySelector('button.mo[aria-expanded="false"]'); if(b){ e.preventDefault(); toggle(b); } }
+  });
+  // rời màn thì dừng clip đang chạy
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting) return; var r=en.target.getBoundingClientRect(); /* tín hiệu có thể đến trễ: đo lại chỗ đứng thật rồi mới dừng */ if(Math.min(r.bottom,innerHeight)-Math.max(r.top,0) <= r.height*.2) en.target.pause(); }); },{threshold:.2});
+    document.querySelectorAll('video').forEach(function(v){ io.observe(v); });
+  }
+  // Tự co chữ (22/12/2026): .hai/.vg/.ben canh giữa nên chữ dài tràn lên TRÊN, đè câu hỏi mà scrollHeight không báo; máy phóng chữ
+  // (iPad, cỡ chữ lớn) thì đè nặng. Đo từng màn khi mở hết đáp án (cỡ chữ không nhảy khi bấm Mở); thừa thì co cả màn cho vừa.
+  function thua(s){
+    var t=Math.max(s.scrollHeight-s.clientHeight, s.scrollWidth-s.clientWidth);
+    [].forEach.call(s.querySelectorAll('.hai,.vg,.ben,.giua,.buoc'),function(o){
+      if(!o.getClientRects().length) return; var b=o.getBoundingClientRect();
+      [].forEach.call(o.children,function(c){ if(!c.getClientRects().length) return; var r=c.getBoundingClientRect(); t=Math.max(t,b.top-r.top,r.bottom-b.bottom,r.right-b.right); });
+    });
+    return t;
+  }
+  function thuaMo(s){
+    var bs=[].slice.call(s.querySelectorAll('.vg .buoc')); if(!bs.length) return thua(s);
+    var hien=bs.filter(function(b){return b.classList.contains('hien')}), t=0;
+    bs.forEach(function(x){ bs.forEach(function(y){ y.classList.toggle('hien',y===x); }); t=Math.max(t,thua(s)); });
+    bs.forEach(function(y){ y.classList.toggle('hien',hien.indexOf(y)>=0); });
+    return t;
+  }
+  function canCo(){
+    tatCa.forEach(function(s){ s.style.fontSize=''; s.removeAttribute('data-co'); });
+    if(window.innerWidth<=760) return;
+    tatCa.forEach(function(s){
+      if(!s.getClientRects().length) return;
+      var an=[].filter.call(s.querySelectorAll('.an'),function(a){return a.hidden}); an.forEach(function(a){ a.hidden=false; });
+      if(thuaMo(s)>2){
+        var goc=parseFloat(getComputedStyle(s).fontSize), thap=.45, cao=1;
+        for(var i=0;i<7;i++){ var k=(thap+cao)/2; s.style.fontSize=goc*k+'px'; if(thuaMo(s)>2) cao=k; else thap=k; }
+        s.style.fontSize=goc*thap+'px'; s.setAttribute('data-co',thap.toFixed(2));
+      }
+      an.forEach(function(a){ a.hidden=true; });
+    });
+  }
+  window.trenLopCanCo=canCo; window.trenLopThua=thuaMo;
+  var hen=0; window.addEventListener('resize',function(){ clearTimeout(hen); hen=setTimeout(function(){ var c=manHien(); canCo(); if(c && window.innerWidth>760) c.scrollIntoView({behavior:'instant'}); },150); });
+  window.addEventListener('load',canCo);
+  document.addEventListener('DOMContentLoaded',function(){
+    if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+    canCo(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(canCo);
+  });
+})();
+</script>
+</body>
+</html>

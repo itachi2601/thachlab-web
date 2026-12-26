@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thực hành đo ℰ, r của pin · trên lớp</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>/* Bản chiếu cho TIVI 50 inch: một cột, mỗi màn một ý, cỡ chữ tính theo chiều cao màn (vh)
+   nên lên 1080p hay 4K chữ vẫn chiếm cùng tỉ lệ. Chữ thường = 5,2% chiều cao màn (~3,2 cm trên tivi 50"). */
+/* Màu = token nền sáng của web (app/globals.css, docs/MAU-NEN-SANG.md): ink/muted/primary/ok/warn/danger.
+   Lệch có chủ ý: nền trắng (web #f5f7fa) và đường kẻ đậm hơn (web rgba .10) để rõ trên tivi xa 6–8 m. */
+:root{
+  --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:rgba(15,23,42,.2);
+  --accent:#1d4ed8; --ok:#047857; --ok-bg:#ecfdf5; --no:#b91c1c; --warn-bg:#fffbeb; --warn:#b45309;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}  /* iPad/iPhone không tự phóng chữ */
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:min(5.2vh,2.95vw);line-height:1.32}
+.man{height:100vh;scroll-snap-align:start;padding:2.5vh 4vw 2vh;display:flex;flex-direction:column;gap:1.6vh;border-bottom:4px solid var(--line);overflow:hidden}
+.top{display:flex;align-items:center;gap:.8em;font-size:.62em;color:var(--muted);font-weight:700}
+.top .so{color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+.top .tap{margin-left:auto}
+.tap{display:inline-block;font-weight:800;color:var(--warn);background:var(--warn-bg);border:3px solid #e8b04a;border-radius:999px;padding:.05em .7em;white-space:nowrap;font-size:1.15em}
+h1,h2{margin:0;line-height:1.15}
+h1{font-size:2.4em} h2{font-size:1.3em}
+p{margin:0}
+ul{margin:0;padding-left:1.1em} li{margin:.12em 0}
+/* ul.cap = ý mẹ (đậm) + ý con thụt vào, đầu dòng ◦ (không dùng gạch "–": dễ nhầm dấu âm trước kí hiệu/số, thầy chốt 19/12/2026): mỗi ý một dòng, phân cấp (thầy chốt 18/12/2026) */
+/* ul.sai = giải thích phương án sai, mỗi phương án một dòng (thầy chốt 18/12/2026) */
+ul.sai{list-style:none;padding-left:0} ul.sai li{margin:.05em 0}
+ul.cap>li{font-weight:700} ul.cap ul{font-weight:400;list-style:"◦  ";padding-left:1.3em}
+.giua{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6vh}
+.hoi{font-weight:800}
+/* Đề bài: lời chữ thường, chỉ thông số (.ts, de_bai.py gắn lúc build) và nhãn "Câu n." đậm (thầy chiếu thử tivi, 23/12/2026) */
+.hoi.de-c{font-weight:400} .hoi.de-c b,.ts{font-weight:800} .ts{white-space:nowrap} .ts .katex{font-weight:700}
+.ts .katex .mathnormal{font-weight:700}
+ol.opt{list-style:none;margin:0;padding:0;display:grid;gap:.7vh}
+ol.opt li{border:4px solid var(--line);border-radius:14px;padding:.12em .55em}
+ol.opt li b{display:inline-block;min-width:1.5em}
+ol.opt.hang{grid-template-columns:repeat(4,1fr);text-align:center}
+ol.opt.hang li b{min-width:0;margin-right:.3em}
+.lo .dung{border-color:var(--ok);background:var(--ok-bg)}
+button.mo,a.mo,button.vn{align-self:flex-start;display:inline-block;text-decoration:none;font:inherit;font-size:.68em;font-weight:800;color:#fff;background:var(--accent);
+  border:0;border-radius:999px;padding:.35em 1.1em;cursor:pointer;min-height:44px}
+button.mo[aria-expanded="true"]{background:#94a3b8}
+button.vn.phu{background:#64748b}
+.nut{display:flex;gap:.6em;flex-wrap:wrap}
+.an[hidden]{display:none}
+.an{border-left:10px solid var(--ok);background:var(--ok-bg);border-radius:0 14px 14px 0;padding:.25em .7em}
+.an.nhap{border-color:var(--warn);background:var(--warn-bg)}
+.nho{font-size:.7em;color:var(--muted)}
+.fig{display:flex;justify-content:center;min-height:0}
+.fig svg{height:100%;width:auto;max-width:100%;color:var(--ink)}
+/* chữ gạch chân xanh = đúng chữ của ô trống trong Tập (mục 19 góp ý) */
+.o{color:var(--accent);text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.14em}
+.hai{flex:1;min-height:0;display:flex;gap:3vw;align-items:center}
+.hai>.fig{flex:none;width:44%;height:100%;align-items:center}
+.hai>.ben{gap:1.6vh}
+ol.opt.hai-cot{grid-template-columns:1fr 1fr}
+.gian{flex:1;min-height:0} .gian svg{height:100%}
+.f4 svg{height:100%}
+/* Khung "phải nhớ" giống trang bài trên web (app/globals.css .tl-fx/.tl-keep, thầy chốt 21/10/2026): viền màu mực,
+   nền surface-2, huy hiệu tròn 📌 ở góc phải trên. Nét viền 4px thay 2px của web để rõ trên tivi.
+   .fx = công thức (tuỳ chọn .ten tên công thức, ul.dn bảng "trong đó" như .tl-fx-def) · .chot = Chốt mục (.nhan + 🎯 .chot-h)
+   .bay = bẫy ⚠️ (.tl-trap, màu warn) · .kw = dòng 🔑 từ khoá in đậm ngay dưới tiêu đề mục, chép đúng chữ của web. */
+.fx,.chot,.bay{position:relative;border:4px solid var(--ink);border-radius:16px;background:#eef1f6;padding:.12em .6em .1em;margin-top:.32em}
+.fx{padding-left:1em;padding-right:1em}  /* chừa chỗ huy hiệu 📌, công thức vẫn giữa khung */
+.fx::before,.chot::before,.bay::before{content:"📌";position:absolute;top:-.5em;right:.5em;width:1.24em;height:1.24em;display:grid;place-items:center;
+  border-radius:50%;background:#fff;border:4px solid var(--ink);font-size:.82em;line-height:1;transform:rotate(8deg)}
+.bay{border-color:var(--warn);background:#fff8ec} .bay::before{content:"⚠️";border-color:var(--warn)}
+.fx{font-size:1.45em;text-align:center}
+.fx .ten,.chot .nhan,.bay .nhan{font-size:.62em;font-weight:800;text-align:left;padding-right:2em}
+.fx ul.dn{list-style:none;font-size:.62em;margin:.3em 0 0;padding:.3em 0 0;border-top:3px dashed var(--line);display:grid;grid-template-columns:max-content 1fr;gap:.15em .5em;text-align:left}
+.fx ul.dn>li{display:contents} .fx ul.dn .ky{text-align:right;white-space:nowrap} .fx ul.dn .ky::after{content:" :"}
+.chot .chot-h{font-weight:700;margin:.15em 0 .3em}
+.kw{font-weight:800}
+/* Hình lấy từ trang bài (<!--HINHn-->, build.py): ảnh <img> cũng vừa khung như SVG; .hso = "Hình n" đúng số trên web */
+.fig img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.fig .h3d{height:100%;max-width:100%} .fig .h3d>img{height:100%!important;object-fit:contain}  /* ảnh 3D + lớp vectơ: cùng thu vừa khung nên không lệch nhau */
+.fig{position:relative} .hso{position:absolute;left:0;bottom:0;font-size:.55em;color:var(--muted);font-weight:700}
+table{border-collapse:collapse;width:100%}
+th,td{border:3px solid var(--line);padding:.12em .4em;text-align:left;vertical-align:middle}
+th{background:#eef2f7;font-size:.8em}
+td.trong{min-width:4.5em;font-weight:800;color:var(--accent);text-align:center;outline:none}
+td.trong:focus{background:#eef4ff}
+td.ns{color:var(--ok);font-weight:400;text-align:center}
+/* màn clip: video dọc 9:16 bên trái cao hết màn, cột phải chữ to (câu hỏi ở điểm dừng) — N8, V2, V12 */
+.vg{flex:1;min-height:0;display:flex;gap:3vw}
+.vg video{height:100%;aspect-ratio:9/16;flex:none;background:#000;border-radius:12px;cursor:pointer}
+.vg.ngang{gap:2.5vw}
+.vg.ngang video{height:auto;width:min(60vw,calc(78vh*16/9));aspect-ratio:16/9;align-self:center}
+/* clip gần vuông 1000×972: phụ đề một dòng NGAY DƯỚI hình, tối đa nửa màn để cột câu hỏi không bị ép (N8) */
+.vg.vuong{gap:2.5vw}
+.vk{flex:none;width:min(48vw,calc(70vh*1000/972));align-self:center;display:flex;flex-direction:column;gap:.8vh}
+.vk video{height:auto;width:100%;aspect-ratio:1000/972}
+.pd{margin:0;min-height:1.35em;font-size:.68em;line-height:1.35;font-weight:600;text-align:center}
+.ben{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.buoc{display:none;flex-direction:column;gap:2vh} .buoc.hien{display:flex}
+.nhin{font-weight:800;border-left:10px solid var(--accent);padding-left:.5em}
+.so-lon{font-size:1.45em;font-weight:800;color:var(--accent)}
+.bang td,.bang th{text-align:center}
+/* bảng bốn ý Đúng/Sai: câu dài → canh trái, chữ gần cỡ thân màn (N8, C2) */
+.bang.ds .katex{white-space:nowrap} .bang.ds td{text-align:left;font-size:.94em;padding:.12em .4em} .bang.ds td:first-child{font-weight:800;width:2em}
+.vnut{display:flex;align-items:center;gap:.6em}
+.moc{display:flex;gap:.35em;margin-left:.4em} .moc i{width:.5em;height:.5em;border-radius:50%;border:3px solid var(--accent)} .moc i.qua{background:var(--accent)}
+.qr svg{display:block;height:62vh;width:auto;margin:0 auto}
+.made{font-size:1.5em;text-align:center}
+.made b{color:var(--accent)}
+/* N1, N4: dòng giáo viên + màn dự phòng ẩn trên tivi, phím G bật (khung.js gắn .gv-chi) */
+.top .gv-chi,.man.du-phong{display:none}
+body.gv .top .gv-chi{display:inline} body.gv .man.du-phong{display:flex}
+.dk{display:none} body.gv .dk{display:block}  /* dòng gợi ý phím đè chữ đáy màn → chỉ hiện ở chế độ G */
+.man.du-phong .top .so::before{content:"Dự phòng · "}
+.dk{position:fixed;right:12px;bottom:10px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+@media (max-width:760px){
+  html{scroll-snap-type:none}
+  body{font-size:18px}
+  .man{height:auto;min-height:0;padding:18px 16px 22px;overflow:visible}
+  .fig,.gian{height:auto!important;flex:none} .hai{flex-direction:column} .hai>.fig{width:100%;height:auto} .fig svg{width:100%;height:auto}
+  .vg{flex-direction:column} .vg video{height:70vh;align-self:center} .vg.ngang video{height:auto;width:100%} .vk{width:100%} .vk video{height:auto}
+  ol.opt.hang{grid-template-columns:1fr 1fr}
+  .qr svg{height:auto;width:100%;max-width:320px}
+  .top{flex-wrap:wrap}
+  .dk{display:none}
+}
+@media print{html{scroll-snap-type:none}.man{height:auto;page-break-after:always}button.mo,a.mo,.dk,video,.vnut{display:none}.buoc{display:flex}.an[hidden]{display:block}.top .gv-chi{display:inline}.man.du-phong{display:flex}}
+
+/* riêng bài (chuyen-khung.py tách từ CSS cũ) */
+.hai>.fig.rong{width:56%}
+.hai>.fig.hep{width:34%}
+.hai>.fig.vua{width:40%}
+.f3 svg,.f4 svg{overflow:visible}
+ol.opt.hang3{grid-template-columns:repeat(3,1fr);text-align:center}
+ol.opt.hang3 li b{min-width:0;margin-right:.3em}
+.fig svg [fill="#38bdf8"]{fill:#0369a1}
+.fig svg [stroke="#38bdf8"]{stroke:#0369a1}
+.fig svg [fill="#f87171"]{fill:#dc2626}
+.fig svg [stroke="#f87171"]{stroke:#dc2626}
+.fig svg [fill="#34d399"]{fill:#047857}
+.fig svg [stroke="#34d399"]{stroke:#047857}
+.fig svg [fill="#fb923c"]{fill:#c2410c}
+.fig svg [stroke="#fb923c"]{stroke:#c2410c}
+.f2 svg text,.f4 svg text,.f5 svg text{font-size:20px}
+.f1 svg text{font-size:26px}
+.f3 svg text{font-size:22px}
+.hai>.fig.f3.vua{width:50%}
+#m3a .f3 svg text{font-size:21px}
+#m3c>.bay{margin-top:0}
+#m3c .hai>.ben{gap:.6vh}
+#m3c ol.opt li{padding:.03em .55em}
+#m3a .ben{gap:1vh}
+.f2 svg,.f1 svg,.f4 svg,.f5 svg{overflow:visible}
+@media (max-width:760px){.f1,.f2,.f3,.f4,.f5,.f6,.gian{height:auto;flex:none} .bang td,.bang th{padding:.1em .1em;font-size:.7em}}
+.de{border:4px solid var(--line);border-radius:14px;padding:.2em .6em}
+</style>
+
+<!-- Nguồn: theory.html bài 45 (Thực hành đo ℰ, r của pin) + ruột tập scripts/ruot-tap/l11-bai26.mjs (Tập bài 26: Ghi chú 1–6 tr.59–61, Tóm tắt đọc tại nhà tr.62–66, mã ô t·k tuyệt đối);
+     hình: dấu TAP:ten = hình hinh-l11-bai26.mjs của Tập (build_tren_lop.py).
+     Clip (mốc 24/12/2026, xem khung hình thật):
+       tn-l11-do-sdd-pin-03-20261226-3 (hở mạch / có tải): bắt 8,1 · dừng 14,2 · 24,35 · hết 28,5 (trước "Rút ra").
+       tn-l11-do-sdd-pin-01-20261224 (đo pin cũ): bắt 7,2 · dừng 14,97 · 37,4 · 52,4 · hết 64,7.
+       tn-l11-do-sdd-pin-02-20261226-3 (pin mới, màn dự phòng d1): bắt 0,4 · dừng 14,3 · 38,8 · hết 51,0.
+     Không dùng PhET. -->
+
+<!-- ================= 0–1. Mở bài, nhắc Bài 25 ================= -->
+
+<section class="man" id="m0" data-buoc="0">
+  <div class="top"><span class="so">Vật lí 11 · Bài 26 · Thực hành</span><span>30 phút học · 15 phút đề</span><span class="tap">Tập bài 26 · tr.59</span></div>
+  <div class="giua">
+    <h1>Đo suất điện động và điện trở trong của pin</h1>
+    <p class="nho">Hôm nay làm được:</p>
+    <ul>
+      <li>Lắp mạch, ghi bảng $(I,U)$</li>
+      <li>Vẽ $U$ theo $I$, đọc $\mathcal E$ và $r$</li>
+      <li>Ghi kết quả kèm sai số</li>
+    </ul>
+  </div>
+</section>
+
+<section class="man" id="nb" data-buoc="1">
+  <div class="top"><span class="so">1/11 · Nhắc Bài 25</span><span>phút 0–1</span><span class="tap">chỉ hỏi miệng</span></div>
+  <h2>Hiệu suất nguồn (nhắc lại Bài 25)</h2>
+  <div class="giua">
+    <p class="hoi">Nguồn $\mathcal E$ đang cấp dòng, hai cực còn $U$. Hiệu suất $H$ bằng gì?</p>
+    <button class="mo" data-mo="n1">Mở</button>
+    <div class="an" id="n1" hidden>
+      <div class="fx"><p class="ten">Hiệu suất của nguồn điện</p>$H=\dfrac{U}{\mathcal E}$</div>
+    </div>
+    <p class="nho">Hôm nay: đo $U$ để tìm $\mathcal E$ và $r$ của pin.</p>
+  </div>
+</section>
+
+<!-- ================= 2. Câu hỏi mở và dự đoán ================= -->
+
+<section class="man" id="m1" data-buoc="2">
+  <div class="top"><span class="so">2/11 · Câu hỏi mở</span><span>phút 1–3 · khoanh, đáp án cuối tiết</span><span class="tap">tr.59 · Dự đoán</span></div>
+  <div class="hai">
+    <div class="fig f1 hep"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 320 182" role="img" aria-label="Số chỉ vôn kế hai đầu một viên pin trước và sau khi nối động cơ"><defs><marker id="xd1" viewBox="0 0 15.23 14.8" markerWidth="15.23" markerHeight="14.8" refX="11.43" refY="7.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.9,1.9 L11.43,7.4 L1.9,12.9" fill="none" stroke-width="1.9" stroke-linejoin="miter" stroke-miterlimit="8" stroke="context-stroke"/></marker></defs><rect x="38" y="28" width="62" height="40" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="69" y="55" fill="#1c2540" font-size="22.4" text-anchor="middle">1,50 V</text><line x1="69" y1="68" x2="69" y2="92" stroke="#1c2540" stroke-width="2.02"/><line x1="47" y1="101" x2="91" y2="101" stroke="#1c2540" stroke-width="2.02"/><line x1="58" y1="119" x2="80" y2="119" stroke="#1c2540" stroke-width="6"/><text x="97" y="119" fill="#1c2540" font-size="22.4" text-anchor="start">+</text><line x1="69" y1="119" x2="69" y2="142" stroke="#1c2540" stroke-width="2.02"/><text x="69" y="168" fill="#1c2540" font-size="22.4" text-anchor="middle">không nối gì</text><rect x="190" y="28" width="62" height="40" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="221" y="55" fill="#1c2540" font-size="22.4" text-anchor="middle">1,06 V</text><line x1="221" y1="68" x2="221" y2="92" stroke="#1c2540" stroke-width="2.02"/><line x1="199" y1="101" x2="243" y2="101" stroke="#1c2540" stroke-width="2.02"/><line x1="210" y1="119" x2="232" y2="119" stroke="#1c2540" stroke-width="6"/><text x="249" y="119" fill="#1c2540" font-size="22.4" text-anchor="start">+</text><line x1="221" y1="119" x2="221" y2="142" stroke="#1c2540" stroke-width="2.02"/><line x1="221" y1="92" x2="290" y2="92" stroke="#1c2540" stroke-width="2.02"/><line x1="290" y1="92" x2="290" y2="112" stroke="#1c2540" stroke-width="2.02"/><circle cx="290" cy="130" r="18" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="290" y="138" fill="#1c2540" font-size="22.4" text-anchor="middle">M</text><line x1="290" y1="148" x2="290" y2="142" stroke="#1c2540" stroke-width="2.02"/><line x1="290" y1="142" x2="221" y2="142" stroke="#1c2540" stroke-width="2.02"/><text x="256" y="168" fill="#1c2540" font-size="22.4" text-anchor="middle">động cơ quay</text></svg></div>
+    <div class="ben">
+      <div class="de"><p>Xe đồ chơi chạy pin AA đứng ì. Vôn kế đo hai đầu viên pin lúc chưa lắp vào xe chỉ <b class="ts">$1{,}50$ V</b>; lúc động cơ đang quay chỉ còn <b class="ts">$1{,}06$ V</b>. Vì sao số đo tụt đi?</p></div>
+      <ol class="opt">
+          <li><b>A.</b> Đồng hồ đo sai mỗi khi có dòng chạy trong mạch</li>
+          <li><b>B.</b> Động cơ “hút” bớt suất điện động của viên pin</li>
+          <li><b>C.</b> Có dòng thì pin sụt áp bên trong, pin cũ sụt nhiều</li>
+          <li><b>D.</b> Pin hết năng lượng, chỉ còn “điện áp ảo” ở hai cực</li>
+        </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. Hiện tượng: chỉ khi có dòng số vôn kế mới tụt ================= -->
+
+<section class="man" id="h3" data-buoc="3">
+  <div class="top"><span class="so">3/11 · Hiện tượng</span><span>phút 3–5 · 2 điểm dừng</span><span class="tap">tr.59 · Ghi chú 1</span></div>
+  <div class="vg vuong" data-bat="8.1" data-het="28.5">
+    <div class="vk"><video data-phude="[[0.4, 8.28, &quot;Số liệu mô phỏng.&quot;], [29.31, 37.95, &quot;1,50 V chia hai phần.&quot;], [52.31, 59.13, &quot;Pin này: r ≈ 0,8 Ω.&quot;]]" src="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l11-do-sdd-pin-03-20261226-3.mp4" poster="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l11-do-sdd-pin-03-20261226-3.webp" preload="metadata" playsinline title="Pin cũ đo lúc hở mạch và lúc có tải"></video><p class="pd"></p></div>
+    <div class="ben">
+      <div class="buoc" data-t="-1"><p class="nhin">Nhìn vào: số vôn kế hai cực pin cũ.</p></div>
+      <div class="buoc" data-t="8.1"><p class="hoi">Cùng một viên pin, hai thiết bị.</p></div>
+      <div class="buoc" data-t="14.2" data-dung><p class="hoi de-c">Thay xe bằng đèn <b class="ts">$16\ \Omega$</b>. Đóng K, vôn kế chỉ khoảng:</p><ol class="opt"><li><b>A.</b> $1{,}06$ V, như khi chạy xe</li><li><b>B.</b> $1{,}43$ V, gần $1{,}50$ V</li><li><b>C.</b> Đúng $1{,}50$ V, như hở mạch</li><li><b>D.</b> Dưới $1{,}06$ V, thấp hơn khi chạy xe</li></ol></div>
+      <div class="buoc" data-t="14.3"><p class="hoi">Đóng K, đọc hai đồng hồ.</p></div>
+      <div class="buoc" data-t="24.35" data-dung><p class="hoi de-c">Vôn kế hở mạch đọc <b class="ts">$1{,}50$ V</b>. Số ấy có còn đúng khi pin đang cấp dòng?</p></div>
+      <div class="buoc" data-t="28.5"><p class="hoi">Ghi vào Ghi chú 1.</p></div>
+    </div>
+  </div>
+  <div class="vnut"><button class="vn" data-v="tiep">▶ Phát</button><button class="vn phu" data-v="lai">↺ Xem lại đoạn</button><span class="moc"></span></div>
+</section>
+
+<!-- ================= 4. Khái niệm: đường thẳng U–I của pin ================= -->
+
+<section class="man" id="m2a" data-buoc="4">
+  <div class="top"><span class="so">4/11 · Đường U–I của pin</span><span>phút 5–6</span><span class="tap">tr.59 · Ghi chú 2</span></div>
+  <div class="hai">
+    <div class="fig f2"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 320 186" role="img" aria-label="Đường thẳng U theo I đi xuống, hai điểm trên đường"><defs><marker id="dt1" viewBox="0 0 15.23 14.8" markerWidth="15.23" markerHeight="14.8" refX="11.43" refY="7.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.9,1.9 L11.43,7.4 L1.9,12.9" fill="none" stroke-width="1.9" stroke-linejoin="miter" stroke-miterlimit="8" stroke="context-stroke"/></marker></defs><line x1="56" y1="150" x2="300" y2="150" stroke="#1c2540" stroke-width="2.02"/><line x1="56" y1="150" x2="56" y2="18" stroke="#1c2540" stroke-width="2.02"/><path d="M290,144.5 L300,150 L290,155.5" fill="none" stroke="#1c2540" stroke-width="2" stroke-miterlimit="8"/><path d="M50.5,28 L56,18 L61.5,28" fill="none" stroke="#1c2540" stroke-width="2" stroke-miterlimit="8"/><text x="300" y="174" fill="#1c2540" font-size="22.4" text-anchor="end"><tspan font-style="italic">I</tspan> (A)</text><text x="66" y="26" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">U</tspan> (V)</text><line x1="56" y1="52" x2="276" y2="140" stroke="#1c2540" stroke-width="2.02"/><line x1="56" y1="74.4" x2="112" y2="74.4" stroke="#5b6478" stroke-width="2" stroke-dasharray="5 4"/><line x1="112" y1="74.4" x2="112" y2="150" stroke="#5b6478" stroke-width="2" stroke-dasharray="5 4"/><circle cx="112" cy="74.4" r="5.5" fill="#1c2540"/><text x="50" y="81.4" fill="#1c2540" font-size="22.4" text-anchor="end"><tspan font-style="italic">U</tspan><tspan font-size="16.8" dy="5">1</tspan><tspan dy="-5"> </tspan></text><text x="112" y="174" fill="#1c2540" font-size="22.4" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan font-size="16.8" dy="5">1</tspan><tspan dy="-5"> </tspan></text><line x1="56" y1="115.2" x2="214" y2="115.2" stroke="#5b6478" stroke-width="2" stroke-dasharray="5 4"/><line x1="214" y1="115.2" x2="214" y2="150" stroke="#5b6478" stroke-width="2" stroke-dasharray="5 4"/><circle cx="214" cy="115.2" r="5.5" fill="#1c2540"/><text x="50" y="122.2" fill="#1c2540" font-size="22.4" text-anchor="end"><tspan font-style="italic">U</tspan><tspan font-size="16.8" dy="5">2</tspan><tspan dy="-5"> </tspan></text><text x="214" y="174" fill="#1c2540" font-size="22.4" text-anchor="middle"><tspan font-style="italic">I</tspan><tspan font-size="16.8" dy="5">2</tspan><tspan dy="-5"> </tspan></text><circle cx="56" cy="52" r="5.5" fill="#b3261e"/><text x="50" y="46" fill="#b3261e" font-size="22.4" text-anchor="end"><tspan font-style="italic">E</tspan></text><text x="48" y="174" fill="#1c2540" font-size="22.4" text-anchor="end">0</text></svg></div>
+    <div class="ben">
+      <p class="kw">🔑 Dốc xuống · cắt trục U tại <span class="o">$\mathcal E$</span> · hệ số góc <span class="o">$-r$</span></p>
+      <div class="fx"><p class="ten">Đường thẳng $U$–$I$ của pin</p>$U=$ <b class="o">$\mathcal E-Ir$</b></div>
+            <p>Hai điểm trên đường, $I_1&lt;I_2$:</p>
+      <div class="fx">$r=\dfrac{U_1-U_2}{I_2-I_1}$</div>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m2b" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 1</span><span>phút 6–7 · 30 giây</span><span class="tap">tr.60 · Câu 1</span></div>
+  <div class="giua">
+    <div class="de"><p>Câu 1. Đường thẳng $U$–$I$ của một pin cắt trục $U$ tại <b class="ts">$1{,}50\ \mathrm V$</b> và đi qua điểm <b class="ts">$(0{,}50\ \mathrm A;\ 1{,}10\ \mathrm V)$</b>. Điện trở trong của pin là</p></div>
+    <ol class="opt lo hang"><li data-dung><b>A.</b> $0{,}8\ \Omega$</li><li><b>B.</b> $2{,}2\ \Omega$</li><li><b>C.</b> $3{,}0\ \Omega$</li><li><b>D.</b> $1{,}25\ \Omega$</li></ol>
+    <button class="mo" data-mo="a2b">Mở đáp án</button>
+    <div class="an" id="a2b" hidden><p><b>A.</b> $r=\dfrac{1{,}50-1{,}10}{0{,}50}=0{,}8\ \Omega$</p><ul class="nho sai"><li><b>B:</b> lấy $U/I$</li><li><b>C:</b> lấy $\mathcal E/I$</li></ul></div>
+  </div>
+</section>
+
+<section class="man" id="c3" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 3</span><span>phút 7–8 · 30 giây</span><span class="tap">tr.60 · Câu 3</span></div>
+  <div class="giua">
+    <p class="nhan">Bẫy 1: số ghi trên pin</p><div class="de"><p>Câu 3. Pin <b class="ts">$\mathcal E=1{,}50$ V</b>, <b class="ts">$r=0{,}8\ \Omega$</b> nối động cơ kéo dòng <b class="ts">$0{,}50$ A</b>. Hiệu điện thế hai đầu động cơ là</p></div>
+    <ol class="opt lo hang"><li><b>A.</b> $1{,}50$ V</li><li><b>B.</b> $1{,}90$ V</li><li data-dung><b>C.</b> $1{,}10$ V</li><li><b>D.</b> $0{,}40$ V</li></ol>
+    <button class="mo" data-mo="a5a">Mở đáp án</button>
+    <div class="an" id="a5a" hidden><p><b>C.</b> $U=1{,}50-0{,}50\cdot0{,}8=1{,}10$ V. Hở mạch mới đọc được $\mathcal E=1{,}50$ V.</p><ul class="nho sai"><li><b>A:</b> "vôn kế đọc 1,5 V nên pin cấp 1,5 V"</li><li><b>B:</b> cộng $Ir$</li><li><b>D:</b> đó là $Ir$</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= 5. Đặc điểm: dụng cụ, mạch đo, R0 ================= -->
+
+<section class="man" id="m3a" data-buoc="5">
+  <div class="top"><span class="so">5/11 · Dụng cụ và sơ đồ</span><span>phút 8–9</span><span class="tap">tr.60 · Ghi chú 3</span></div>
+  <div class="hai">
+    <div class="fig f3 vua"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 440 238" role="img" aria-label="Sơ đồ mạch kín: pin, khoá K, ampe kế, điện trở bảo vệ R0 và biến trở Rx nối tiếp; vôn kế mắc song song hai cực pin."><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="70.0,108.0 70.0,50.0 120.0,50.0"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="160.0,50.0 216.0,50.0"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="244.0,50.0 380.0,50.0 380.0,80.0"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="380.0,120.0 380.0,180.0 280.0,180.0"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="200.0,180.0 70.0,180.0 70.0,122.0"/><line x1="58.0" y1="108.0" x2="82.0" y2="108.0" stroke="currentColor" stroke-width="1.8"/><line x1="64.0" y1="122.0" x2="76.0" y2="122.0" stroke="currentColor" stroke-width="5"/><text x="14" y="118" fill="currentColor" font-size="15.68" text-anchor="start"><tspan font-style="italic" font-size="1.1em">E</tspan>, r</text><circle cx="70.0" cy="85.0" r="3" fill="currentColor"/><circle cx="70.0" cy="145.0" r="3" fill="currentColor"/><text x="50" y="82" fill="currentColor" font-size="15.68" text-anchor="start">M</text><text x="50" y="152" fill="currentColor" font-size="15.68" text-anchor="start">N</text><text x="90" y="112" fill="#b3261e" font-size="15.68" text-anchor="middle">+</text><text x="90" y="129" fill="#1f5fa8" font-size="15.68" text-anchor="middle">−</text><circle cx="120.0" cy="50.0" r="3.5" fill="currentColor"/><circle cx="160.0" cy="50.0" r="3.5" fill="currentColor"/><line x1="120.0" y1="50.0" x2="160.0" y2="50.0" stroke="currentColor" stroke-width="1.8"/><text x="140" y="34" fill="currentColor" font-size="15.68" text-anchor="middle">K</text><circle cx="230" cy="50" r="14" fill="none" stroke="#a8500b" stroke-width="1.8"/><text x="230" y="55.0" fill="currentColor" font-size="15.68" text-anchor="middle">A</text><line x1="290.0" y1="50.0" x2="330.0" y2="50.0" stroke="#a8500b" stroke-width="1.8"/><path d="M321.3,45.0 L330.0,50.0 L321.3,55.0" fill="none" stroke="#a8500b" stroke-width="1.8" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt"/><text x="310" y="40" fill="#a8500b" font-size="15.68" text-anchor="middle"><tspan font-style="italic">I</tspan></text><polyline fill="none" stroke="#1f5fa8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="380.0,80.0 386.0,84.0 374.0,88.0 386.0,92.0 374.0,96.0 386.0,100.0 374.0,104.0 386.0,108.0 374.0,112.0 386.0,116.0 380.0,120.0"/><text x="368" y="104" fill="#1f5fa8" font-size="15.68" text-anchor="end"><tspan font-style="italic">R</tspan><tspan baseline-shift="sub" font-size="15.68">0</tspan> = 2 Ω</text><polyline fill="none" stroke="#1f5fa8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="200.0,180.0 208.0,186.0 216.0,174.0 224.0,186.0 232.0,174.0 240.0,186.0 248.0,174.0 256.0,186.0 264.0,174.0 272.0,186.0 280.0,180.0"/><line x1="205.0" y1="200.0" x2="275.0" y2="162.0" stroke="currentColor" stroke-width="1.8"/><path d="M265.0,161.7 L275.0,162.0 L269.8,170.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt"/><text x="240" y="220" fill="#1f5fa8" font-size="15.68" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan baseline-shift="sub" font-size="15.68">x</tspan> (0–100 Ω)</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="70.0,85.0 150.0,85.0 150.0,101.0"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="150.0,129.0 150.0,145.0 70.0,145.0"/><circle cx="150" cy="115" r="14" fill="none" stroke="#17693c" stroke-width="1.8"/><text x="150" y="120.0" fill="currentColor" font-size="15.68" text-anchor="middle">V</text><text x="170" y="120" fill="#17693c" font-size="15.68" text-anchor="start"><tspan font-style="italic">U</tspan></text></svg><span class="nho hso">Hình 2</span></div>
+    <div class="ben">
+      <p class="nho">Pin AA cũ + pin mới · khoá K · biến trở $R_x$: $0$–$100\ \Omega$ · $R_0=2{,}0\ \Omega$ · ampe kế thang $2$ A, vôn kế thang $2$ V</p>
+      <p class="hoi">Nhìn sơ đồ: đồng hồ nào nối tiếp, đồng hồ nào song song với pin?</p>
+      <button class="mo" data-mo="a3a">Mở: cách mắc</button>
+      <div class="an" id="a3a" hidden><p>Ampe kế <b class="o">nối tiếp</b> với $R_0$, $R_x$. Vôn kế <b class="o">song song</b> hai cực pin (M, N).</p><p class="nho">Pin, $R_x$, $R_0$, K: nối tiếp trong mạch kín.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m3b" data-buoc="5">
+  <div class="top"><span class="so">5/11 · Điện trở bảo vệ</span><span>phút 9–10</span><span class="tap">tr.60 · Ghi chú 3</span></div>
+  <div class="giua">
+    <div class="de"><p>Một pin khác (ví dụ): <b class="ts">$\mathcal E=1{,}50$ V</b>, <b class="ts">$r=0{,}30\ \Omega$</b>. Ampe kế đo tối đa <b class="ts">$2$ A</b>.</p></div>
+    <p>$I=\dfrac{\mathcal E}{R_x+R_0+r}$</p>
+    <p class="hoi de-c">Vặn <b class="ts">$R_x=0$</b>. Bỏ $R_0$: $I=$ ? Có <b class="ts">$R_0=2{,}0\ \Omega$</b>: $I=$ ? Cách nào còn trong thang?</p>
+    <button class="mo" data-mo="a3b">Mở đáp án</button>
+    <div class="an" id="a3b" hidden>
+      <p>Bỏ $R_0$: $I=\dfrac{1{,}50}{0{,}30}=$ <b class="o">$5{,}0$ A</b> (quá thang). Có $R_0$: $I=\dfrac{1{,}50}{2{,}0+0{,}30}\approx$ <b class="o">$0{,}65$ A</b>.</p>
+      <p class="nho">$R_0$ chặn dòng lớn khi $R_x=0$.</p>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="c2" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 2</span><span>phút 10 · 30 giây</span><span class="tap">tr.60 · Câu 2</span></div>
+  <div class="giua">
+    <div class="de"><p>Câu 2. Vì sao phải mắc thêm điện trở bảo vệ <b class="ts">$R_0=2{,}0\ \Omega$</b> nối tiếp với biến trở?</p></div>
+    <ol class="opt lo"><li><b>A.</b> Để vôn kế đọc đúng $\mathcal E$ mà không cần ngắt K.</li><li data-dung><b>B.</b> Khi biến trở về $0$, mạch ngoài còn $2\ \Omega$, dòng điện không vọt lên.</li><li><b>C.</b> Để làm tăng suất điện động của pin lên một chút.</li><li><b>D.</b> Để đồ thị $U$–$I$ trở thành một đường thẳng.</li></ol>
+    <button class="mo" data-mo="a2c">Mở đáp án</button>
+    <div class="an" id="a2c" hidden><p><b>B.</b> $R_0$ giữ dòng nhỏ: pin không nóng, ampe kế không quá thang.</p></div>
+  </div>
+</section>
+
+<section class="man" id="m3c" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 4</span><span>phút 11 · 30 giây · bẫy 2: mắc nhầm chỗ đồng hồ</span><span class="tap">tr.60 · Câu 4</span></div>
+  <div class="giua">
+    <div class="de"><p>Câu 4. Một học sinh lỡ mắc ampe kế song song với hai cực pin. Điều gì xảy ra?</p></div>
+    <ol class="opt lo"><li data-dung><b>A.</b> Ampe kế nối tắt hai cực: dòng điện rất lớn, pin nóng, ampe kế quá tải.</li><li><b>B.</b> Ampe kế chỉ $0$, vì không có dòng điện nào đi qua nó.</li><li><b>C.</b> Ampe kế đọc đúng dòng điện qua biến trở nên không sao.</li><li><b>D.</b> Ampe kế làm việc như vôn kế, chỉ đúng $\mathcal E$ của pin.</li></ol>
+    <button class="mo" data-mo="a3c">Mở đáp án</button>
+    <div class="an" id="a3c" hidden><p><b>A.</b> Ampe kế <b class="o">nối tiếp</b>, vôn kế <b class="o">song song</b>.</p><p class="nho">Ampe kế điện trở rất nhỏ, vôn kế rất lớn.</p></div>
+  </div>
+</section>
+
+<section class="man" id="m4a" data-buoc="5">
+  <div class="top"><span class="so">5/11 · Các bước đo, an toàn</span><span>phút 11–13</span><span class="tap">tr.60 · Ghi chú 4</span></div>
+  <ul>
+    <li>K <b class="o">mở</b>, thang <b class="o">$2$ V</b>, <b class="o">$2$ A</b>, kiểm cực</li>
+    <li>$R_x$: $100;\ 20;\ 10;\ 5;\ 2;\ 0\ \Omega$</li>
+    <li>Đóng K, đọc, <b class="o">ngắt ngay</b></li>
+    <li>Thay pin mới, đo lại</li>
+  </ul>
+  <div class="bay"><p class="nhan">An toàn</p><p><b>Không</b> nối thẳng hai cực pin bằng dây hay ampe kế.</p></div>
+  <button class="mo" data-mo="a4a">Mở: vì sao ngắt ngay?</button>
+    <div class="an" id="a4a" hidden><p>Đóng K lâu thì pin <b class="o">nóng</b>, $\mathcal E$ và $r$ <b class="o">thay đổi</b>.</p></div>
+</section>
+
+<!-- ================= 6. Tiến hành đo và xử lí số liệu ================= -->
+
+<section class="man" id="m4b" data-buoc="6">
+  <div class="top"><span class="so">6/11 · Đo pin cũ</span><span>phút 13–15 · 3 điểm dừng</span><span class="tap">tr.64 · ô 64·1 · pin cũ</span></div>
+  <div class="vg vuong" data-bat="7.2" data-het="64.7">
+    <div class="vk"><video data-phude="[[0.4, 5.87, &quot;Pin cũ, số liệu mô phỏng.&quot;], [38.75, 45.25, &quot;Sáu điểm gần thẳng hàng.&quot;], [62.75, 64.73, &quot;Pin vẫn là pin cũ.&quot;]]" src="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l11-do-sdd-pin-01-20261224.mp4" poster="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l11-do-sdd-pin-01-20261224.webp" preload="metadata" playsinline title="Đo pin cũ: sáu nấc biến trở, vẽ U theo I"></video><p class="pd"></p></div>
+    <div class="ben">
+      <div class="buoc" data-t="-1"><p class="nhin">Nhìn vào: hai đồng hồ khi giảm biến trở.</p><p class="nho">Ghi vào bảng tr.64, cột pin cũ.</p></div>
+      <div class="buoc" data-t="7.2"><p class="hoi">K mở trước.</p></div>
+      <div class="buoc" data-t="14.97" data-dung><p class="hoi">Giảm $R_x$ từng nấc, số vôn kế tụt thế nào?</p><ol class="opt"><li><b>A.</b> Tụt đều, mỗi nấc như nhau</li><li><b>B.</b> Tụt ít lúc đầu, mạnh ở các nấc cuối</li><li><b>C.</b> Tụt mạnh lúc đầu, ít ở các nấc cuối</li><li><b>D.</b> Không đổi, vẫn $1{,}50$ V</li></ol></div>
+      <div class="buoc" data-t="15.1"><p class="hoi">Đóng K, đọc nhanh, ngắt K.</p></div>
+      <div class="buoc" data-t="37.4" data-dung><p class="hoi">Đối chiếu với đoán lúc nãy: nấc nào vôn kế tụt nhiều nhất?</p></div>
+      <div class="buoc" data-t="37.5"><p class="hoi">Vẽ $U$ theo $I$.</p></div>
+      <div class="buoc" data-t="52.4" data-dung><p class="hoi">Vì sao giao điểm với trục $U$ chính là $\mathcal E$?</p></div>
+      <div class="buoc" data-t="64.7"><p class="hoi de-c">Để ngỏ: dòng lớn hơn <b class="ts">$0{,}534$ A</b>, còn thẳng không?</p></div>
+    </div>
+  </div>
+  <div class="vnut"><button class="vn" data-v="tiep">▶ Phát</button><button class="vn phu" data-v="lai">↺ Xem lại đoạn</button><span class="moc"></span></div>
+</section>
+
+<section class="man" id="m4c" data-buoc="6">
+  <div class="top"><span class="so">6/11 · Xử lí số liệu</span><span>phút 15–17</span><span class="tap">tr.64 · ô 64·1 · đồ thị</span></div>
+  <table class="bang">
+    <tr><th>$R_x$ ($\Omega$)</th><td>100</td><td>20</td><td>10</td><td>5</td><td>2</td><td>0</td></tr>
+    <tr><th>$I$ (A)</th><td>0,014</td><td>0,066</td><td>0,117</td><td>0,191</td><td>0,311</td><td>0,534</td></tr>
+    <tr><th>$U$ (V)</th><td>1,48</td><td>1,44</td><td>1,40</td><td>1,35</td><td>1,25</td><td>1,06</td></tr>
+  </table>
+  <p class="hoi">Từ bảng này, lấy $\mathcal E$ và $r$ bằng đồ thị thế nào?</p>
+  <button class="mo" data-mo="r4c">Mở: ba việc</button>
+    <div class="an" id="r4c" hidden><ul><li>Chấm $6$ điểm, kẻ đường thẳng đều hai bên</li><li>$\mathcal E$: giao điểm với trục $U$</li><li>$r$: hai điểm trên đường, <b class="o">xa nhau</b></li></ul></div>
+</section>
+
+<!-- ================= 8. Bài mẫu: xử lí bảng số liệu pin cũ ================= -->
+
+<section class="man" id="m8a" data-buoc="8">
+  <div class="top"><span class="so">8/11 · Bài mẫu</span><span>phút 17–18</span><span class="tap">tr.66 · ô 66·1</span></div>
+  <div class="de"><p>Pin cũ, <b class="ts">$R_0=2{,}0\ \Omega$</b>; vôn kế <b class="ts">$\pm0{,}01$ V</b>, ampe kế <b class="ts">$\pm0{,}002$ A</b>.</p><p>a) Vẽ đường thẳng b) $\mathcal E$, $r$ c) Sai số của $r$</p></div>
+  <table class="bang">
+    <tr><th>$R_x$ ($\Omega$)</th><td>100</td><td>20</td><td>10</td><td>5</td><td>2</td><td>0</td></tr>
+    <tr><th>$I$ (A)</th><td>0,014</td><td>0,066</td><td>0,117</td><td>0,191</td><td>0,311</td><td>0,534</td></tr>
+    <tr><th>$U$ (V)</th><td>1,48</td><td>1,44</td><td>1,40</td><td>1,35</td><td>1,25</td><td>1,06</td></tr>
+  </table>
+  <button class="mo" data-mo="m8d">Mở: bảng đọc đề</button>
+    <div class="an" id="m8d" hidden><p>$\mathcal E$: đọc trên trục $U$. $r$: hai điểm trên đường. $\Delta r$: cộng sai số tỉ đối.</p></div>
+</section>
+
+<section class="man" id="m8b" data-buoc="8">
+  <div class="top"><span class="so">8/11 · Bài mẫu</span><span>phút 18–20</span><span class="tap">tr.66 · ô 66·1</span></div>
+  <div class="giua">
+    <div class="nut"><button class="mo" data-mo="b8a">Mở a)</button><button class="mo" data-mo="b8b">Mở b)</button><button class="mo" data-mo="b8c">Mở c)</button></div>
+    <div class="an" id="b8a" hidden><p>a) $6$ điểm nằm đều hai bên đường thẳng.</p></div>
+    <div class="an" id="b8b" hidden><p>b) $\mathcal E=1{,}50$ V. A$(0;\,1{,}50)$, B$(0{,}500;\,1{,}09)$:</p><p>$r=\dfrac{1{,}50-1{,}09}{0{,}500-0}=0{,}82\ \Omega$</p></div>
+    <div class="an" id="b8c" hidden><p>c) $\dfrac{\Delta r}{r}=\dfrac{0{,}02}{0{,}41}+\dfrac{0{,}004}{0{,}500}\approx0{,}057$</p><p><b class="o">$r=0{,}82\pm0{,}05\ \Omega$</b> · $\mathcal E=1{,}50\pm0{,}01$ V</p></div>
+  </div>
+</section>
+
+<!-- ================= 6–7. Pin mới, sai số, Câu 5 và 6 ================= -->
+
+<section class="man" id="m4e" data-buoc="6">
+  <div class="top"><span class="so">6/11 · Pin mới, báo cáo</span><span>phút 20–22</span><span class="tap">tr.64 · bảng pin mới → tr.65 · ô 65·1</span></div>
+  <table class="bang">
+    <tr><th>$R_x$ ($\Omega$) · pin mới</th><td>100</td><td>20</td><td>10</td><td>5</td><td>2</td><td>0</td></tr>
+    <tr><th>$I$ (A)</th><td>0,015</td><td>0,073</td><td>0,129</td><td>0,217</td><td>0,372</td><td>0,701</td></tr>
+    <tr><th>$U$ (V)</th><td>1,58</td><td>1,56</td><td>1,55</td><td>1,53</td><td>1,49</td><td>1,40</td></tr>
+  </table>
+  <p class="nho">Pin cũ: $\mathcal E=1{,}50$ V, $r=0{,}82\ \Omega$. Tính pin mới bằng lần 1 và 6.</p>
+  <p class="hoi">Pin mới: $\mathcal E$ và $r$? So với pin cũ?</p>
+  <button class="mo" data-mo="r4e">Mở đáp án</button>
+  <div class="an" id="r4e" hidden>
+    <p>Pin mới: $\mathcal E=$ <b class="o">$1{,}58$ V</b>, $r=\dfrac{1{,}58-1{,}40}{0{,}701-0{,}015}\approx$ <b class="o">$0{,}26\ \Omega$</b>. $\mathcal E$ gần nhau; <b class="o">$r$ pin cũ lớn hơn nhiều</b>.</p>
+  </div>
+</section>
+
+<section class="man" id="s5" data-buoc="6">
+  <div class="top"><span class="so">6/11 · Sai số</span><span>phút 22–23</span><span class="tap">tr.61 · Ghi chú 5</span></div>
+  <div class="hai">
+    <div class="fig f5"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 320 172" role="img" aria-label="Vôn kế nối sát cực pin hoặc nối qua dây dài"><rect x="30" y="30" width="84" height="32" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="72" y="53" fill="#1c2540" font-size="22.4" text-anchor="middle">pin</text><line x1="30" y1="46" x2="14" y2="46" stroke="#1c2540" stroke-width="2.02"/><line x1="114" y1="46" x2="130" y2="46" stroke="#1c2540" stroke-width="2.02"/><text x="8" y="20" fill="#1c2540" font-size="22.4" text-anchor="start">(1)</text><circle cx="30" cy="46" r="4.5" fill="#1c2540"/><circle cx="114" cy="46" r="4.5" fill="#1c2540"/><line x1="36" y1="62" x2="36" y2="100" stroke="#1c2540" stroke-width="2.02"/><line x1="108" y1="62" x2="108" y2="100" stroke="#1c2540" stroke-width="2.02"/><circle cx="72" cy="118" r="17" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="72" y="125" fill="#1c2540" font-size="22.4" text-anchor="middle">V</text><line x1="36" y1="100" x2="72" y2="100" stroke="#1c2540" stroke-width="2.02"/><line x1="72" y1="100" x2="72" y2="101" stroke="#1c2540" stroke-width="2.02"/><line x1="108" y1="100" x2="72" y2="100" stroke="#1c2540" stroke-width="2.02"/><rect x="198" y="30" width="84" height="32" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="240" y="53" fill="#1c2540" font-size="22.4" text-anchor="middle">pin</text><line x1="198" y1="46" x2="182" y2="46" stroke="#1c2540" stroke-width="2.02"/><line x1="282" y1="46" x2="298" y2="46" stroke="#1c2540" stroke-width="2.02"/><text x="176" y="20" fill="#1c2540" font-size="22.4" text-anchor="start">(2)</text><circle cx="198" cy="46" r="4.5" fill="#1c2540"/><circle cx="282" cy="46" r="4.5" fill="#1c2540"/><line x1="182" y1="46" x2="182" y2="120" stroke="#1c2540" stroke-width="2.02"/><line x1="298" y1="46" x2="298" y2="120" stroke="#1c2540" stroke-width="2.02"/><line x1="182" y1="120" x2="223" y2="120" stroke="#1c2540" stroke-width="2.02"/><line x1="258" y1="120" x2="298" y2="120" stroke="#1c2540" stroke-width="2.02"/><circle cx="240" cy="120" r="17" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="240" y="127" fill="#1c2540" font-size="22.4" text-anchor="middle">V</text><text x="240" y="160" fill="#1c2540" font-size="22.4" text-anchor="middle">dây dài</text></svg></div>
+    <div class="ben">
+      <p class="hoi">Kể các nguồn sai số và hai cách giảm chính.</p>
+      <button class="mo" data-mo="a6a">Mở đáp án</button>
+      <div class="an" id="a6a" hidden>
+        <ul><li>Đồng hồ: $\pm0{,}01$ V, $\pm0{,}002$ A</li><li>Dây, khoá lỏng; pin nóng</li><li>Thang đo quá lớn; nhầm mA, nhầm cột</li></ul>
+        <p>Giảm: <b class="o">hai điểm xa nhau</b>; <b class="o">kẹp vôn kế sát cực pin</b>, dây ngắn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="c5" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 5</span><span>phút 23 · 30 giây</span><span class="tap">tr.61 · Câu 5</span></div>
+  <div class="giua">
+    <div class="de"><p>Câu 5. Chỉ dùng hai trong sáu lần đo của bảng mẫu để tính $r$ (chưa vẽ đường). Muốn sai số nhỏ nhất thì chọn hai lần nào?</p></div>
+    <ol class="opt lo"><li><b>A.</b> Lần 2 và 3, vì hai điểm gần nhau nên đường thẳng "sát" nhất.</li><li><b>B.</b> Lần 3 và 4, nằm giữa bảng, tránh hai đầu.</li><li><b>C.</b> Cặp nào cũng như nhau, mọi điểm đều trên một đường thẳng.</li><li data-dung><b>D.</b> Lần 1 và 6, hai điểm xa nhau nhất.</li></ol>
+    <button class="mo" data-mo="at1">Mở đáp án</button>
+    <div class="an" id="at1" hidden><p><b>D.</b> Hiệu $U$ lớn ($0{,}42$ V) so với sai số $0{,}02$ V: khoảng $5\ \%$. Lần 2–3 ($0{,}04$ V): $50\ \%$.</p></div>
+  </div>
+</section>
+
+<section class="man" id="c6" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 6</span><span>phút 24 · 30 giây · bẫy 3: một cặp số</span><span class="tap">tr.61 · Câu 6 · Ghi chú 6</span></div>
+  <div class="giua">
+    <div class="de"><p>Câu 6. Lần đo 5 trong bảng mẫu: <b class="ts">$I=0{,}311$ A</b>, <b class="ts">$U=1{,}25$ V</b>. Một học sinh tính <b class="ts">$r=U/I=4{,}0\ \Omega$</b>. Nhận xét nào đúng?</p></div>
+    <ol class="opt lo"><li><b>A.</b> Đúng, vì $R=U/I$ áp dụng cho mọi đoạn mạch.</li><li><b>B.</b> Sai, phải tính $r=I/U=0{,}25\ \Omega$.</li><li><b>C.</b> Sai, phải lấy $\mathcal E/I=1{,}50/0{,}311\approx4{,}8\ \Omega$.</li><li data-dung><b>D.</b> Sai: $4{,}0\ \Omega$ là $R_0+R_x$, điện trở mạch ngoài lần đo đó.</li></ol>
+    <button class="mo" data-mo="at2">Mở đáp án</button>
+    <div class="an" id="at2" hidden><p><b>D.</b> $r=\dfrac{1{,}50-1{,}25}{0{,}311}\approx0{,}80\ \Omega$</p><p>$U/I$ là <b class="o">mạch ngoài</b>; pin "hết" do <b class="o">$r$ tăng</b>.</p></div>
+  </div>
+</section>
+
+<!-- ================= 9. Học sinh tự làm ================= -->
+
+<section class="man" id="m9" data-buoc="9">
+  <div class="top"><span class="so">9/11 · Tự làm</span><span>phút 24–27 · làm một mình vào ô Đáp số</span><span class="tap">tr.70 · Dạng 3 · Tự làm</span></div>
+  <div class="de"><p>Bảng số liệu một viên pin khác, <b class="ts">$R_0=2{,}0\ \Omega$</b>:</p></div>
+  <table class="bang">
+    <tr><th>$R_x$ ($\Omega$)</th><td>50</td><td>10</td><td>5</td><td>2</td><td>0</td></tr>
+    <tr><th>$I$ (A)</th><td>0,030</td><td>0,124</td><td>0,207</td><td>0,343</td><td>0,612</td></tr>
+    <tr><th>$U$ (V)</th><td>1,54</td><td>1,49</td><td>1,45</td><td>1,37</td><td>1,22</td></tr>
+  </table>
+  <div class="de"><p>Dùng hai lần đo xa nhau nhất, điện trở trong của pin bằng bao nhiêu ôm? (Làm tròn kết quả đến chữ số hàng phần trăm.)</p></div>
+  <button class="mo" data-mo="a9">Mở đáp án</button>
+    <div class="an" id="a9" hidden><p>$r=\dfrac{1{,}54-1{,}22}{0{,}612-0{,}030}=\dfrac{0{,}32}{0{,}582}\approx0{,}55\ \Omega$. <b>Đáp số: 0,55</b></p></div>
+</section>
+
+<!-- ================= 10. Khép bài: quay lại chiếc xe, tóm tắt ================= -->
+
+<section class="man" id="m6ct" data-buoc="10">
+  <div class="top"><span class="so">10/11 · Quay lại chiếc xe</span><span>phút 27–28</span><span class="tap">tr.59 · Dự đoán</span></div>
+  <div class="hai">
+    <div class="fig f1" data-chep="m1"></div>
+    <div class="ben">
+      <p class="hoi">Vì sao vôn kế tụt khi xe chạy? Em đoán đúng không?</p>
+      <button class="mo" data-mo="a6">Mở: đáp án</button>
+      <div class="an" id="a6" hidden><p><b>C.</b> Có dòng thì $U=\mathcal E-Ir$ tụt vì sụt áp $Ir$ trong pin; pin cũ $r$ lớn nên sụt nhiều.</p>
+        <ul class="nho sai"><li><b>A:</b> đồng hồ không sai</li><li><b>B:</b> $\mathcal E$ do pin quyết định, động cơ không "hút" nó</li><li><b>D:</b> hở mạch mới đọc được $\mathcal E$</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="tt" data-buoc="10">
+  <div class="top"><span class="so">10/11 · Tóm tắt</span><span>phút 28–30</span><span class="tap">tr.61 · Ghi chép thêm</span></div>
+  <div class="giua">
+    <div class="chot"><p class="nhan">Chốt bài</p><p class="chot-h">🎯 Viết 3 điều dễ quên nhất vào Ghi chép thêm (tr.61), rồi mới mở.</p></div>
+    <button class="mo" data-mo="t1">Mở: tóm tắt</button>
+    <div class="an" id="t1" hidden><ul>
+      <li>$U=\mathcal E-Ir$: cắt trục $U$ tại $\mathcal E$</li>
+      <li>$r=\dfrac{U_1-U_2}{I_2-I_1}$, hai điểm xa nhau</li>
+      <li>Vôn kế song song pin, ampe kế nối tiếp</li>
+      <li>Đọc nhanh, ngắt K; không đoản mạch</li>
+      <li>$U/I$ là mạch ngoài; pin "hết" do $r$ tăng</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ================= 11. Kiểm tra lý thuyết, về nhà ================= -->
+
+<section class="man" id="m6q" data-buoc="11">
+  <div class="top"><span class="so">11/11 · Kiểm tra lý thuyết</span><span>phút 30–45</span><span class="tap">làm trên điện thoại</span></div>
+  <div class="qr"><svg viewBox="-4 -4 41 41" role="img" aria-label="Mã QR mở đề 1221" shape-rendering="crispEdges"><rect x="-4" y="-4" width="41" height="41" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM23 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM2 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1z" fill="#000"/></svg></div>
+  <p class="made">Mã đề <b>1221</b> · 20 câu · 15 phút</p>
+  <p class="nho" style="text-align:center">thachlab → Quét mã, hoặc gõ số đề 1221 · làm một mình, nộp xong mới cất máy</p>
+</section>
+
+<section class="man ve-nha" id="m6c" data-buoc="11">
+  <div class="top"><span class="so">Về nhà theo Tập bài 26</span><span class="tap">chụp lại màn này</span></div>
+  <ul>
+    <li><b>tr.59</b> viết đáp án đúng ở dòng "Dự đoán:" · đọc lại Mục tiêu</li>
+    <li><b>Kiểm tra nhanh:</b> câu sai thì tự sửa</li>
+    <li><b>tr.59–61</b> Ghi chú còn trống</li>
+    <li><b>tr.64–65</b> vẽ đồ thị hai pin, viết báo cáo</li>
+    <li><b>tr.67</b> ô Đề BTVN: ghi đề thầy giao trên web</li>
+    <li><b>tr.68–71</b> bài tập mẫu theo dạng</li>
+    <li><b>tr.62–66</b> Tóm tắt, đọc tại nhà</li>
+  </ul>
+</section>
+
+<!-- ================= Dự phòng (bấm G mới hiện) ================= -->
+
+<section class="man du-phong" id="d1">
+  <div class="top"><span class="so">Clip pin mới</span><span>sau màn "Pin mới, báo cáo", dư giờ · 2 điểm dừng</span><span class="tap">tr.64 · ô 64·1 · pin mới</span></div>
+  <div class="vg vuong" data-bat="0.4" data-het="51.0">
+    <div class="vk"><video data-phude="[[0.4, 7.56, &quot;Số liệu mô phỏng.&quot;], [7.56, 14.82, &quot;Nếu Rx = 0, đóng K?&quot;], [15.22, 18.18, &quot;Pin mới, biến trở 0 Ω.&quot;], [18.18, 25.42, &quot;Pin cũ, biến trở 0 Ω.&quot;], [32.71, 38.83, &quot;Pin mới xanh, pin cũ đỏ.&quot;], [45.58, 51.01, &quot;Tụt trong pin: I nhân r.&quot;], [51.01, 56.97, &quot;Pin yếu vì r lớn.&quot;], [57.37, 64.57, &quot;Cùng dòng 0,25 A.&quot;]]" src="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l11-do-sdd-pin-02-20261226-3.mp4" poster="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l11-do-sdd-pin-02-20261226-3.webp" preload="metadata" playsinline title="Pin cũ và pin mới trên cùng đồ thị U–I"></video><p class="pd"></p></div>
+    <div class="ben">
+      <div class="buoc" data-t="-1"><p class="nhin">Nhìn vào: số vôn kế pin mới khi $R_x$ về $0$.</p></div>
+      <div class="buoc" data-t="0.4"><p class="hoi">Thay pin mới, giữ nguyên mạch.</p></div>
+      <div class="buoc" data-t="14.3" data-dung><p class="hoi de-c">Đóng K, <b class="ts">$R_x=0\ \Omega$</b>. Hai pin chênh nhau thế nào so với <b class="ts">$0{,}08$ V</b> lúc K mở?</p><ol class="opt"><li><b>A.</b> Vẫn khoảng $0{,}08$ V</li><li><b>B.</b> Hơn hẳn $0{,}08$ V</li><li><b>C.</b> Kém hẳn $0{,}08$ V</li><li><b>D.</b> Bằng nhau, không còn chênh</li></ol></div>
+      <div class="buoc" data-t="14.4"><p class="hoi">Đóng K ngắn, đọc, ngắt. Pin mới trước, pin cũ sau.</p></div>
+      <div class="buoc" data-t="25.3"><p class="so-lon">$1{,}40$ V và $1{,}06$ V</p><p class="hoi de-c">Chênh <b class="ts">$0{,}34$ V</b> → <b>B</b></p></div>
+      <div class="buoc" data-t="38.8" data-dung><p class="hoi">Hai đường cắt trục $U$ gần nhau. Đường nào dốc hơn? Dốc hơn cho biết điều gì?</p></div>
+      <div class="buoc" data-t="51.0"><p class="hoi">Pin cũ dốc hơn: điện trở trong lớn hơn, có dòng thì hụt áp nhiều hơn.</p></div>
+    </div>
+  </div>
+  <div class="vnut"><button class="vn" data-v="tiep">▶ Phát</button><button class="vn phu" data-v="lai">↺ Xem lại đoạn</button><span class="moc"></span></div>
+</section>
+
+<script>(function(){
+  function toggle(btn){
+    var id=btn.getAttribute('data-mo'), box=document.getElementById(id), open=btn.getAttribute('aria-expanded')==='true';
+    if(box){ box.hidden=open; }
+    document.querySelectorAll('.an-o[data-o="'+id+'"]').forEach(function(s){ s.style.visibility=open?'hidden':'visible'; });
+    btn.setAttribute('aria-expanded', open?'false':'true');
+    btn.textContent = open ? btn.dataset.label : btn.dataset.label.replace(/^Mở:?\s*/, 'Ẩn ');
+    // mở đáp án của câu biểu quyết thì tô phương án đúng trong cùng màn
+    var sec=btn.closest('.man');
+    if(sec && (/^(a|r)/.test(id) || btn.hasAttribute('data-to'))){ sec.querySelectorAll('ol.opt li[data-dung]').forEach(function(li){ li.classList.toggle('dung', !open); }); }
+  }
+  document.querySelectorAll('[data-chep]').forEach(function(d){ var s=document.querySelector('#'+d.dataset.chep+' .fig svg'); if(s) d.appendChild(s.cloneNode(true)); });
+  document.querySelectorAll('button.mo').forEach(function(b){
+    b.dataset.label=b.textContent; b.setAttribute('aria-expanded','false');
+    var id=b.getAttribute('data-mo'); if(document.getElementById(id)) b.setAttribute('aria-controls',id);
+    b.addEventListener('click',function(){toggle(b)});
+  });
+  document.querySelectorAll('.an-o').forEach(function(s){ s.style.visibility='hidden'; });
+  // Dòng giáo viên (bước "2/6 · …", phút, ghi chú) và màn .du-phong chỉ hiện khi bấm G — tivi chỉ để mã trang/ô Tập.
+  document.querySelectorAll('.top>span:not(.tap)').forEach(function(x){ if(!x.classList.contains('so') || /^\s*\d+\s*\/\s*\d+\s*·/.test(x.textContent)) x.classList.add('gv-chi'); });
+  try{ if(localStorage.getItem('tren-lop-gv')==='1') document.body.classList.add('gv'); }catch(e){}
+  var tatCa=[].slice.call(document.querySelectorAll('.man'));
+  function ds(){ return tatCa.filter(function(s){ return s.getClientRects().length>0; }); }
+  var mans=tatCa;
+  function cur(){ mans=ds(); var y=window.scrollY+window.innerHeight*0.35, k=0; mans.forEach(function(s,i){ if(s.offsetTop<=y) k=i; }); return k; }
+  function go(d){ var k=Math.max(0,Math.min(ds().length-1,cur()+d)); mans[k].scrollIntoView({behavior:'smooth'}); }
+  function manHien(){ var k=cur(); return mans[k]; }
+  function doiGv(){ var c=manHien(); var on=document.body.classList.toggle('gv'); try{ localStorage.setItem('tren-lop-gv',on?'1':'0'); }catch(e){} canCo(); if(c && c.getClientRects().length) c.scrollIntoView(); }
+  // clip có điểm dừng: bắt đầu từ data-bat, tự dừng ở mỗi .buoc[data-dung] và ở data-het; Enter/Space/bấm video = phát tiếp
+  var vgs=[].slice.call(document.querySelectorAll('.vg')).map(function(g){
+    var v=g.querySelector('video'), sec=g.closest('.man'), bs=[].slice.call(g.querySelectorAll('.buoc'));
+    var bat=+g.dataset.bat, het=+g.dataset.het, raf=0, chay=false, o=-1;
+    var dung=bs.filter(function(b){return b.hasAttribute('data-dung')}).map(function(b){return +b.dataset.t}).concat([het]);
+    var qua=dung.map(function(){return false});
+    var moc=sec.querySelector('.moc'), nutTiep=sec.querySelector('[data-v="tiep"]');
+    dung.forEach(function(){ moc.appendChild(document.createElement('i')); });
+    var pdO=g.querySelector('.pd'), pds=v.dataset.phude?JSON.parse(v.dataset.phude):[];
+    function phuDe(){ if(!pdO) return; var t=v.currentTime, x=(!chay||v.paused)?null:pds.filter(function(p){return t>=p[0]&&t<p[1]})[0]; var c=x?x[2]:''; if(pdO.textContent!==c) pdO.textContent=c; }
+    function ve(){
+      phuDe();
+      var t=chay?v.currentTime:-1, hien=bs[0];
+      if(o>=0) t=dung[o];   // đang đứng ở điểm dừng: hiện đúng ô của điểm đó
+      bs.forEach(function(b){ if(+b.dataset.t<=t+0.001) hien=b; });
+      bs.forEach(function(b){ b.classList.toggle('hien', b===hien); });
+      [].forEach.call(moc.children,function(c,i){ c.classList.toggle('qua', qua[i]); });
+      nutTiep.textContent = qua[qua.length-1] ? '→ Sang màn sau' : (!chay ? '▶ Phát' : (v.paused ? '▶ Phát tiếp' : '❚❚ Tạm dừng'));
+    }
+    function lap(){
+      var t=v.currentTime;
+      for(var i=0;i<dung.length;i++){ if(!qua[i] && t>=dung[i]-0.02){ qua[i]=true; o=i; v.pause(); break; } }
+      ve(); if(!v.paused) raf=requestAnimationFrame(lap);
+    }
+    v.addEventListener('play',function(){ o=-1; cancelAnimationFrame(raf); raf=requestAnimationFrame(lap); ve(); });
+    v.addEventListener('pause',ve);
+    function tiep(){
+      // <body data-mo-truoc>: clip đang dừng mà bước hiện tại còn nút "Mở" chưa bấm → phím Tiếp mở đáp án trước (bài Lực ma sát)
+      var mo=document.body.hasAttribute('data-mo-truoc') && g.querySelector('.buoc.hien button.mo[aria-expanded="false"]');
+      if(v.paused && mo){ toggle(mo); ve(); return; }
+      if(qua[qua.length-1]){ go(1); return; }
+      if(!chay){ chay=true; v.currentTime=bat; }
+      if(v.paused) v.play(); else v.pause();
+    }
+    function lai(){
+      if(!chay) return;
+      var t=v.currentTime, tu=bat;
+      dung.forEach(function(d,i){ if(qua[i] && d<t-0.3) tu=d; });
+      dung.forEach(function(d,i){ if(d>tu+0.001) qua[i]=false; });
+      o=-1; v.currentTime=tu; v.play();
+    }
+    v.addEventListener('click',tiep);
+    nutTiep.addEventListener('click',tiep);
+    sec.querySelector('[data-v="lai"]').addEventListener('click',lai);
+    ve();
+    return {sec:sec, tiep:tiep};
+  });
+  document.addEventListener('keydown',function(e){
+    var t=e.target;
+    if(t.isContentEditable){ if(e.key==='Enter'||e.key==='Escape'){ e.preventDefault(); t.blur(); } return; }
+    if(t.closest && (t.closest('button')||t.closest('video')) && (e.key==='Enter'||e.key===' ')) return;
+    var vg=vgs.filter(function(x){return x.sec===manHien()})[0];
+    if(vg && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); vg.tiep(); return; }
+    if((e.key==='g'||e.key==='G') && !e.ctrlKey && !e.metaKey){ e.preventDefault(); doiGv(); return; }
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); go(1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(-1); }
+    else if(e.key==='Enter'){ var b=manHien().querySelector('button.mo[aria-expanded="false"]'); if(b){ e.preventDefault(); toggle(b); } }
+  });
+  // rời màn thì dừng clip đang chạy
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting) return; var r=en.target.getBoundingClientRect(); /* tín hiệu có thể đến trễ: đo lại chỗ đứng thật rồi mới dừng */ if(Math.min(r.bottom,innerHeight)-Math.max(r.top,0) <= r.height*.2) en.target.pause(); }); },{threshold:.2});
+    document.querySelectorAll('video').forEach(function(v){ io.observe(v); });
+  }
+  // Tự co chữ (22/12/2026): .hai/.vg/.ben canh giữa nên chữ dài tràn lên TRÊN, đè câu hỏi mà scrollHeight không báo; máy phóng chữ
+  // (iPad, cỡ chữ lớn) thì đè nặng. Đo từng màn khi mở hết đáp án (cỡ chữ không nhảy khi bấm Mở); thừa thì co cả màn cho vừa.
+  function thua(s){
+    var t=Math.max(s.scrollHeight-s.clientHeight, s.scrollWidth-s.clientWidth);
+    [].forEach.call(s.querySelectorAll('.hai,.vg,.ben,.giua,.buoc'),function(o){
+      if(!o.getClientRects().length) return; var b=o.getBoundingClientRect();
+      [].forEach.call(o.children,function(c){ if(!c.getClientRects().length) return; var r=c.getBoundingClientRect(); t=Math.max(t,b.top-r.top,r.bottom-b.bottom,r.right-b.right); });
+    });
+    return t;
+  }
+  function thuaMo(s){
+    var bs=[].slice.call(s.querySelectorAll('.vg .buoc')); if(!bs.length) return thua(s);
+    var hien=bs.filter(function(b){return b.classList.contains('hien')}), t=0;
+    bs.forEach(function(x){ bs.forEach(function(y){ y.classList.toggle('hien',y===x); }); t=Math.max(t,thua(s)); });
+    bs.forEach(function(y){ y.classList.toggle('hien',hien.indexOf(y)>=0); });
+    return t;
+  }
+  function canCo(){
+    tatCa.forEach(function(s){ s.style.fontSize=''; s.removeAttribute('data-co'); });
+    if(window.innerWidth<=760) return;
+    tatCa.forEach(function(s){
+      if(!s.getClientRects().length) return;
+      var an=[].filter.call(s.querySelectorAll('.an'),function(a){return a.hidden}); an.forEach(function(a){ a.hidden=false; });
+      if(thuaMo(s)>2){
+        var goc=parseFloat(getComputedStyle(s).fontSize), thap=.45, cao=1;
+        for(var i=0;i<7;i++){ var k=(thap+cao)/2; s.style.fontSize=goc*k+'px'; if(thuaMo(s)>2) cao=k; else thap=k; }
+        s.style.fontSize=goc*thap+'px'; s.setAttribute('data-co',thap.toFixed(2));
+      }
+      an.forEach(function(a){ a.hidden=true; });
+    });
+  }
+  window.trenLopCanCo=canCo; window.trenLopThua=thuaMo;
+  var hen=0; window.addEventListener('resize',function(){ clearTimeout(hen); hen=setTimeout(function(){ var c=manHien(); canCo(); if(c && window.innerWidth>760) c.scrollIntoView({behavior:'instant'}); },150); });
+  window.addEventListener('load',canCo);
+  document.addEventListener('DOMContentLoaded',function(){
+    if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+    canCo(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(canCo);
+  });
+})();
+</script>
+</body>
+</html>

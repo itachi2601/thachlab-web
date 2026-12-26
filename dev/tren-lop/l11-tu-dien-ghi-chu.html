@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tụ điện · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Tụ điện (L11 Bài 21) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục, bản web <code>/dev/tren-lop/l11-tu-dien.html</code>). Trang này không chiếu. Bản thử, chưa chạy lớp ảo.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Chiếu tivi 50 inch:</b> 23 màn chính, thêm màn về nhà và 2 màn dự phòng; mỗi màn một ý, lời đọc ≤ 30 chữ (không kể phương án, đáp án). Trên tivi đầu màn chỉ có mã trang/ô Tập; <b>phím G</b> hiện thêm "bước · phút" và màn dự phòng, tắt G trước khi chiếu. Chữ thường = 5,2% chiều cao màn (khoảng 3,2 cm trên tivi 50"). Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối, màn nào không đọc được thì ghi lại.</li>
+  <li><b>Ba clip thí nghiệm</b> (cần mạng): màn m2b (tụ nạp/phóng qua LED, 2 lần dừng), m3c (đo Q theo U, 2 lần dừng), dự phòng d1 (tụ hai tấm nhôm, 3 lần dừng). Video gần vuông, có giọng đọc và phụ đề dưới hình: <b>mở tiếng tivi</b>. Clip m2b và d1 vào thẳng phần đo (m2b chạy 13,8–30,2 s; d1 chạy 12,6–28,9 s), clip m3c chạy từ đầu đến 34,5 s; mỗi clip tự dừng; cột phải hiện số vừa thấy + câu hỏi kế. <b>Enter</b> (Space, bấm clip, nút ▶) = phát tiếp; ↺ xem lại đoạn; lần dừng cuối Enter sang màn sau. Trước giờ tới từng màn bấm ▶ rồi ↺ để máy tải sẵn. Rời màn thì clip tự dừng.</li>
+  <li><b>Thí nghiệm LED làm thật (tuỳ chọn):</b> pin 9 V, tụ hoá 1000 μF – 16 V (đúng cực), LED + điện trở 1 kΩ nối tiếp. Làm thật thì chiếu clip m2b sau để bàn cuối thấy đồ thị dòng. Lúc phóng phải <b>đảo chiều LED</b>, quên đảo thì LED không sáng.</li>
+  <li><b>PhET "Tụ điện: phần cơ bản"</b> (bản tiếng Việt, cần mạng): mở sẵn một tab, chọn màn <b>Điện dung</b>, tích ô "Điện dung" và "Điện tích bản trên". Dùng ở màn dự phòng d2 (sau Câu 5): kéo thanh pin, số điện dung đứng yên, điện tích đổi.</li>
+  <li>Cuối tiết làm <b>đề 1216 "Kiểm tra nhanh — Bài 21. Tụ điện"</b> (20 câu, 15 phút, mục id 201) trên điện thoại: màn m6qr có mã QR (đã giải mã lại, ra đúng <code>thachlab.id.vn/kiem-tra/lam/?id=1216&amp;item=201</code>) và số đề để gõ tay. Thiếu máy thì dùng phiếu giấy dự phòng cuối trang.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ cần ghi vào dòng Ghi chú của Tập; góc phải màn in trang và dòng Ghi chú. Bảng ghép tụ (màn m5c) ẩn sẵn, lớp đoán từng ô rồi mới bấm "Mở bảng".</li>
+  <li>KaTeX tải từ cdn.jsdelivr.net: mở màn chiếu trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đúng &gt; 80% ngay lần đầu: bỏ bước thuyết phục. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời của Tập in</small></h2>
+<table>
+<thead><tr><th>Bước</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>m2c</td><td>Câu 1 (tr.81): <b>D</b></td></tr>
+<tr><td>6</td><td>m3d</td><td>Câu 2 (tr.82): <b>C</b></td></tr>
+<tr><td>7</td><td>m5b</td><td>Câu 3 (tr.82): <b>A</b></td></tr>
+<tr><td>7</td><td>m5d</td><td>Câu 4 (tr.83): <b>D</b></td></tr>
+<tr><td>7</td><td>m4c</td><td>Câu 5 (tr.83): <b>B</b></td></tr>
+<tr><td>7</td><td>m5e</td><td>Câu 6 (tr.83): <b>A</b></td></tr>
+<tr><td>9</td><td>cau7</td><td>Câu 7 (tr.83): <b>C</b>, bài tự làm</td></tr>
+</tbody>
+</table>
+<p class="nho">Câu đứng ngay sau dòng Ghi chú mà nó hỏi. Câu 7 để tới bước 9 vì cùng dạng bài mẫu ô 87·1, chỉ đổi số.</p>
+
+<h2>Trình tự 11 bước theo Tập <small>bản 24/12/2026</small></h2>
+<table>
+<thead><tr><th>Bước</th><th>Màn</th><th>Phút</th><th>Ô trong Tập</th></tr></thead>
+<tbody>
+<tr><td>1 · Nhắc Bài 20</td><td>m1</td><td>0–1</td><td>không ghi</td></tr>
+<tr><td>2 · Câu hỏi mở: đèn flash</td><td>m1a</td><td>1–3</td><td>tr.81 · Dự đoán</td></tr>
+<tr><td>3 · Hiện tượng: LED loé rồi tắt</td><td>m2b</td><td>3–5</td><td>xem, chưa ghi</td></tr>
+<tr><td>4–5 · Tụ điện, vì sao LED tắt</td><td>m2a, m2c</td><td>5–8</td><td>tr.81 · Ghi chú 1, Câu 1</td></tr>
+<tr><td>4–5 · Điện dung, vỏ tụ</td><td>m3a, m3b</td><td>8–11</td><td>tr.82 · Ghi chú 2</td></tr>
+<tr><td>6 · Đo Q theo U</td><td>m3c, m3d</td><td>11–14</td><td>tr.82 · Ghi chú 2, Câu 2</td></tr>
+<tr><td>5 · C do cấu tạo</td><td>m4a</td><td>14–17</td><td>tr.82 · Ghi chú 3</td></tr>
+<tr><td>6–7 · Năng lượng</td><td>m5a, m5b</td><td>17–20</td><td>tr.82 · Ghi chú 4, Câu 3</td></tr>
+<tr><td>5 · Ghép tụ</td><td>m5c</td><td>20–22</td><td>tr.82 · Ghi chú 5</td></tr>
+<tr><td>7 · Ba cái bẫy</td><td>m5d, m4c, m5e</td><td>22–25</td><td>tr.83 · Câu 4, Câu 5, Câu 6, Ghi chú 6</td></tr>
+<tr><td>8 · Bài mẫu</td><td>m6a, m6b</td><td>25–27</td><td>tr.87 · ô 87·1</td></tr>
+<tr><td>9 · Học sinh tự làm</td><td>cau7</td><td>27–29</td><td>tr.83 · Câu 7, Ghi chép thêm</td></tr>
+<tr><td>10 · Khép bài: đèn flash + tóm tắt</td><td>m6flash, m14</td><td>29–30</td><td>tr.81 · Dự đoán, tr.83 · Ghi chép thêm</td></tr>
+<tr><td>11 · Kiểm tra lý thuyết, đề 1216</td><td>m6qr, m6vn</td><td>30–45</td><td>điểm trên web</td></tr>
+</tbody>
+</table>
+<p class="nho">So với bản trước: clip LED lên trước khái niệm; thêm màn nhắc bài cũ và tóm tắt; Câu 7 thành bài tự làm sau bài mẫu; màn Trả bài bỏ, tóm tắt thay việc nhớ lại. Clip tấm nhôm và PhET nằm ở màn dự phòng. Bài dày: các bước 4–7 đi lặp nhiều vòng, chiếu xong mới cho chép.</p>
+
+<h2>1–2 · Nhắc Bài 20, câu hỏi mở <small>phút 0–3 · tr.81 · Dự đoán</small></h2>
+<ul>
+  <li>Màn m1: hỏi miệng $E$ giữa hai bản, mở, nói "hai bản đó hôm nay thành một linh kiện". Công thức $E=U/d$ dùng lại ở màn m4a.</li>
+  <li><span class="k">Gợi mở:</span> "Ai từng chụp ảnh có đèn flash rời? Bấm xong nó kêu gì? Trong vài giây đó đèn đang làm gì?"</li>
+  <li>Màn m1a chép y Tập (3 phương án). Không có đáp án: ghi tỉ lệ biểu quyết lên góc bảng, nói "cuối giờ quay lại". Khoanh, viết một dòng "Vì sao".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A: hỏi "pin cấp thẳng thì sao phải chờ vài giây mới chụp tiếp được?". Chọn C: bóng đèn không tự sinh năng lượng.</div>
+
+<h2>3 · Hiện tượng: LED loé rồi tắt <small>phút 3–5</small></h2>
+<ul>
+  <li><span class="k">Clip m2b:</span> trước khi phát, nói "linh kiện hai chân này tên là tụ điện", biểu quyết "đóng K, pin vẫn nối mãi, LED…" (đáp án B). Dừng ① (19,2 s): LED loé rồi tắt hẳn, hỏi "tháo pin, nối tụ với LED đảo chiều thì LED…?". Dừng ② (30,2 s): LED loé lại, hỏi "không còn pin, điện tích từ đâu ra?".</li>
+  <li><b>Chưa giải thích</b>: để câu "vì sao tắt hẳn" treo lại, Câu 1 trả lời.</li>
+</ul>
+
+<h2>4–5 · Tụ điện, điện dung <small>phút 5–11 · tr.81 · Ghi chú 1 → tr.82 · Ghi chú 2</small></h2>
+<ul>
+  <li>Màn m2a: đọc từng dòng, lớp ghi Ghi chú 1. Nói thêm (không có trên màn): hai vật dẫn gọi là hai bản; điện môi là chất cách điện (không khí, giấy, nhựa); trong mạch xoay chiều tụ tích, phóng liên tục. Nhấn "điện tích của tụ là độ lớn $Q$ trên <b>mỗi</b> bản, không cộng hai bản".</li>
+  <li>Màn m2c = Câu 1: trả lời câu treo ở bước 3. Đánh dấu "không đi qua" tụ.</li>
+  <li>Màn m3a: $C=Q/U$, bảng ước số. "1 F rất lớn: tụ thường gặp chỉ cỡ pF đến mF." Màn m3b: hỏi miệng rồi mở; em ghi "hỏng" vẫn tính đúng, sửa lại thành "đánh thủng".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 1 chọn A (pin hết điện): LED còn loé lại lúc phóng. Chọn B: điện môi là chất cách điện.</div>
+
+<h2>6 · Đo Q theo U <small>phút 11–14 · tr.82 · Ghi chú 2</small></h2>
+<ul>
+  <li><span class="k">Clip m3c:</span> biểu quyết "U càng lớn thì Q/U…" (đáp án C). Dừng ① (6,9 s): 2 V được 980 μC, Q/U = 490 μF. Dừng ② (34,5 s): đủ 5 cặp số, chia 5 nhóm, mỗi nhóm chia một cột trong 30 giây, rồi mới <b>bấm chuột</b> vào "Mở: kết luận" (ở màn clip, Enter là phát tiếp / sang màn).</li>
+  <li>Màn m3d = Câu 2: mở, lớp ghi "sai số chế tạo". Nói "diện tích dưới đường này lát nữa dùng" để nối sang năng lượng.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> B (lấy 470 μF trên vỏ, là số nhà sản xuất). D nhầm điện tích thành điện dung.</div>
+
+<h2>5–6 · Cấu tạo, năng lượng, ghép tụ <small>phút 14–22 · tr.82 · Ghi chú 3–5</small></h2>
+<ul>
+  <li>Màn m4a: hỏi "muốn C lớn thì hai bản to hay nhỏ, gần hay xa?" trước khi chỉ công thức. Nhấn S là phần <b>đối diện</b>, đổi mm, cm² ra m. Các số của tụ hai tấm nhôm trong Ghi chú 3: đọc 354 pF (gốc), 177 pF (lệch nửa tấm), 177 pF ($d$ gấp đôi), 1061 pF (chèn nhựa), hoặc bấm G chiếu clip d1.</li>
+  <li>Màn m5a: nhớ ½QU, thay $Q=CU$ ra hai dạng còn lại. Ví dụ đèn flash (ô 85·3) để tới bước 10. Màn m5b = Câu 3.</li>
+  <li>Màn m5c: bảng ẩn, hỏi từng hàng rồi "Mở bảng". Nhấn "chỉ đúng khi các tụ chưa tích điện". Phần tụ đã tích sẵn (ô 86·1): về nhà.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 3 chọn B (2 lần): quên $Q$ cũng tăng theo $U$.</div>
+
+<h2>7 · Ba cái bẫy <small>phút 22–25 · tr.83 · Câu 4 → Câu 5 → Câu 6 · tr.86 · ô 86·2</small></h2>
+<ul>
+  <li>Màn m5d (bẫy 2), m4c (bẫy 1), m5e (bẫy 3): mỗi câu 30 giây biểu quyết rồi mở. Bẫy 3: hỏi "còn nối nguồn thì cái gì giữ? ngắt nguồn thì?" trước khi giơ tay. Sau Câu 6 cho ghi Ghi chú 6 (30 giây).</li>
+  <li>Dưới 50% đúng ở Câu 5: bấm G, mở PhET (d2), kéo thanh pin cho lớp thấy điện dung đứng yên.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 4: A (cộng thẳng), B (trung bình). Câu 5: A, đọc $C=Q/U$ mà giữ $Q$. Câu 6: B (coi như vẫn nối nguồn), C (cho U đổi cùng chiều C).</div>
+
+<h2>8 · Bài mẫu <small>phút 25–27 · tr.87 · ô 87·1</small></h2>
+<ul>
+  <li>Dặn gấp Tập (ô 87·1 in sẵn lời giải). Màn m6a: thầy đọc đề thành tiếng, so bảng đọc đề. Màn m6b: mở a), b), rồi "kiểm tra": $U_1+U_2=12$ V, tụ nhỏ gánh U lớn.</li>
+</ul>
+
+<h2>9 · Học sinh tự làm <small>phút 27–29 · tr.83 · Câu 7</small></h2>
+<ul>
+  <li>Cùng dạng, đổi số (2 μF và 6 μF, 16 V). 2 phút làm một mình vào Ghi chép thêm tr.83, đủ ba bước $C=1{,}5$ μF, $Q=24$ μC, $U_1=12$ V, <b>không</b> mở màn. Đi một vòng nhìn bước $Q$.</li>
+  <li>Tỉ lệ đúng câu này là số đo chính của tiết. Không bỏ bước này khi thiếu giờ.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> A (4 V): lấy nhầm $U_2$. B (8 V): chia đều cho hai tụ. D (16 V): lấy U của cả bộ.</div>
+
+<h2>10 · Khép bài <small>phút 29–30 · tr.81 · Dự đoán → tr.83 · Ghi chép thêm</small></h2>
+<ul>
+  <li>Màn m6flash: hỏi "linh kiện ở phương án B tên là gì?", mở, tính $W\approx6{,}75$ J. Lật tr.81 ghi đáp án, đúng/sai, đánh dấu Mục tiêu.</li>
+  <li>Màn m14: viết 3 điều dễ quên nhất, <b>rồi</b> mới mở tóm tắt để tự sửa bằng bút khác màu.</li>
+</ul>
+
+<h2>11 · Đề 1216 + về nhà <small>phút 30–45</small></h2>
+<ul>
+  <li>Chiếu mã QR, làm 15 phút, xem điểm trên web. Đọc màn "Về nhà theo Tập"; ô Đề BTVN ở tr.88.</li>
+</ul>
+<div class="sai"><b>Đề 1216 so với phần học trên lớp:</b> chưa đối chiếu từng câu. Trước buổi dạy nên xem đề có câu nào chạm phần về nhà (tụ đã tích sẵn ghép song song, $U_{\max}$ của bộ nối tiếp) không.</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu tính số, số liệu khác mọi câu đã chữa</small></h2>
+<ol>
+<li>Tụ ghi “220 μF – 25 V” nối vào nguồn 12 V. Điện tích của tụ: A. $2{,}64$ mC · B. $5{,}5$ mC · C. $18{,}3$ mC · D. $2{,}64$ C</li>
+<li>Tụ 40 μF nạp tới 50 V. Năng lượng của tụ: A. $2\cdot10^{-3}$ J · B. $0{,}1$ J · C. $0{,}05$ J · D. $1\cdot10^{-3}$ J</li>
+<li>Hai tụ 6 μF và 3 μF chưa tích điện, ghép nối tiếp vào nguồn 18 V. Hiệu điện thế trên tụ 6 μF: A. $12$ V · B. $6$ V · C. $9$ V · D. $18$ V</li>
+<li>Tụ phẳng không khí, phần đối diện $0{,}02$ m², hai bản cách 1 mm. Điện dung: A. $2{,}22$ nF · B. $0{,}177$ pF · C. $354$ pF · D. $177$ pF</li>
+<li>Tụ 5 μF nạp tới 20 V rồi ngắt khỏi nguồn, kéo hai bản ra xa gấp đôi. Hiệu điện thế lúc sau: A. $40$ V · B. $20$ V · C. $10$ V · D. $80$ V</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A</td><td>$Q=CU=220\cdot12=2640$ μC $=2{,}64$ mC</td><td>B: lấy 25 V trên vỏ · C: chia $C/U$ · D: đổi 1 μF thành $10^{-3}$ F</td></tr>
+<tr><td>2</td><td>C</td><td>$W=\tfrac12\cdot40\cdot10^{-6}\cdot50^2=0{,}05$ J</td><td>B: quên ½ · A: lấy $Q=2\cdot10^{-3}$ C làm W · D: quên bình phương U</td></tr>
+<tr><td>3</td><td>B</td><td>$C=2$ μF, $Q=36$ μC, $U_1=36/6=6$ V</td><td>A: nhầm tụ · C: chia đều · D: coi như song song</td></tr>
+<tr><td>4</td><td>D</td><td>$C=\dfrac{0{,}02}{9\cdot10^9\cdot4\pi\cdot10^{-3}}\approx1{,}77\cdot10^{-10}$ F</td><td>B: không đổi mm ra m · C: nhân đôi · A: quên $4\pi$</td></tr>
+<tr><td>5</td><td>A</td><td>Ngắt nguồn: $Q=100$ μC giữ; $C=2{,}5$ μF; $U=40$ V</td><td>B: coi như còn nối nguồn · C: U đổi cùng chiều C · D: bình phương nhầm</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: bỏ màn m3b (vỏ tụ); clip m3c chiếu tới dừng ① rồi đọc bảng; bỏ màn m5e (Câu 6 về nhà). Không cắt bước 9 và giờ làm đề 1216.</li>
+  <li>Dư: bấm G chiếu clip d1 hoặc PhET d2; hoặc làm Câu 1 phần Thử thách phân tầng (tr.88).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu ở Câu 1–6; <b>tỉ lệ đúng Câu 7 (tự làm)</b>.</li>
+  <li>Đề 1216: điểm trung bình lớp, câu sai nhiều nhất, số em chưa nộp kịp.</li>
+  <li>Bước nào vượt mốc phút (dự đoán: bước 5–6, phút 14–22).</li>
+</ul>
+</body>
+</html>

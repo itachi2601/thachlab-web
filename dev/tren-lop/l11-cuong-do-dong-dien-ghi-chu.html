@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cường độ dòng điện · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Cường độ dòng điện (L11 Bài 22) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Bản thử, chưa chạy lớp ảo.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Thí nghiệm ampe kế (bước 3, màn m3b):</b> 2 pin AA trong đế (3 V), bóng đèn nhỏ 2,5–3 V có đui, đồng hồ vạn năng số đặt thang <b>DCA (cỡ 1 A hoặc 10 A)</b>, que đỏ cắm lỗ A, que đen COM, 4 dây có kẹp cá sấu. Thử ở nhà: số đọc có thể là 0,2–0,3 A tuỳ bóng; cứ ghi số lớp thấy, điều cần thấy là <b>ba vị trí bằng nhau</b> và đảo pin ra dấu "−". <b>Không chạm hai que ampe kế vào hai cực pin</b> (Bẫy 3).</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net) và clip. Mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li>Cuối tiết làm <b>đề 1217 "Kiểm tra nhanh — Bài 22. Cường độ dòng điện"</b> (20 câu, 15 phút, mục 204) trên điện thoại: màn m6b có mã QR (đã giải mã lại, ra đúng <code>thachlab.id.vn/kiem-tra/lam/?id=1217&amp;item=204</code>) và số đề để gõ tay ở trang Quét mã. Hỏi trước lớp có đủ điện thoại + mạng; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li><b>PhET "Bộ lắp ráp mạch điện: DC"</b> (cần mạng, bản tiếng Việt): mở sẵn một tab, màn <b>Giới thiệu</b>, dựng trước mạch pin – đèn – dây kín để trong giờ chỉ kéo ampe kế vào. Dùng ở màn dự phòng d1 (khi thiếu dụng cụ / bàn cuối không thấy số); ở màn m4a có thể bấm đổi <b>Điện tử ↔ Quy ước</b> để thấy hai chiều ngược nhau.</li>
+  <li><b>Chiếu tivi 50 inch:</b> 25 màn chính, thêm màn về nhà và 2 màn dự phòng; mỗi màn một ý, lời đọc ≤ 30 chữ (không kể phương án, đáp án). Trên tivi đầu màn chỉ có mã trang/ô Tập; <b>phím G</b> hiện thêm "bước · phút" và màn dự phòng, tắt G trước khi chiếu. Chữ thường = 5,2% chiều cao màn (khoảng 3,2 cm trên tivi 50"). Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ để ghi vào dòng Ghi chú trong Tập; góc phải màn ghi trang và dòng Ghi chú. Đọc to: "chữ gạch chân là chữ ghi vào dòng Ghi chú…".</li>
+  <li><b>Clip đồng hồ USB</b> (màn m3d, cần mạng): clip nằm bên trái cao hết màn, cột phải hiện chữ to. Clip bỏ phần mở đầu (câu dự đoán đã có trên màn), chạy từ "Tiến hành" tới hết "Đổi đơn vị" (khoảng 45 giây), <b>tự dừng 3 lần</b> + lần cuối: ① 10 phút được 250 mAh → biểu quyết A–D "cứ 10 phút số mAh thay đổi thế nào?" (đáp án A, lộ ở lần dừng ②); ② bảng 5 số mAh → hỏi "10 phút = ? s" (lớp ghi dòng "Đổi" vào Ghi chú 2), rồi tính cột $\Delta q$ hàng 20–50 (bảng ô 4·3, tr.4, in sẵn 900…4500); ③ cột $\Delta q$ 900…4500 C → "1 mAh = ? C"; cuối: $1$ mAh $=3{,}6$ C. <b>Enter</b> (Space, bấm clip, nút ▶) = phát tiếp; ↺ xem lại đoạn; lần dừng cuối Enter sang màn sau. Trước giờ bấm ▶ rồi ↺ để máy tải sẵn. Số liệu trong clip là <b>số liệu mô phỏng</b> (clip có ghi), nói rõ với lớp.</li>
+  <li>Cột "Lớp đo" ở màn m3b gõ chữ được: bấm vào ô, gõ số lớp đọc được, Enter.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời của Tập in</small></h2>
+<table>
+<thead><tr><th>Bước</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>m2c</td><td>Câu 1 (tr.1): <b>B</b></td></tr>
+<tr><td>7</td><td>cau2</td><td>Câu 2 (tr.2): <b>A</b></td></tr>
+<tr><td>7</td><td>m5b</td><td>Câu 3 (tr.3): <b>D</b></td></tr>
+<tr><td>9</td><td>m9</td><td>Câu 6 (tr.3): <b>A</b>, bài tự làm</td></tr>
+<tr><td>9</td><td>tap1</td><td>Câu 4 (tr.3): <b>B</b> · Câu 5 (tr.3): <b>C</b>, còn giờ thì làm</td></tr>
+</tbody>
+</table>
+<p class="nho">Câu 6 làm trước Câu 4, 5 vì cùng dạng bài mẫu ô 6·1 vừa chữa; hết giờ thì Câu 4, 5 về nhà.</p>
+
+<h2>Trình tự 11 bước theo Tập <small>bản 24/12/2026</small></h2>
+<table>
+<thead><tr><th>Bước</th><th>Màn</th><th>Phút</th><th>Ô trong Tập</th></tr></thead>
+<tbody>
+<tr><td>1 · Nhắc Bài 21</td><td>nb</td><td>0–1</td><td>không ghi</td></tr>
+<tr><td>2 · Câu hỏi mở: công tắc</td><td>m1a, m1b</td><td>1–3</td><td>tr.1 · Dự đoán</td></tr>
+<tr><td>3 · Hiện tượng: ampe kế ở ba vị trí</td><td>m3a, m3b</td><td>3–7</td><td>tr.1 · Ghi chú 1</td></tr>
+<tr><td>4 · Khái niệm: cường độ dòng điện</td><td>m2a, m2b</td><td>7–9</td><td>tr.1 · Ghi chú 1</td></tr>
+<tr><td>7 · Câu 1</td><td>m2c</td><td>9–10</td><td>tr.1 · Câu 1</td></tr>
+<tr><td>6 · Đồng hồ USB</td><td>m3d, m3e</td><td>10–13</td><td>tr.1 · Ghi chú 2</td></tr>
+<tr><td>5, 7 · Chiều dòng, không đổi / một chiều</td><td>m4a, m4b, m4c</td><td>13–16</td><td>tr.2 · Ghi chú 3 → Ghi chú 4</td></tr>
+<tr><td>6 · Lập $I=Snve$</td><td>m5a</td><td>16–19</td><td>tr.2 · Ghi chú 5</td></tr>
+<tr><td>5, 7 · Tốc độ trôi, Câu 2, Câu 3</td><td>cau2, m5c, m5b</td><td>19–22</td><td>tr.2 · Câu 2, tr.2 · Ghi chú 6, tr.3 · Câu 3</td></tr>
+<tr><td>8 · Bài mẫu: cáp kích bình</td><td>m8a, m8b</td><td>22–25</td><td>tr.6 · ô 6·1</td></tr>
+<tr><td>9 · Học sinh tự làm</td><td>m9 (tap1)</td><td>25–28</td><td>tr.3 · Câu 6, Ghi chép thêm</td></tr>
+<tr><td>10 · Khép bài: công tắc + tóm tắt</td><td>m6ct, m14</td><td>28–30</td><td>tr.1 · Dự đoán, tr.3 · Ghi chép thêm</td></tr>
+<tr><td>11 · Kiểm tra lý thuyết, đề 1217</td><td>m6b, m6c</td><td>30–45</td><td>điểm trên web</td></tr>
+</tbody>
+</table>
+<p class="nho">So với bản trước: thí nghiệm ampe kế lên trước định nghĩa; bài mẫu cáp kích bình đưa vào lớp (trước đây về nhà) để Câu 6 thành bài tự làm; thêm màn nhắc bài cũ và tóm tắt; màn Trả bài bỏ. PhET và câu sai số nằm ở màn dự phòng.</p>
+
+<h2>1–2 · Nhắc Bài 21, câu hỏi mở <small>phút 0–3 · tr.1 · Dự đoán</small></h2>
+<ul>
+  <li>Màn nb: tính $Q=CU=9\cdot10^{-3}$ C, nói "lúc LED loé, chừng đó điện tích chạy qua dây". Nối sang "đếm điện tích chạy qua dây".</li>
+  <li><span class="k">Gợi mở:</span> "Bật công tắc, đèn ở đầu kia phòng sáng ngay. Có phải electron từ công tắc chạy tới đèn không?" Khoanh, đánh dấu chắc/không chắc, viết một dòng "Vì sao". Ghi tỉ lệ lên góc bảng, đáp án ở màn "Quay lại công tắc".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A: đó là tốc độ điện trường lan dọc dây. Chọn D: đứng yên thì không có dòng điện.</div>
+
+<h2>3 · Hiện tượng: ampe kế ở ba vị trí <small>phút 3–7 · tr.1 · Ghi chú 1</small></h2>
+<ul>
+  <li>Màn m3a: ampe kế mắc nối tiếp. Hỏi "mắc song song thì sao?": dòng rất lớn, hỏng pin và ampe kế.</li>
+  <li><span class="k">Thí nghiệm thật (màn m3b, 3 phút):</span> pin 3 V, thang 1 A; bóng khác có thể ra 0,2–0,3 A. Trước lần 1 hỏi "đặt trước đèn hay sau đèn thì số lớn hơn?". Đọc to, gõ vào "Lớp đo". Trước lần 4 hỏi "đảo pin thì số chỉ đổi thế nào?". Mở "rút ra".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ sau đèn dòng nhỏ hơn vì "đèn dùng mất dòng". Ba số bằng nhau là bằng chứng.</div>
+
+<h2>4 · Khái niệm: cường độ dòng điện <small>phút 7–10 · tr.1 · Ghi chú 1 → Câu 1</small></h2>
+<ul>
+  <li>Màn m2a: nói thêm (không có trên màn) "dòng điện là dòng chuyển dời <b>có hướng</b> của các <b>điện tích</b>, trong kim loại là <b>electron tự do</b>", lớp ghi vào Ghi chú 1. Tiết diện thẳng là mặt cắt ngang dây, đếm như đếm người qua cửa.</li>
+  <li>Màn m2b: tính 30 giây rồi mở. Hỏi thêm miệng: "kim chỉ 4 A thì 9 nhiều hơn 4 ở chỗ nào?" (mỗi giây 9 C thay vì 4 C).</li>
+  <li>Màn m2c = Câu 1: nhấn "số 5 V không dùng".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> để nguyên phút (6 C); chia $I/\Delta t$ (0,025 C).</div>
+
+<h2>6 · Đồng hồ USB <small>phút 10–13 · tr.1 · Ghi chú 2</small></h2>
+<ul>
+  <li><span class="k">Clip m3d (khoảng 2 phút):</span> ở lần dừng ② lớp tự tính cột $\Delta q$, lần dừng ③ so với bảng in ở ô 4·3 (tr.4). Màn m3e: ghi "Rút ra".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đổi mAh nhân 60 thay vì 3600; nhân dòng với số phút.</div>
+
+<h2>5 · Chiều dòng điện, không đổi và một chiều <small>phút 13–16 · tr.2 · Ghi chú 3 → Ghi chú 4</small></h2>
+<ul>
+  <li>Màn m4a: đỏ chiều dòng, xanh chiều electron. Màn m4b: hỏi trước, mở bảng sau. Màn m4c (bẫy 2): giơ tay "luôn" / "không luôn" cho từng câu.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> "một chiều = không đổi"; gọi dòng nhấp nhô là xoay chiều (xoay chiều là <i>chiều</i> đổi qua lại).</div>
+
+<h2>6–7 · $I=Snve$, tốc độ trôi <small>phút 16–22 · tr.2 · Ghi chú 5 → Ghi chú 6 → tr.3 · Câu 3</small></h2>
+<ul>
+  <li>Màn m5a, <span class="k">gợi mở từng bước</span> trước khi bấm: "trụ dài $v\Delta t$, đáy $S$: thể tích?", "mỗi m³ có $n$ hạt: số hạt?", "mỗi hạt mang $e$: điện lượng?", "chia $\Delta t$?".</li>
+  <li>Màn cau2 = Câu 2. Màn m5c = Ghi chú 6: đổi $S$, tính $Sne$ (1 phút, dùng máy tính), chia 3 nhóm tính 5, 10, 16 A. Màn m5b = Câu 3 (bẫy 1, ô 5·3).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đổi $1{,}5$ mm² ra $1{,}5\cdot10^{-3}$ m²; quên $e$ trong $Sne$; nghĩ dòng tăng vì "thêm electron".</div>
+
+<h2>8 · Bài mẫu: cáp kích bình <small>phút 22–25 · tr.6 · ô 6·1</small></h2>
+<ul>
+  <li>Dặn gấp Tập (ô 6·1 in sẵn lời giải). Màn m8a: đọc đề thành tiếng, hỏi "đại lượng nào phải đổi đơn vị?", mở bảng đọc đề. Lấy $e=1{,}6\cdot10^{-19}$ C. Màn m8b: làm a), b) nhanh; dừng lâu ở c) vì bài tự làm hỏi đúng bước này.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> quên đổi 1 phút ra 60 s; đổi 25 mm² ra $25\cdot10^{-3}$ m².</div>
+
+<h2>9 · Học sinh tự làm <small>phút 25–28 · tr.3 · Câu 6</small></h2>
+<ul>
+  <li>Giữ 120 A, đổi cáp 50 mm². 2 phút làm một mình vào Ghi chép thêm tr.3, <b>không</b> mở màn. $Sne=6{,}8\cdot10^5$ C/m, $v\approx0{,}18$ mm/s. Em nào nói ngay "S gấp đôi thì v còn một nửa" là hiểu công thức, mời nói cho lớp nghe.</li>
+  <li>Còn giờ: màn tap1, Câu 4 và Câu 5. Hết giờ thì về nhà.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> B (0,71): cho $v$ tăng cùng $S$. C (0,35): giữ nguyên $v$. D (0,088): chia 4.</div>
+
+<h2>10 · Khép bài <small>phút 28–30 · tr.1 · Dự đoán → tr.3 · Ghi chép thêm</small></h2>
+<ul>
+  <li>Màn m6ct: mở đáp án C, ví dụ ống nước đầy. Lật tr.1 ghi đáp án, đúng/sai, đánh dấu Mục tiêu. Màn m14: viết 3 điều dễ quên nhất, <b>rồi</b> mới mở tóm tắt.</li>
+</ul>
+
+<h2>11 · Đề 1217 + về nhà <small>phút 30–45</small></h2>
+<ul>
+  <li>Chiếu mã QR, làm 15 phút, xem điểm trên web. Đọc màn "Về nhà theo Tập"; ô Đề BTVN ở tr.7.</li>
+</ul>
+<div class="sai"><b>Đề 1217 so với phần học trên lớp:</b> ít nhất 5 câu trùng câu trong bài: cục sạc 5 V – 3 A (Câu 1), hai dây 1,5 và 3,0 mm² (Câu 2), LED sau chỉnh lưu (Câu 4), 300 mC trong 2 phút (Câu 5), cáp kích 50 mm² (Câu 6, nay làm trên lớp). Các câu này đo "nhớ lại", chưa đo "chuyển sang tình huống mới".</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu, số liệu khác mọi câu đã chữa · $e=1{,}6\cdot10^{-19}$ C, đồng $n=8{,}5\cdot10^{28}$ m⁻³</small></h2>
+<ol>
+<li>Máy sấy tóc dùng dòng không đổi $4{,}0$ A trong 3 phút. Điện lượng qua dây: A. $12$ C · B. $720$ C · C. $0{,}022$ C · D. $1{,}33$ C</li>
+<li>Trong $10$ s có $5{,}0\cdot10^{19}$ electron qua tiết diện dây. Cường độ dòng điện: A. $8{,}0$ A · B. $0{,}80$ A · C. $5{,}0$ A · D. $80$ A</li>
+<li>Pin $3000$ mAh sạc bằng dòng không đổi $1{,}0$ A trong 60 phút ($1$ mAh $=3{,}6$ C). Điện lượng đã nạp và phần trăm dung lượng: A. $60$ C; $0{,}6$ % · B. $3600$ C; $33$ % · C. $3600$ C; $120$ % · D. $1000$ C; $33$ %</li>
+<li>Dây đồng tiết diện $2{,}0$ mm² mang dòng $6{,}8$ A. Tốc độ trôi của electron: A. $0{,}25$ mm/s · B. $0{,}50$ mm/s · C. $2{,}5\cdot10^{-4}$ mm/s · D. $250$ mm/s</li>
+<li>Nối tiếp hai đoạn dây đồng tiết diện $1{,}0$ mm² và $4{,}0$ mm². Trong đoạn nhỏ: A. $I$ lớn gấp 4, $v$ như nhau · B. $I$ như nhau, $v$ lớn gấp 4 · C. $I$ như nhau, $v$ nhỏ bằng 1/4 · D. $I$ và $v$ đều như nhau</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>B</td><td>$\Delta q=4{,}0\cdot180=720$ C</td><td>A: để nguyên phút · C: chia $I/\Delta t$ · D: chia và chưa đổi phút</td></tr>
+<tr><td>2</td><td>B</td><td>$\Delta q=5{,}0\cdot10^{19}\cdot1{,}6\cdot10^{-19}=8{,}0$ C; $I=8{,}0/10=0{,}80$ A</td><td>A: quên chia thời gian · C: lấy hệ số 5,0, bỏ luỹ thừa · D: nhân thời gian</td></tr>
+<tr><td>3</td><td>B</td><td>$\Delta q=1{,}0\cdot3600=3600$ C $=1000$ mAh; $1000/3000\approx33$ %</td><td>A: để nguyên phút · C: lẫn C với mAh · D: lẫn mAh với C</td></tr>
+<tr><td>4</td><td>A</td><td>$Sne=2{,}0\cdot10^{-6}\cdot8{,}5\cdot10^{28}\cdot1{,}6\cdot10^{-19}=2{,}72\cdot10^{4}$ C/m; $v=6{,}8/2{,}72\cdot10^{4}=2{,}5\cdot10^{-4}$ m/s</td><td>B: lấy $S=1$ mm² · C: ghi m/s thành mm/s · D: đổi mm² ra $10^{-9}$ m²</td></tr>
+<tr><td>5</td><td>B</td><td>Nối tiếp: $I$ như nhau; $v=I/(Sne)$, $S$ nhỏ 4 lần → $v$ lớn 4 lần</td><td>A: tưởng dây nhỏ dòng lớn · C: ngược chiều tỉ lệ · D: bỏ qua $S$</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: màn m5c chỉ tính 10 A; bài mẫu chỉ làm a) và c). Không cắt bước 9 và giờ làm đề 1217.</li>
+  <li>Dư: màn tap1; hoặc bấm G hỏi câu sai số (d2).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình có đọc được không.</li>
+  <li>Tỉ lệ đoán đúng (C) đầu giờ; tỉ lệ đúng lần đầu ở Câu 1–3; <b>tỉ lệ đúng Câu 6 (tự làm)</b>.</li>
+  <li>Thí nghiệm ampe kế: số đọc thật ở ba vị trí có bằng nhau không; mất bao lâu.</li>
+  <li>Đề 1217: điểm trung bình lớp, câu sai nhiều nhất, số em chưa nộp kịp.</li>
+  <li>Bước nào vượt mốc phút (dự đoán: bước 3 và bước 8).</li>
+</ul>
+</body>
+</html>
