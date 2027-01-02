@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcard Chapter 9 — Anh văn chuyên ngành Cơ khí | ThachLab</title>
+<meta name="robots" content="noindex">
+<style>
+:root { --bg:#f7f8fb; --card:#fff; --ink:#0f172a; --muted:#475569; --line:#d6dbe4; --accent:#c2410c; --accent-soft:#fff1e6; --ok:#047857; --ok-soft:#e7f7ef; --bad:#b91c1c; --bad-soft:#fdecec; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f172a; --card:#1e293b; --ink:#f1f5f9; --muted:#cbd5e1; --line:#334155; --accent:#fb923c; --accent-soft:#2a1d14; --ok:#34d399; --ok-soft:#10291f; --bad:#f87171; --bad-soft:#2d1515; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:560px; margin:0 auto; padding:16px 16px 40px; }
+a { color:var(--accent); }
+.top { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; }
+.top a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:none; }
+h1 { font-size:1.35rem; line-height:1.3; margin:4px 0 2px; }
+.sub { color:var(--muted); margin:0 0 14px; font-size:.95rem; }
+.tabs { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:4px; margin-bottom:14px; }
+.tabs button { min-height:44px; border:0; border-radius:10px; background:transparent; color:var(--ink); font:inherit; font-weight:600; line-height:1.25; padding:4px; cursor:pointer; }
+.tabs button[aria-selected=true] { background:var(--accent); color:#fff; }
+.boxes { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }
+.boxes div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:6px; text-align:center; font-size:.85rem; color:var(--muted); }
+.boxes b { display:block; font-size:1.3rem; color:var(--ink); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:0 2px 10px rgba(15,23,42,.06); }
+.pic { width:100%; aspect-ratio:4/3; object-fit:contain; background:#fff; border-radius:12px; display:block; }
+/* màn thấp (điện thoại 375×812): ảnh cao đẩy nút Chưa nhớ/Nhớ rồi xuống dưới màn → hạ ảnh, sau khi lật tự cuộn tới nút (D — đích chạm trong tầm). */
+@media (max-height: 900px) { .pic { max-height:24vh; } }
+.def { font-size:1.1rem; font-weight:600; margin:12px 0 0; }
+.hint { color:var(--muted); font-size:.9rem; margin:8px 0 0; }
+.back { border-top:1px dashed var(--line); margin-top:14px; padding-top:12px; }
+.term { font-size:1.6rem; font-weight:800; margin:0; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.ipa { color:var(--muted); font-size:1rem; font-weight:400; }
+.vi { font-size:1.15rem; margin:4px 0 0; }
+.btn { min-height:48px; padding:0 16px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
+.btn-main { width:100%; margin-top:14px; background:var(--accent); border-color:var(--accent); color:#fff; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+.btn-bad { background:var(--bad-soft); border-color:var(--bad); color:var(--bad); }
+.btn-ok { background:var(--ok-soft); border-color:var(--ok); color:var(--ok); }
+.speak { min-width:44px; min-height:44px; border-radius:50%; border:1px solid var(--line); background:var(--accent-soft); font-size:1.1rem; cursor:pointer; }
+.opts { display:grid; gap:8px; margin-top:14px; }
+.opts button { min-height:48px; text-align:left; padding:8px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
+.opts button.ok { background:var(--ok-soft); border-color:var(--ok); color:var(--ok); }
+.opts button.bad { background:var(--bad-soft); border-color:var(--bad); color:var(--bad); }
+.score { color:var(--muted); font-size:.95rem; margin:0 0 10px; }
+.done { text-align:center; }
+.credit { color:var(--muted); font-size:.8rem; margin-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="/lop-hoc/avcn/">← Về bài học</a><span class="sub" style="margin:0">Chapter 9</span></div>
+  <h1>Flashcard: CAD/CAM</h1>
+  <p class="sub">20 từ ⭐ của chương. Chạm 🔊 để nghe phát âm.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-leitner" aria-selected="true">Thẻ 3 hộp</button>
+    <button role="tab" id="t-quiz" aria-selected="false">Nhìn ảnh đoán từ</button>
+    <button role="tab" id="t-extra" aria-selected="false" hidden>Từ thêm ⭐⭐</button>
+  </div>
+  <section id="view"></section>
+  <p class="credit">Ảnh chụp: Wikimedia Commons, giấy phép mở. Hình 3D: ThachLab tự vẽ. Nguồn từng ảnh ghi trong bài học.</p>
+</main>
+<script>
+const TERMS = [{"term": "CAD", "ipa": "/ˌsiː eɪ ˈdiː/", "vi": "thiết kế có sự hỗ trợ của máy tính", "def": "The use of computers to create and change designs.", "img": "", "group": "Cụm A · CAD, CAM, CNC và phần mềm"}, {"term": "CAM", "ipa": "/kæm/", "vi": "gia công có sự hỗ trợ của máy tính", "def": "The use of computer software to control machine tools that make products.", "img": "", "group": "Cụm A · CAD, CAM, CNC và phần mềm"}, {"term": "CNC", "ipa": "/ˌsiː en ˈsiː/", "vi": "điều khiển số bằng máy tính", "def": "A way of controlling a machine tool with a computer program.", "img": "/assets/avcn/chapter-9/cnc.webp", "group": "Cụm A · CAD, CAM, CNC và phần mềm"}, {"term": "software", "ipa": "/ˈsɒftweə/", "vi": "phần mềm", "def": "Programs that tell a computer what to do.", "img": "", "group": "Cụm A · CAD, CAM, CNC và phần mềm"}, {"term": "automation", "ipa": "/ˌɔːtəˈmeɪʃn/", "vi": "tự động hoá", "def": "The use of machines to do work without human help.", "img": "", "group": "Cụm A · CAD, CAM, CNC và phần mềm"}, {"term": "design", "ipa": "/dɪˈzaɪn/", "vi": "thiết kế", "def": "To plan how a product will look and work.", "img": "", "group": "Cụm B · Thiết kế và thử nghiệm"}, {"term": "drawing", "ipa": "/ˈdrɔːɪŋ/", "vi": "bản vẽ", "def": "A picture that shows the shape and size of a part.", "img": "/assets/avcn/chapter-9/drawing.webp", "group": "Cụm B · Thiết kế và thử nghiệm"}, {"term": "3D model", "ipa": "/θriː diː ˈmɒdl/", "vi": "mô hình 3D", "def": "A computer shape that shows a part with length, width and height.", "img": "/assets/avcn/chapter-9/model-3d.webp", "group": "Cụm B · Thiết kế và thử nghiệm"}, {"term": "prototype", "ipa": "/ˈprəʊtətaɪp/", "vi": "mẫu thử", "def": "The first test version of a product, made before mass production.", "img": "/assets/avcn/chapter-9/prototype.webp", "group": "Cụm B · Thiết kế và thử nghiệm"}, {"term": "simulation", "ipa": "/ˌsɪmjuˈleɪʃn/", "vi": "mô phỏng", "def": "A computer test that shows how a design will behave.", "img": "/assets/avcn/chapter-9/simulation.webp", "group": "Cụm B · Thiết kế và thử nghiệm"}, {"term": "manufacturing", "ipa": "/ˌmænjuˈfæktʃərɪŋ/", "vi": "sản xuất, chế tạo", "def": "The process of making products, often in a factory.", "img": "", "group": "Cụm C · Gia công và sản xuất"}, {"term": "machine tool", "ipa": "/məˈʃiːn tuːl/", "vi": "máy công cụ", "def": "A power-driven machine that cuts or shapes metal.", "img": "/assets/avcn/chapter-9/machine-tool-3d.webp", "group": "Cụm C · Gia công và sản xuất"}, {"term": "machinist", "ipa": "/məˈʃiːnɪst/", "vi": "thợ gia công, thợ máy", "def": "A skilled worker who sets up and runs machine tools.", "img": "/assets/avcn/chapter-9/machinist.webp", "group": "Cụm C · Gia công và sản xuất"}, {"term": "mass production", "ipa": "/ˌmæs prəˈdʌkʃn/", "vi": "sản xuất hàng loạt", "def": "Making large numbers of the same product, usually by machines.", "img": "/assets/avcn/chapter-9/production-line.webp", "group": "Cụm C · Gia công và sản xuất"}, {"term": "geometry", "ipa": "/dʒiˈɒmətri/", "vi": "hình dạng và kích thước của chi tiết", "def": "The shape and size of a part, shown by lines, surfaces and solids.", "img": "", "group": "Cụm C · Gia công và sản xuất"}, {"term": "reliable", "ipa": "/rɪˈlaɪəbl/", "vi": "đáng tin cậy, ổn định", "def": "Able to be trusted to work well every time.", "img": "", "group": "Cụm D · Ưu điểm và nhược điểm"}, {"term": "human error", "ipa": "/ˌhjuːmən ˈerə/", "vi": "lỗi do con người", "def": "A mistake made by a person, not by a machine.", "img": "", "group": "Cụm D · Ưu điểm và nhược điểm"}, {"term": "labour cost", "ipa": "/ˈleɪbə kɒst/", "vi": "chi phí nhân công", "def": "The money paid to workers for their work.", "img": "", "group": "Cụm D · Ưu điểm và nhược điểm"}, {"term": "virus", "ipa": "/ˈvaɪrəs/", "vi": "vi-rút máy tính", "def": "A harmful program that damages files on a computer.", "img": "", "group": "Cụm D · Ưu điểm và nhược điểm"}, {"term": "unemployment", "ipa": "/ˌʌnɪmˈplɔɪmənt/", "vi": "thất nghiệp", "def": "The situation of having no job when you want to work.", "img": "", "group": "Cụm D · Ưu điểm và nhược điểm"}];
+const EXTRA = [{"term": "toolpath", "ipa": "", "vi": "đường chạy dao do phần mềm CAM tính", "def": "đường chạy dao do phần mềm CAM tính", "img": "/assets/avcn/chapter-9/cam-sim.webp"}, {"term": "cutting tool", "ipa": "", "vi": "dao cắt, dụng cụ cắt", "def": "dao cắt, dụng cụ cắt", "img": "/assets/avcn/chapter-9/cutting-tool-3d.webp"}, {"term": "finished part", "ipa": "", "vi": "chi tiết hoàn thiện", "def": "chi tiết hoàn thiện", "img": "/assets/avcn/chapter-9/finished-part-3d.webp"}];
+const AUDIO = {"nam|Please check the CAD drawing and send us the CNC program before Friday.": "/assets/avcn/chapter-9/audio/fdf4cc3f3f.mp3", "CAD": "/assets/avcn/chapter-9/audio/4c601ef9af.mp3", "The use of computers to create and change designs.": "/assets/avcn/chapter-9/audio/1ebce5825f.mp3", "CAM": "/assets/avcn/chapter-9/audio/aef4e321dc.mp3", "The use of computer software to control machine tools that make products.": "/assets/avcn/chapter-9/audio/ea98935e7f.mp3", "CNC": "/assets/avcn/chapter-9/audio/304957f986.mp3", "A way of controlling a machine tool with a computer program.": "/assets/avcn/chapter-9/audio/5721e65802.mp3", "software": "/assets/avcn/chapter-9/audio/029171f8f8.mp3", "Programs that tell a computer what to do.": "/assets/avcn/chapter-9/audio/9202141556.mp3", "automation": "/assets/avcn/chapter-9/audio/4223b2f7c3.mp3", "The use of machines to do work without human help.": "/assets/avcn/chapter-9/audio/6bf012d67f.mp3", "design": "/assets/avcn/chapter-9/audio/9958a35b42.mp3", "To plan how a product will look and work.": "/assets/avcn/chapter-9/audio/64bbb216e4.mp3", "drawing": "/assets/avcn/chapter-9/audio/7d8e86e6fa.mp3", "A picture that shows the shape and size of a part.": "/assets/avcn/chapter-9/audio/fd0fe83ace.mp3", "3D model": "/assets/avcn/chapter-9/audio/752cb373e3.mp3", "A computer shape that shows a part with length, width and height.": "/assets/avcn/chapter-9/audio/d3a96b6884.mp3", "prototype": "/assets/avcn/chapter-9/audio/182dce1c1d.mp3", "The first test version of a product, made before mass production.": "/assets/avcn/chapter-9/audio/7ae14005b0.mp3", "simulation": "/assets/avcn/chapter-9/audio/de4c33323b.mp3", "A computer test that shows how a design will behave.": "/assets/avcn/chapter-9/audio/affe80ea20.mp3", "manufacturing": "/assets/avcn/chapter-9/audio/890c2b79c7.mp3", "The process of making products, often in a factory.": "/assets/avcn/chapter-9/audio/a358aa4691.mp3", "machine tool": "/assets/avcn/chapter-9/audio/4db1886d34.mp3", "A power-driven machine that cuts or shapes metal.": "/assets/avcn/chapter-9/audio/406f71b5c6.mp3", "machinist": "/assets/avcn/chapter-9/audio/7e1bc376d8.mp3", "A skilled worker who sets up and runs machine tools.": "/assets/avcn/chapter-9/audio/cfd20fabfc.mp3", "mass production": "/assets/avcn/chapter-9/audio/c73260c578.mp3", "Making large numbers of the same product, usually by machines.": "/assets/avcn/chapter-9/audio/d500f0a129.mp3", "geometry": "/assets/avcn/chapter-9/audio/241702ce84.mp3", "The shape and size of a part, shown by lines, surfaces and solids.": "/assets/avcn/chapter-9/audio/c2a1e3ef51.mp3", "reliable": "/assets/avcn/chapter-9/audio/b6f9c9e598.mp3", "Able to be trusted to work well every time.": "/assets/avcn/chapter-9/audio/fda5470d23.mp3", "human error": "/assets/avcn/chapter-9/audio/078beb48e3.mp3", "A mistake made by a person, not by a machine.": "/assets/avcn/chapter-9/audio/18c966273c.mp3", "labour cost": "/assets/avcn/chapter-9/audio/94a6d3990d.mp3", "The money paid to workers for their work.": "/assets/avcn/chapter-9/audio/85b2a31308.mp3", "virus": "/assets/avcn/chapter-9/audio/447670c92a.mp3", "A harmful program that damages files on a computer.": "/assets/avcn/chapter-9/audio/3db48f5b36.mp3", "unemployment": "/assets/avcn/chapter-9/audio/971d6235e6.mp3", "The situation of having no job when you want to work.": "/assets/avcn/chapter-9/audio/06a1b37c59.mp3", "toolpath": "/assets/avcn/chapter-9/audio/c094e066d6.mp3", "cutting tool": "/assets/avcn/chapter-9/audio/b087e9bf1a.mp3", "finished part": "/assets/avcn/chapter-9/audio/224f1d9711.mp3", "finished product": "/assets/avcn/chapter-9/audio/6a610b3672.mp3", "production run": "/assets/avcn/chapter-9/audio/8410cead68.mp3", "realistic": "/assets/avcn/chapter-9/audio/e7098b1a56.mp3", "advantage": "/assets/avcn/chapter-9/audio/83c8f83686.mp3", "disadvantage": "/assets/avcn/chapter-9/audio/7399a7728a.mp3", "corrupted file": "/assets/avcn/chapter-9/audio/07ed20d94a.mp3", "experienced": "/assets/avcn/chapter-9/audio/7122491d99.mp3", "modify": "/assets/avcn/chapter-9/audio/e459c995b4.mp3", "assemble": "/assets/avcn/chapter-9/audio/cc520fdc2c.mp3", "curve": "/assets/avcn/chapter-9/audio/8dc7da92c0.mp3", "surface": "/assets/avcn/chapter-9/audio/851210f585.mp3", "solid": "/assets/avcn/chapter-9/audio/e19ab1667e.mp3", "analyze": "/assets/avcn/chapter-9/audio/da4a207443.mp3", "conventional": "/assets/avcn/chapter-9/audio/bcd3846976.mp3", "purpose": "/assets/avcn/chapter-9/audio/58dc6734ae.mp3", "CAD-CAM technology is the result of decades of efforts by numerous people in the name of production automation.": "/assets/avcn/chapter-9/audio/476ceabc73.mp3", "decades": "/assets/avcn/chapter-9/audio/b89ee4eb07.mp3", "efforts": "/assets/avcn/chapter-9/audio/8e10973d26.mp3", "numerous": "/assets/avcn/chapter-9/audio/d52592c1e1.mp3", "production": "/assets/avcn/chapter-9/audio/f41f231bc0.mp3", "It is the vision of innovators and inventors, mathematicians and machinists, who are all working to build the future and drive production with technology.": "/assets/avcn/chapter-9/audio/ffdbcd2dcc.mp3", "machinists": "/assets/avcn/chapter-9/audio/5a8d0d19ab.mp3", "vision": "/assets/avcn/chapter-9/audio/f8df5a80e9.mp3", "innovators": "/assets/avcn/chapter-9/audio/472c0f1240.mp3", "inventors": "/assets/avcn/chapter-9/audio/78e57877bd.mp3", "mathematicians": "/assets/avcn/chapter-9/audio/8ba6a174c4.mp3", "drive": "/assets/avcn/chapter-9/audio/c54ee3a96c.mp3", "A lot of people use the term \"CAD-CAM\" when they talk about the software that is used to make things with a CNC machine.": "/assets/avcn/chapter-9/audio/85b2f84371.mp3", "a lot of": "/assets/avcn/chapter-9/audio/d59e6fbbb7.mp3", "term": "/assets/avcn/chapter-9/audio/ccd176b56e.mp3", "used to make": "/assets/avcn/chapter-9/audio/bb814cb780.mp3", "CAD stands for Computer-Aided Design and CAM stands for Computer-Aided Manufacturing, both of which are used to make things.": "/assets/avcn/chapter-9/audio/26cefb7d77.mp3", "Manufacturing": "/assets/avcn/chapter-9/audio/95f70979ba.mp3", "stands for": "/assets/avcn/chapter-9/audio/9caff5b02c.mp3", "both of which": "/assets/avcn/chapter-9/audio/bcbfe502b5.mp3", "CAD/CAM software is used to design and manufacture prototypes, finished products, and production runs of products.": "/assets/avcn/chapter-9/audio/00ff10c319.mp3", "prototypes": "/assets/avcn/chapter-9/audio/49b7586dff.mp3", "manufacture": "/assets/avcn/chapter-9/audio/61b8256424.mp3", "finished products": "/assets/avcn/chapter-9/audio/935fb69b41.mp3", "production runs": "/assets/avcn/chapter-9/audio/b23782030e.mp3", "This technology was developed during the 1980s and is now widespread in industry and academia.": "/assets/avcn/chapter-9/audio/aca786810f.mp3", "It also has advantages and disadvantages.": "/assets/avcn/chapter-9/audio/b68e38ee88.mp3", "Very realistic designs can be produced to show clients what their product will look like.": "/assets/avcn/chapter-9/audio/5ffb7f5f64.mp3", "produced": "/assets/avcn/chapter-9/audio/80051d0b90.mp3", "clients": "/assets/avcn/chapter-9/audio/db986d9c4a.mp3", "look like": "/assets/avcn/chapter-9/audio/9f1b6e6232.mp3", "Products can be machined at high speed 24 hours a day – this means lots of products can be made in a short time.": "/assets/avcn/chapter-9/audio/af86146c3c.mp3", "CAM gives a high quality and more reliable finish – there is no human error.": "/assets/avcn/chapter-9/audio/eb9f83810e.mp3", "quality": "/assets/avcn/chapter-9/audio/d62aefa95d.mp3", "finish": "/assets/avcn/chapter-9/audio/c3f37a088a.mp3", "You can mass-produce complicated products, each part can be made by a different machine so they can be assembled quickly.": "/assets/avcn/chapter-9/audio/89808d8458.mp3", "mass-produce": "/assets/avcn/chapter-9/audio/28aab789d9.mp3", "complicated": "/assets/avcn/chapter-9/audio/c46e9bbbdd.mp3", "each part": "/assets/avcn/chapter-9/audio/80f2692132.mp3", "assembled": "/assets/avcn/chapter-9/audio/f80aba7c49.mp3", "quickly": "/assets/avcn/chapter-9/audio/99ba35b0c8.mp3", "Labour costs are low.": "/assets/avcn/chapter-9/audio/ec92964f44.mp3", "Labour": "/assets/avcn/chapter-9/audio/6546240ca9.mp3", "costs": "/assets/avcn/chapter-9/audio/f459dac279.mp3", "low": "/assets/avcn/chapter-9/audio/78b47a8472.mp3", "Designs can be sent around the world.": "/assets/avcn/chapter-9/audio/fdfd98f5d8.mp3", "Expensive.": "/assets/avcn/chapter-9/audio/ec77e98e08.mp3", "Expensive": "/assets/avcn/chapter-9/audio/e735467c96.mp3", "Expensives": "/assets/avcn/chapter-9/audio/9f557528ea.mp3", "Computers can be affected by software problems, viruses and corrupted files meaning work could be lost.": "/assets/avcn/chapter-9/audio/46dd8638a5.mp3", "viruses": "/assets/avcn/chapter-9/audio/e026fa3baa.mp3", "affected": "/assets/avcn/chapter-9/audio/b88289a645.mp3", "software problems": "/assets/avcn/chapter-9/audio/9adf4c1fe5.mp3", "corrupted files": "/assets/avcn/chapter-9/audio/b093d3eeef.mp3", "lost": "/assets/avcn/chapter-9/audio/0643d1565e.mp3", "Requiring experienced workers.": "/assets/avcn/chapter-9/audio/ba310cbe77.mp3", "Requiring": "/assets/avcn/chapter-9/audio/3a71bcfc92.mp3", "worker": "/assets/avcn/chapter-9/audio/eb9d9b6851.mp3", "Fewer workers are needed, so unemployment might increase and traditional skills will be lost.": "/assets/avcn/chapter-9/audio/f8f968b04a.mp3", "fewer": "/assets/avcn/chapter-9/audio/0ff8d17168.mp3", "increase": "/assets/avcn/chapter-9/audio/26f4655e63.mp3", "traditional skills": "/assets/avcn/chapter-9/audio/266b5b29b7.mp3", "Computer Aided Design (CAD) is the use of computers for designing models of physical products,": "/assets/avcn/chapter-9/audio/727704a2e5.mp3", "Design": "/assets/avcn/chapter-9/audio/f4bcbb4ae1.mp3", "use of computers": "/assets/avcn/chapter-9/audio/8af49207e0.mp3", "models": "/assets/avcn/chapter-9/audio/a014c049fb.mp3", "physical products": "/assets/avcn/chapter-9/audio/8561c4bced.mp3", "which means computers are used to aid in creating the design, modifying the design and analyzing the designing activities.": "/assets/avcn/chapter-9/audio/9134642218.mp3", "CAD is also known as Computer Aided Drafting.": "/assets/avcn/chapter-9/audio/d8871a72f5.mp3", "Drafting": "/assets/avcn/chapter-9/audio/a2aa82ec99.mp3", "also known as": "/assets/avcn/chapter-9/audio/5e9bbae70b.mp3", "The purpose of CAD is making 2D technical drawings and 3D models.": "/assets/avcn/chapter-9/audio/4d8401be26.mp3", "drawings": "/assets/avcn/chapter-9/audio/fad9eb3b51.mp3", "technical": "/assets/avcn/chapter-9/audio/0ccc8b3a02.mp3", "So in simple we can say CAD represents your part geometry to the computer.": "/assets/avcn/chapter-9/audio/fb7f7ba887.mp3", "represents": "/assets/avcn/chapter-9/audio/108f65f95f.mp3", "in simple": "/assets/avcn/chapter-9/audio/cd86c16c97.mp3", "CAD software is mostly used by an engineer.": "/assets/avcn/chapter-9/audio/79e447994e.mp3", "Computer Aided Manufacturing (CAM) is the use of computer software to control machine tools in the manufacturing of modules.": "/assets/avcn/chapter-9/audio/a422087e2d.mp3", "machine tools": "/assets/avcn/chapter-9/audio/4dfccf4e28.mp3", "control": "/assets/avcn/chapter-9/audio/b695cf150e.mp3", "modules": "/assets/avcn/chapter-9/audio/8537352bb2.mp3", "CAM transforms engineering designs into end products.": "/assets/avcn/chapter-9/audio/eca9ccac6f.mp3", "CAM is different than the conventional manufacturing as it implements automation in the manufacturing process.": "/assets/avcn/chapter-9/audio/af2c932aad.mp3", "implements": "/assets/avcn/chapter-9/audio/dda082eec2.mp3", "process": "/assets/avcn/chapter-9/audio/3f882cf6bb.mp3", "CAM is also known as Computer Aided Modeling or Machining.": "/assets/avcn/chapter-9/audio/85e424f00d.mp3", "The purpose of CAM is using 3D models to design machining processes.": "/assets/avcn/chapter-9/audio/fc5f527b13.mp3", "So in simple we can say CAM converts the geometry to machine tools.": "/assets/avcn/chapter-9/audio/510341c047.mp3", "So, without CAD, CAM has no meaning.": "/assets/avcn/chapter-9/audio/5c8c35221b.mp3", "CAM software is mostly used by a trained machinist.": "/assets/avcn/chapter-9/audio/d8eb98ab8e.mp3", "trained": "/assets/avcn/chapter-9/audio/b8085451ac.mp3", "CAD stands for Computer-Aided Design.": "/assets/avcn/chapter-9/audio/83b75487f8.mp3", "CAM stands for Computer-Aided Manufacturing.": "/assets/avcn/chapter-9/audio/c78441ff2f.mp3", "CNC stands for Computer Numerical Control.": "/assets/avcn/chapter-9/audio/d86f7dc976.mp3", "CAD software is used to make 2D drawings and 3D models.": "/assets/avcn/chapter-9/audio/550ea58c4f.mp3", "CAM software is used to control machine tools.": "/assets/avcn/chapter-9/audio/2c9f1fd2c5.mp3", "Simulation is used to find problems without building a prototype.": "/assets/avcn/chapter-9/audio/e7b9b563c7.mp3", "CAD software": "/assets/avcn/chapter-9/audio/abb8bca817.mp3", "CNC machine": "/assets/avcn/chapter-9/audio/5c9b5c6590.mp3", "CAD  lets an engineer draw a part on the screen instead of on paper. A  shows how the design will behave before anything is built. This saves the cost of making a . CAM then runs the machines, so  replaces manual work and the finish is more .": "/assets/avcn/chapter-9/audio/9aa0908fee.mp3", "hand drill": "/assets/avcn/chapter-9/audio/dd1b9c399b.mp3", "bench vice": "/assets/avcn/chapter-9/audio/8d11957961.mp3", "spare part": "/assets/avcn/chapter-9/audio/3cb1d2f1f9.mp3", "blueprint": "/assets/avcn/chapter-9/audio/576451f56e.mp3", "engineer": "/assets/avcn/chapter-9/audio/6e4bf2f36b.mp3", "designer": "/assets/avcn/chapter-9/audio/6a208ae6b9.mp3", "inspector": "/assets/avcn/chapter-9/audio/4143168bb1.mp3", "expensive": "/assets/avcn/chapter-9/audio/66535c8c15.mp3", "clerk": "/assets/avcn/chapter-9/audio/c90017a690.mp3"};
+let curAudio = null;
+const KEY = "avcn-flashcard-ch9";
+TERMS.forEach((t, i) => { t.id = i; });
+// Cặp từ đồng nghĩa trong chương: không cho làm phương án nhiễu của nhau (hai đáp án cùng đúng).
+const SAME = [["coolant", "cutting fluid"], ["pliers", "slip-joint pliers"], ["pliers", "long-nose pliers"], ["pliers", "diagonal cutters"], ["pliers", "wire strippers"], ["screwdriver", "phillips screwdriver"], ["screwdriver", "flathead screwdriver"], ["wrench", "spanner"], ["diagonal cutters", "side cutters"], ["tape measure", "measuring tape"], ["screw", "wood screw"], ["screw", "sheet metal screw"], ["rivet", "solid rivet"], ["weld", "weld zone"]];
+const clash = (a, b) => a.term === b.term || (a.img && a.img === b.img) || SAME.some((p) => p.includes(a.term) && p.includes(b.term));
+const view = document.getElementById("view");
+let box = {};
+try { box = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { box = {}; }
+const boxOf = (t) => box[t.id] || 1;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(box)); } catch (e) {} }
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+function speak(text) {
+  if (curAudio) { curAudio.pause(); curAudio = null; }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (AUDIO[text]) {
+    const a = new Audio(AUDIO[text]);
+    curAudio = a;
+    a.play().catch((e) => { if (curAudio === a && !(e && e.name === "AbortError")) speakBrowser(text); });
+    return;
+  }
+  speakBrowser(text);
+}
+function speakBrowser(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.9;
+  const score = (x) => {
+    const l = x.lang.replace("_", "-").toLowerCase();
+    if (!l.startsWith("en")) return -1;
+    let s = l === "en-us" ? 10 : 5;
+    if (/premium|enhanced|neural|natural|online/i.test(x.name)) s += 30;
+    if (/\b(samantha|ava|allison|evan|nicky|zoe|aria|jenny|guy|google us english)\b/i.test(x.name)) s += 20;
+    if (/\b(fred|albert|zarvox|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|junior|kathy|organ|princess|ralph|trinoids|whisper|superstar)\b/i.test(x.name)) s -= 40;
+    if (x.localService === false) s += 5;
+    return s;
+  };
+  const v = speechSynthesis.getVoices().filter((x) => score(x) >= 0).sort((a, b) => score(b) - score(a))[0];
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+view.addEventListener("click", (e) => { const b = e.target.closest("[data-speak]"); if (b) speak(b.dataset.speak); });
+function front(t) {
+  return (t.img ? `<img class="pic" src="${t.img}" alt="">` : "") + `<p class="def">${esc(t.def)}</p>`;
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// Thẻ Leitner 3 hộp: hộp 1 hiện nhiều nhất; "Nhớ rồi" đẩy lên một hộp, "Chưa nhớ" về hộp 1.
+let current = null;
+function pickCard() {
+  const weights = { 1: 6, 2: 3, 3: 1 };
+  const pool = TERMS.filter((t) => t !== current);
+  const total = pool.reduce((s, t) => s + weights[boxOf(t)], 0);
+  let r = Math.random() * total;
+  for (const t of pool) { r -= weights[boxOf(t)]; if (r <= 0) return t; }
+  return pool[0];
+}
+function boxesHtml() {
+  const c = { 1: 0, 2: 0, 3: 0 };
+  TERMS.forEach((t) => c[boxOf(t)]++);
+  return `<div class="boxes"><div><b>${c[1]}</b>Hộp 1 · chưa nhớ</div><div><b>${c[2]}</b>Hộp 2 · đang nhớ</div><div><b>${c[3]}</b>Hộp 3 · đã thuộc</div></div>`;
+}
+function renderLeitner() {
+  current = pickCard();
+  const t = current;
+  view.innerHTML = boxesHtml() + `<div class="card">${front(t)}<p class="hint">Nghĩ ra từ tiếng Anh trước, rồi mới lật thẻ.</p>
+    <div id="back" class="back" hidden>
+      <p class="term">${esc(t.term)} <span class="ipa">${esc(t.ipa)}</span> <button class="speak" data-speak="${esc(t.term)}" aria-label="Nghe">🔊</button></p>
+      <p class="vi">${esc(t.vi)}</p>
+      <div class="row"><button class="btn btn-bad" id="no">Chưa nhớ</button><button class="btn btn-ok" id="yes">Nhớ rồi</button></div>
+    </div>
+    <button class="btn btn-main" id="flip">Lật thẻ</button></div>`;
+  document.getElementById("flip").onclick = (e) => { e.target.remove(); document.getElementById("back").hidden = false; document.getElementById("yes").scrollIntoView({ block: "nearest", behavior: "smooth" }); speak(t.term); };
+  view.querySelector("#no").onclick = () => { box[t.id] = 1; save(); renderLeitner(); };
+  view.querySelector("#yes").onclick = () => { box[t.id] = Math.min(3, boxOf(t) + 1); save(); renderLeitner(); };
+}
+
+// Nhìn ảnh (hoặc đọc định nghĩa nếu từ không có ảnh) chọn 1 trong 4 từ — đúng dạng Part 1 của đề cuối kỳ.
+let quiz = null;
+function startQuiz(set) { quiz = { set, order: shuffle(set.slice()), i: 0, right: 0 }; renderQuiz(); }
+function renderQuiz() {
+  if (quiz.i >= quiz.order.length) {
+    view.innerHTML = `<div class="card done"><p class="term" style="justify-content:center">${quiz.right}/${quiz.order.length}</p><p class="vi">${quiz.right >= quiz.order.length * 0.8 ? (quiz.set === EXTRA ? "Rất tốt! Đã nhớ các từ thêm." : "Rất tốt! Em đã sẵn sàng cho Part 1.") : quiz.set === EXTRA ? "Xem lại hình trong bài rồi làm lại nhé." : "Ôn lại các từ sai ở chế độ Thẻ 3 hộp rồi làm lại nhé."}</p><button class="btn btn-main" id="again">Làm lại</button></div>`;
+    document.getElementById("again").onclick = () => startQuiz(quiz.set);
+    return;
+  }
+  const t = quiz.order[quiz.i];
+  const opts = shuffle([t, ...shuffle((quiz.set === EXTRA && EXTRA.length < 6 ? EXTRA.concat(TERMS) : quiz.set).filter((x) => !clash(x, t)).filter((x, k, a) => a.findIndex((y) => y.term === x.term) === k)).slice(0, 3)]);
+  view.innerHTML = `<p class="score">Câu ${quiz.i + 1}/${quiz.order.length} · đúng ${quiz.right}</p><div class="card">${front(t)}
+    <div class="opts">${opts.map((o, k) => `<button data-k="${k}">${"abcd"[k]}. ${esc(o.term)}</button>`).join("")}</div><div id="after"></div></div>`;
+  view.querySelectorAll(".opts button").forEach((b) => b.onclick = () => {
+    const pick = opts[+b.dataset.k];
+    const ok = pick === t;
+    if (ok) quiz.right++; else if (quiz.set === TERMS) box[t.id] = 1;
+    save();
+    view.querySelectorAll(".opts button").forEach((x) => { x.disabled = true; if (opts[+x.dataset.k] === t) x.classList.add("ok"); });
+    if (!ok) b.classList.add("bad");
+    document.getElementById("after").innerHTML = `<div class="back"><p class="term">${esc(t.term)} <span class="ipa">${esc(t.ipa)}</span> <button class="speak" data-speak="${esc(t.term)}" aria-label="Nghe">🔊</button></p><p class="vi">${esc(t.vi)}</p></div><button class="btn btn-main" id="next">Câu tiếp</button>`;
+    document.getElementById("next").onclick = () => { quiz.i++; renderQuiz(); };
+    speak(t.term);
+  });
+}
+
+const tabs = { leitner: document.getElementById("t-leitner"), quiz: document.getElementById("t-quiz"), extra: document.getElementById("t-extra") };
+tabs.extra.hidden = !EXTRA.length;
+function setMode(m) {
+  tabs.leitner.setAttribute("aria-selected", m === "leitner");
+  tabs.quiz.setAttribute("aria-selected", m === "quiz");
+  tabs.extra.setAttribute("aria-selected", m === "extra");
+  m === "leitner" ? renderLeitner() : startQuiz(m === "extra" ? EXTRA : TERMS);
+}
+tabs.leitner.onclick = () => setMode("leitner");
+tabs.quiz.onclick = () => setMode("quiz");
+tabs.extra.onclick = () => setMode("extra");
+setMode("leitner");
+</script>
+</body>
+</html>

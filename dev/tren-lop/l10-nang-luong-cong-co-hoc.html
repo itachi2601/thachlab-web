@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Năng lượng. Công cơ học · trên lớp</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js"></script>
+<style>/* Bản chiếu cho TIVI 50 inch: một cột, mỗi màn một ý, cỡ chữ tính theo chiều cao màn (vh)
+   nên lên 1080p hay 4K chữ vẫn chiếm cùng tỉ lệ. Chữ thường = 5,2% chiều cao màn (~3,2 cm trên tivi 50"). */
+/* Màu = token nền sáng của web (app/globals.css, docs/MAU-NEN-SANG.md): ink/muted/primary/ok/warn/danger.
+   Lệch có chủ ý: nền trắng (web #f5f7fa) và đường kẻ đậm hơn (web rgba .10) để rõ trên tivi xa 6–8 m. */
+:root{
+  --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:rgba(15,23,42,.2);
+  --accent:#1d4ed8; --ok:#047857; --ok-bg:#ecfdf5; --no:#b91c1c; --warn-bg:#fffbeb; --warn:#b45309;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}  /* iPad/iPhone không tự phóng chữ */
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:min(5.2vh,2.95vw);line-height:1.32}
+.man{height:100vh;scroll-snap-align:start;padding:2.5vh 4vw 2vh;display:flex;flex-direction:column;gap:1.6vh;border-bottom:4px solid var(--line);overflow:hidden}
+.top{display:flex;align-items:center;gap:.8em;font-size:.62em;color:var(--muted);font-weight:700}
+.top .so{color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+.top .tap{margin-left:auto}
+.tap{display:inline-block;font-weight:800;color:var(--warn);background:var(--warn-bg);border:3px solid #e8b04a;border-radius:999px;padding:.05em .7em;white-space:nowrap;font-size:1.15em}
+h1,h2{margin:0;line-height:1.15}
+h1{font-size:2.4em} h2{font-size:1.3em}
+p{margin:0}
+ul{margin:0;padding-left:1.1em} li{margin:.12em 0}
+/* ul.cap = ý mẹ (đậm) + ý con thụt vào, đầu dòng ◦ (không dùng gạch "–": dễ nhầm dấu âm trước kí hiệu/số, thầy chốt 19/12/2026): mỗi ý một dòng, phân cấp (thầy chốt 18/12/2026) */
+/* ul.sai = giải thích phương án sai, mỗi phương án một dòng (thầy chốt 18/12/2026) */
+ul.sai{list-style:none;padding-left:0} ul.sai li{margin:.05em 0}
+ul.cap>li{font-weight:700} ul.cap ul{font-weight:400;list-style:"◦  ";padding-left:1.3em}
+.giua{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6vh}
+.hoi{font-weight:800}
+/* Đề bài: lời chữ thường, chỉ thông số (.ts, de_bai.py gắn lúc build) và nhãn "Câu n." đậm (thầy chiếu thử tivi, 23/12/2026) */
+.hoi.de-c{font-weight:400} .hoi.de-c b,.ts{font-weight:800} .ts{white-space:nowrap} .ts .katex{font-weight:700}
+.ts .katex .mathnormal{font-weight:700}
+ol.opt{list-style:none;margin:0;padding:0;display:grid;gap:.7vh}
+ol.opt li{border:4px solid var(--line);border-radius:14px;padding:.12em .55em}
+ol.opt li b{display:inline-block;min-width:1.5em}
+ol.opt.hang{grid-template-columns:repeat(4,1fr);text-align:center}
+ol.opt.hang li b{min-width:0;margin-right:.3em}
+.lo .dung{border-color:var(--ok);background:var(--ok-bg)}
+button.mo,a.mo,button.vn{align-self:flex-start;display:inline-block;text-decoration:none;font:inherit;font-size:.68em;font-weight:800;color:#fff;background:var(--accent);
+  border:0;border-radius:999px;padding:.35em 1.1em;cursor:pointer;min-height:44px}
+button.mo[aria-expanded="true"]{background:#94a3b8}
+button.vn.phu{background:#64748b}
+.nut{display:flex;gap:.6em;flex-wrap:wrap}
+.an[hidden]{display:none}
+.an{border-left:10px solid var(--ok);background:var(--ok-bg);border-radius:0 14px 14px 0;padding:.25em .7em}
+.an.nhap{border-color:var(--warn);background:var(--warn-bg)}
+.nho{font-size:.7em;color:var(--muted)}
+.fig{display:flex;justify-content:center;min-height:0}
+.fig svg{height:100%;width:auto;max-width:100%;color:var(--ink)}
+/* chữ gạch chân xanh = đúng chữ của ô trống trong Tập (mục 19 góp ý) */
+.o{color:var(--accent);text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.14em}
+.hai{flex:1;min-height:0;display:flex;gap:3vw;align-items:center}
+.hai>.fig{flex:none;width:44%;height:100%;align-items:center}
+.hai>.ben{gap:1.6vh}
+ol.opt.hai-cot{grid-template-columns:1fr 1fr}
+.gian{flex:1;min-height:0} .gian svg{height:100%}
+.f4 svg{height:100%}
+/* Khung "phải nhớ" giống trang bài trên web (app/globals.css .tl-fx/.tl-keep, thầy chốt 21/10/2026): viền màu mực,
+   nền surface-2, huy hiệu tròn 📌 ở góc phải trên. Nét viền 4px thay 2px của web để rõ trên tivi.
+   .fx = công thức (tuỳ chọn .ten tên công thức, ul.dn bảng "trong đó" như .tl-fx-def) · .chot = Chốt mục (.nhan + 🎯 .chot-h)
+   .bay = bẫy ⚠️ (.tl-trap, màu warn) · .kw = dòng 🔑 từ khoá in đậm ngay dưới tiêu đề mục, chép đúng chữ của web. */
+.fx,.chot,.bay{position:relative;border:4px solid var(--ink);border-radius:16px;background:#eef1f6;padding:.12em .6em .1em;margin-top:.32em}
+.fx{padding-left:1em;padding-right:1em}  /* chừa chỗ huy hiệu 📌, công thức vẫn giữa khung */
+.fx::before,.chot::before,.bay::before{content:"📌";position:absolute;top:-.5em;right:.5em;width:1.24em;height:1.24em;display:grid;place-items:center;
+  border-radius:50%;background:#fff;border:4px solid var(--ink);font-size:.82em;line-height:1;transform:rotate(8deg)}
+.bay{border-color:var(--warn);background:#fff8ec} .bay::before{content:"⚠️";border-color:var(--warn)}
+.fx{font-size:1.45em;text-align:center}
+.fx .ten,.chot .nhan,.bay .nhan{font-size:.62em;font-weight:800;text-align:left;padding-right:2em}
+.fx ul.dn{list-style:none;font-size:.62em;margin:.3em 0 0;padding:.3em 0 0;border-top:3px dashed var(--line);display:grid;grid-template-columns:max-content 1fr;gap:.15em .5em;text-align:left}
+.fx ul.dn>li{display:contents} .fx ul.dn .ky{text-align:right;white-space:nowrap} .fx ul.dn .ky::after{content:" :"}
+.chot .chot-h{font-weight:700;margin:.15em 0 .3em}
+.kw{font-weight:800}
+/* Hình lấy từ trang bài (<!--HINHn-->, build.py): ảnh <img> cũng vừa khung như SVG; .hso = "Hình n" đúng số trên web */
+.fig img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.fig .h3d{height:100%;max-width:100%} .fig .h3d>img{height:100%!important;object-fit:contain}  /* ảnh 3D + lớp vectơ: cùng thu vừa khung nên không lệch nhau */
+.fig{position:relative} .hso{position:absolute;left:0;bottom:0;font-size:.55em;color:var(--muted);font-weight:700}
+table{border-collapse:collapse;width:100%}
+th,td{border:3px solid var(--line);padding:.12em .4em;text-align:left;vertical-align:middle}
+th{background:#eef2f7;font-size:.8em}
+td.trong{min-width:4.5em;font-weight:800;color:var(--accent);text-align:center;outline:none}
+td.trong:focus{background:#eef4ff}
+td.ns{color:var(--ok);font-weight:400;text-align:center}
+/* màn clip: video dọc 9:16 bên trái cao hết màn, cột phải chữ to (câu hỏi ở điểm dừng) — N8, V2, V12 */
+.vg{flex:1;min-height:0;display:flex;gap:3vw}
+.vg video{height:100%;aspect-ratio:9/16;flex:none;background:#000;border-radius:12px;cursor:pointer}
+.vg.ngang{gap:2.5vw}
+.vg.ngang video{height:auto;width:min(60vw,calc(78vh*16/9));aspect-ratio:16/9;align-self:center}
+/* clip gần vuông 1000×972: phụ đề một dòng NGAY DƯỚI hình, tối đa nửa màn để cột câu hỏi không bị ép (N8) */
+.vg.vuong{gap:2.5vw}
+.vk{flex:none;width:min(48vw,calc(70vh*1000/972));align-self:center;display:flex;flex-direction:column;gap:.8vh}
+.vk video{height:auto;width:100%;aspect-ratio:1000/972}
+.pd{margin:0;min-height:1.35em;font-size:.68em;line-height:1.35;font-weight:600;text-align:center}
+.ben{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.buoc{display:none;flex-direction:column;gap:2vh} .buoc.hien{display:flex}
+.nhin{font-weight:800;border-left:10px solid var(--accent);padding-left:.5em}
+.so-lon{font-size:1.45em;font-weight:800;color:var(--accent)}
+.bang td,.bang th{text-align:center}
+/* bảng bốn ý Đúng/Sai: câu dài → canh trái, chữ gần cỡ thân màn (N8, C2) */
+.bang.ds .katex{white-space:nowrap} .bang.ds td{text-align:left;font-size:.94em;padding:.12em .4em} .bang.ds td:first-child{font-weight:800;width:2em}
+.vnut{display:flex;align-items:center;gap:.6em}
+.moc{display:flex;gap:.35em;margin-left:.4em} .moc i{width:.5em;height:.5em;border-radius:50%;border:3px solid var(--accent)} .moc i.qua{background:var(--accent)}
+.qr svg{display:block;height:62vh;width:auto;margin:0 auto}
+.made{font-size:1.5em;text-align:center}
+.made b{color:var(--accent)}
+/* N1, N4: dòng giáo viên + màn dự phòng ẩn trên tivi, phím G bật (khung.js gắn .gv-chi) */
+.top .gv-chi,.man.du-phong{display:none}
+body.gv .top .gv-chi{display:inline} body.gv .man.du-phong{display:flex}
+.dk{display:none} body.gv .dk{display:block}  /* dòng gợi ý phím đè chữ đáy màn → chỉ hiện ở chế độ G */
+.man.du-phong .top .so::before{content:"Dự phòng · "}
+.dk{position:fixed;right:12px;bottom:10px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+@media (max-width:760px){
+  html{scroll-snap-type:none}
+  body{font-size:18px}
+  .man{height:auto;min-height:0;padding:18px 16px 22px;overflow:visible}
+  .fig,.gian{height:auto!important;flex:none} .hai{flex-direction:column} .hai>.fig{width:100%;height:auto} .fig svg{width:100%;height:auto}
+  .vg{flex-direction:column} .vg video{height:70vh;align-self:center} .vg.ngang video{height:auto;width:100%} .vk{width:100%} .vk video{height:auto}
+  ol.opt.hang{grid-template-columns:1fr 1fr}
+  .qr svg{height:auto;width:100%;max-width:320px}
+  .top{flex-wrap:wrap}
+  .dk{display:none}
+}
+@media print{html{scroll-snap-type:none}.man{height:auto;page-break-after:always}button.mo,a.mo,.dk,video,.vnut{display:none}.buoc{display:flex}.an[hidden]{display:block}.top .gv-chi{display:inline}.man.du-phong{display:flex}}
+
+/* riêng bài (chuyen-khung.py tách từ CSS cũ) */
+.dapf{flex:none;width:48%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:1vh}
+.dapf svg{flex:1 1 0;min-height:0;width:100%;color:var(--ink)}
+.man [fill="#f87171"]{fill:#b91c1c}
+.man [stroke="#f87171"]{stroke:#b91c1c}
+.man [fill="#38bdf8"]{fill:#0369a1}
+.man [stroke="#38bdf8"]{stroke:#0369a1}
+.man [fill="#34d399"]{fill:#047857}
+.man [stroke="#34d399"]{stroke:#047857}
+.man [fill="#fb923c"]{fill:#c2410c}
+.man [stroke="#fb923c"]{stroke:#c2410c}
+.hai.hep>.fig{width:38%}
+@media (min-width:761px){.z85{font-size:calc(min(5.2vh,2.95vw)*.85)} .z84{font-size:calc(min(5.2vh,2.95vw)*.84)} .z93{font-size:calc(min(5.2vh,2.95vw)*.93)} .z72{font-size:calc(min(5.2vh,2.95vw)*.72)} .z86{font-size:calc(min(5.2vh,2.95vw)*.86)}}
+@media (max-width:760px){.f1,.f2,.f3,.f4,.f5,.f6,.fx2,.gian{height:auto;flex:none} .dapf{width:100%} .dapf svg{flex:none;height:auto}}
+/* hàng ghi: tên hàng bên trái y như khung Ghi chú trong Tập */
+.gh{display:grid;grid-template-columns:6.2em 1fr;gap:.7em .7em;margin:0;align-items:baseline}
+.gh dt{font-size:.8em;font-weight:800;color:var(--accent)} .gh dd{margin:0;line-height:1.45}
+.gh .fx{margin-top:0;line-height:1.5;font-size:1.15em} .gh .fx .katex{white-space:nowrap} .fx{padding-bottom:.35em} .kq td,.kq th{padding:.2em .4em} .kq th{font-size:.8em}
+@media (max-width:760px){.gh{grid-template-columns:1fr;gap:.2em}.gh dd{margin-bottom:.6em;min-width:0}.gh .fx{font-size:1em;overflow-x:auto}.kq{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<!-- Tập bản khung ghi 27–28/12/2026: sáu phần Ghi chú tr.1–5, tên phần và tên hàng chép y Tập; Câu đi ngay sau phần của nó (Câu 2, 9 hỏi trong clip).
+     Trang sau tr.5 gọi bằng TÊN (Đề BTVN, Bài tập mẫu). -->
+
+<section class="man z85" id="m0">
+  <div class="top"><span class="so">Vật lí 10 · Bài 23</span><span>6 phần ghi chú · 15 phút cuối làm đề</span><span class="tap">Tập · tr.1</span></div>
+  <div class="giua">
+    <h1>Năng lượng. Công cơ học</h1>
+    <p class="hoi">Hôm nay trả lời được:</p>
+    <ul>
+      <li>Giữ ba lô 5 phút mỏi tay, đẩy bạn một đoạn không mỏi. Vậy ai đã thực hiện công?</li>
+      <li>Năng lượng đổi dạng, không tự mất. Công $A=Fs\cos\alpha$ và dấu của công.</li>
+      <li>Công của trọng lực khi lên, xuống; công của ma sát trên mặt đứng yên.</li>
+    </ul>
+    <p class="nho">Đoán trước, giơ tay A/B/C/D, rồi mới mở đáp án.</p>
+  </div>
+  <p class="nho">Phím → ← sang màn · Enter mở ô kế tiếp</p>
+</section>
+
+<section class="man z85" id="m1">
+  <div class="top"><span class="so">1/8 · Dự đoán</span><span>phút 0–2</span><span class="tap">tr.1 · Dự đoán</span></div>
+  <p class="hoi de-c">Minh ôm ba lô <b class="ts">$6$ kg</b> đứng yên <b class="ts">$5$ phút</b>. Lan đẩy Hà ngồi trên xe đạp một đoạn <b class="ts">$0{,}5$ m</b> rồi buông; xe Hà lăn tiếp <b class="ts">$3$ m</b>. Theo vật lí, ai đã thực hiện công?</p>
+  <div class="hai">
+    <div class="fig f1"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 320 172" role="img" aria-label="Hai cảnh ở sân băng"><line x1="6" y1="160" x2="314" y2="160" stroke="#1c2540" stroke-width="2.02"/><line x1="14" y1="160" x2="6" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="32" y1="160" x2="24" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="50" y1="160" x2="42" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="68" y1="160" x2="60" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="86" y1="160" x2="78" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="104" y1="160" x2="96" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="122" y1="160" x2="114" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="140" y1="160" x2="132" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="158" y1="160" x2="150" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="176" y1="160" x2="168" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="194" y1="160" x2="186" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="212" y1="160" x2="204" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="230" y1="160" x2="222" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="248" y1="160" x2="240" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="266" y1="160" x2="258" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="284" y1="160" x2="276" y2="168" stroke="#5b6478" stroke-width="1.8"/><line x1="302" y1="160" x2="294" y2="168" stroke="#5b6478" stroke-width="1.8"/><circle cx="52" cy="50" r="11" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><line x1="52" y1="61" x2="52" y2="112" stroke="#1c2540" stroke-width="2.02"/><line x1="52" y1="112" x2="38" y2="154" stroke="#1c2540" stroke-width="2.02"/><line x1="52" y1="112" x2="66" y2="154" stroke="#1c2540" stroke-width="2.02"/><line x1="52" y1="78" x2="74" y2="92" stroke="#1c2540" stroke-width="2.02"/><rect x="70" y="84" width="30" height="34" rx="5" fill="#5b6478" stroke="#1c2540" stroke-width="2.02"/><text x="52" y="30" fill="#1c2540" font-size="22.4" text-anchor="middle">Minh</text><text x="86" y="146" fill="#1c2540" font-size="22.4" text-anchor="middle">6 kg</text><line x1="132" y1="20" x2="132" y2="150" stroke="#5b6478" stroke-width="2" stroke-dasharray="4 4"/><circle cx="176" cy="50" r="11" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><line x1="176" y1="61" x2="176" y2="112" stroke="#1c2540" stroke-width="2.02"/><line x1="176" y1="112" x2="162" y2="154" stroke="#1c2540" stroke-width="2.02"/><line x1="176" y1="112" x2="190" y2="154" stroke="#1c2540" stroke-width="2.02"/><line x1="176" y1="80" x2="206" y2="84" stroke="#1c2540" stroke-width="2.02"/><text x="176" y="30" fill="#1c2540" font-size="22.4" text-anchor="middle">Lan</text><circle cx="222" cy="50" r="11" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><line x1="222" y1="61" x2="222" y2="112" stroke="#1c2540" stroke-width="2.02"/><line x1="222" y1="112" x2="208" y2="154" stroke="#1c2540" stroke-width="2.02"/><line x1="222" y1="112" x2="236" y2="154" stroke="#1c2540" stroke-width="2.02"/><line x1="222" y1="76" x2="236" y2="98" stroke="#1c2540" stroke-width="2.02"/><text x="222" y="30" fill="#1c2540" font-size="22.4" text-anchor="middle">Hà</text><line x1="198" y1="160" x2="248" y2="160" stroke="#1c2540" stroke-width="5"/><line x1="250.0" y1="120.0" x2="294.3" y2="120.0" stroke="#1f5fa8" stroke-width="2.02"/><path d="M310.0,120.0 L287.6,126.0 L293.2,120.0 L287.6,114.0 Z" fill="#1f5fa8"/><text x="282" y="110" fill="#1f5fa8" font-size="22.4" text-anchor="middle">3 m</text></svg></div>
+    <div class="ben">
+      <ol class="opt">
+        <li><b>A.</b> Chỉ Minh, vì giữ ba lô lâu và mỏi tay hơn</li>
+        <li><b>B.</b> Chỉ Lan, vì Hà dịch chuyển theo hướng lực</li>
+        <li><b>C.</b> Cả hai như nhau, vì cả hai đều dùng lực tay</li>
+        <li><b>D.</b> Không ai, vì không có vật nào nóng lên</li>
+      </ol>
+    </div>
+  </div>
+  <p class="nho">Khoanh vào Tập, đánh dấu chắc / không chắc, viết một dòng "Vì sao?". Đáp án: cuối tiết.</p>
+</section>
+
+<!-- ===== Ghi chú 1 ===== -->
+
+<section class="man" id="m2g">
+  <div class="top"><span class="so">2/8 · Ghi</span><span>phút 2–2,5</span><span class="tap">tr.1 · Ghi chú 1</span></div>
+  <h2>1. Năng lượng và sự bảo toàn năng lượng</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Khái niệm mới</dt><dd><b>Năng lượng</b>: đại lượng <b class="o">vô hướng</b>, tồn tại ở <b class="o">nhiều dạng</b>; đơn vị <b class="o">jun (J)</b>.<br>$1\ \text{cal}=4{,}184\ \text{J}$</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m2b">
+  <div class="top"><span class="so">2/8 · Dạng năng lượng</span><span>phút 2,5–3</span><span class="tap">tr.1 · Ghi chú 1 · Đặc điểm</span></div>
+  <div class="giua">
+    <p class="hoi">Dạng năng lượng chủ yếu trong mỗi trường hợp:</p>
+    <table class="bang">
+      <tr><td>Dây cung căng</td><td class="ns"><span class="an-o" data-o="d2">thế năng</span></td></tr>
+      <tr><td>Than đỏ</td><td class="ns"><span class="an-o" data-o="d2">nhiệt năng</span></td></tr>
+      <tr><td>Dòng điện sạc pin</td><td class="ns"><span class="an-o" data-o="d2">điện năng</span></td></tr>
+      <tr><td>Nắng chiếu vào pin mặt trời</td><td class="ns"><span class="an-o" data-o="d2">quang năng</span></td></tr>
+    </table>
+    <button class="mo" data-mo="d2">Mở: bốn dạng</button>
+  </div>
+</section>
+
+<section class="man" id="m2g2">
+  <div class="top"><span class="so">2/8 · Ghi</span><span>phút 3–3,5</span><span class="tap">tr.1 · Ghi chú 1</span></div>
+  <h2>1. Năng lượng và sự bảo toàn năng lượng</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Đặc điểm</dt><dd><b>Động năng</b>: do <b class="o">chuyển động</b>.<br><b>Thế năng</b>: do <b class="o">vị trí hoặc trạng thái</b>.<br>Dạng khác: nhiệt năng, điện năng, quang năng, hoá năng, âm thanh, hạt nhân.</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m2g3">
+  <div class="top"><span class="so">2/8 · Ghi</span><span>phút 3,5–4</span><span class="tap">tr.1 · Ghi chú 1</span></div>
+  <h2>1. Năng lượng và sự bảo toàn năng lượng</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Rút ra</dt><dd><b>Bảo toàn năng lượng</b>: không tự <b class="o">sinh ra</b>, không tự <b class="o">mất đi</b>; chỉ <b class="o">đổi dạng</b> hoặc <b class="o">truyền</b> từ vật này sang vật khác.</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="cau9m">
+  <div class="top"><span class="so">2/8 · Câu 1</span><span>phút 4–4,5 · 30 giây</span><span class="tap">tr.2 · Câu 1</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 1.</b> Khi đèn pin sáng, năng lượng chuyển hoá theo thứ tự nào?</p>
+    <ol class="opt lo">
+      <li><b>A.</b> Điện năng → hoá năng → quang năng.</li>
+      <li><b>B.</b> Quang năng → điện năng → hoá năng.</li>
+      <li data-dung><b>C.</b> Hoá năng → điện năng → quang năng, nhiệt năng.</li>
+      <li><b>D.</b> Nhiệt năng → hoá năng → quang năng.</li>
+    </ol>
+    <button class="mo" data-mo="acau9m">Mở đáp án</button>
+    <div class="an" id="acau9m" hidden><p><b>C.</b> Pin dự trữ hoá năng, biến thành điện năng; đèn biến điện năng thành quang năng và nhiệt năng.</p><ul class="nho sai"><li><b>A:</b> pin không nhận điện năng</li><li><b>B:</b> đèn phát sáng, không thu sáng</li><li><b>D:</b> pin không dùng nhiệt năng</li></ul></div>
+  </div>
+</section>
+
+<!-- ===== Ghi chú 2 ===== -->
+
+<section class="man" id="m2c">
+  <div class="top"><span class="so">3/8 · Bóng nảy</span><span>phút 4,5–6,5 · clip, 3 điểm dừng</span><span class="tap">tr.2 · Ghi chú 2, Câu 2</span></div>
+  <div class="vg vuong" data-bat="0.4" data-het="48.15">
+    <div class="vk"><video data-phude="[[0.4, 6.82, &quot;Bóng 57 g, thả từ 1,0 m.&quot;], [14.38, 20.72, &quot;Bỏ qua lực cản không khí.&quot;], [20.72, 27.38, &quot;Số liệu tính từ mô hình.&quot;], [34.28, 41.58, &quot;Thế năng: 0,057 × 9,8 × h&quot;], [55.06, 64.46, &quot;Thả từ 2,0 m, cùng sàn.&quot;]]" src="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l10-nang-luong-cong-01-20270102.mp4" poster="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l10-nang-luong-cong-01-20270102.webp" preload="metadata" playsinline title="Bóng tennis nảy trên sàn gạch"></video><p class="pd"></p></div>
+    <div class="ben">
+      <div class="buoc" data-t="-1"><p class="nhin">Nhìn vào: độ cao các lần nảy, các cột màu năng lượng.</p><p class="nho">Bóng tennis $57$ g thả từ $1{,}0$ m xuống sàn gạch.</p></div>
+      <div class="buoc" data-t="0.4"><p class="hoi de-c">Thả bóng từ <b class="ts">$1{,}0$ m</b>, không ném. Nhìn độ cao mỗi lần nảy.</p></div>
+      <div class="buoc" data-t="13.5" data-dung><p class="hoi de-c"><b>Câu 2.</b> Thả bóng tennis từ độ cao <b class="ts">1,0 m</b> xuống sàn gạch, bóng nảy thấp dần. Phần lớn nhiệt năng và năng lượng âm thanh sinh ra vào lúc nào?</p>
+        <ol class="opt lo hai-cot"><li><b>A.</b> Lúc bóng rơi xuống.</li><li data-dung><b>B.</b> Lúc bóng chạm sàn.</li><li><b>C.</b> Lúc bóng bay lên.</li><li><b>D.</b> Chia đều cho cả ba lúc.</li></ol></div>
+      <div class="buoc" data-t="13.6"><p class="hoi">Nhìn cột đỏ (nhiệt và âm): nó tăng vào lúc nào?</p></div>
+      <div class="buoc" data-t="33.2" data-dung><p class="so-lon">Cột đỏ chỉ tăng khi bóng chạm sàn</p><p class="hoi">Đáp án <b>B</b>. Thế năng ↔ động năng; mỗi lần chạm sàn, một phần thành nhiệt năng và âm thanh.</p></div>
+      <div class="buoc" data-t="33.3"><p class="hoi de-c">Đỉnh 3: thế năng còn <b class="ts">$0{,}093$ J</b>, phần còn lại là nhiệt và âm. Cộng hai phần được bao nhiêu?</p></div>
+      <div class="buoc" data-t="48.15"><p class="so-lon">$0{,}093+0{,}466=0{,}559$ J</p><p class="hoi">Bằng thế năng lúc thả: không mất, chỉ đổi dạng.</p></div>
+    </div>
+  </div>
+  <div class="vnut"><button class="vn" data-v="tiep">▶ Phát</button><button class="vn phu" data-v="lai">↺ Xem lại đoạn</button><span class="moc"></span></div>
+</section>
+
+<section class="man" id="m2h">
+  <div class="top"><span class="so">3/8 · Ghi</span><span>phút 6,5–7,5</span><span class="tap">tr.2 · Ghi chú 2</span></div>
+  <h2>2. Bóng nảy trên sàn gạch</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Kết quả</dt><dd>Bóng nảy <b class="o">thấp dần</b> rồi nằm yên.</dd>
+    <dt>Giải thích</dt><dd><b class="o">Thế năng</b> và <b class="o">động năng</b> đổi qua lại; mỗi lần chạm sàn, một phần thành <b class="o">nhiệt năng và âm thanh</b>. Tổng năng lượng <b class="o">không đổi</b>.</dd>
+  </dl></div>
+</section>
+
+<!-- ===== Ghi chú 3 ===== -->
+
+<section class="man z93" id="m3a">
+  <div class="top"><span class="so">4/8 · Hình</span><span>phút 7,5–8,5 · nghe, chưa ghi</span><span class="tap">tr.2 · Ghi chú 3</span></div>
+  <div class="hai hep">
+    <div class="fig f2"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 320 180" role="img" aria-label="Phân tích lực xiên góc"><line x1="8" y1="140" x2="312" y2="140" stroke="#1c2540" stroke-width="2.02"/><line x1="16" y1="140" x2="8" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="34" y1="140" x2="26" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="52" y1="140" x2="44" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="70" y1="140" x2="62" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="88" y1="140" x2="80" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="106" y1="140" x2="98" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="124" y1="140" x2="116" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="142" y1="140" x2="134" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="160" y1="140" x2="152" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="178" y1="140" x2="170" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="196" y1="140" x2="188" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="214" y1="140" x2="206" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="232" y1="140" x2="224" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="250" y1="140" x2="242" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="268" y1="140" x2="260" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="286" y1="140" x2="278" y2="148" stroke="#5b6478" stroke-width="1.8"/><rect x="48" y="96" width="82" height="44" rx="4" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><line x1="130.0" y1="108.0" x2="221.9" y2="50.6" stroke="#b3261e" stroke-width="2.02"/><path d="M235.2,42.3 L219.4,59.3 L221.0,51.2 L213.0,49.0 Z" fill="#b3261e"/><text x="231.15796392339684" y="36.29001123508259" fill="#b3261e" font-size="22.4" text-anchor="end"><tspan font-style="italic">F</tspan></text><path class="vt" d="M219.71,18.37 H233.4 M229.59,16.16 L233.4,18.37 L229.59,20.58" fill="none" stroke="#b3261e" stroke-width="1.23"/><path d="M220.6,18.7 H232.2 M227.4,15.7 L232.2,18.7 L227.4,21.7" fill="none" stroke="#b3261e" stroke-width="1.6"/><line x1="130.0" y1="108.0" x2="219.5" y2="108.0" stroke="#1f5fa8" stroke-width="2.02"/><path d="M235.2,108.0 L212.8,114.0 L218.4,108.0 L212.8,102.0 Z" fill="#1f5fa8"/><line x1="235.2" y1="42.3" x2="235.2" y2="108" stroke="#5b6478" stroke-width="2" stroke-dasharray="4 4"/><text x="241.15796392339684" y="114" fill="#1f5fa8" font-size="22.4" text-anchor="start">?</text><path d="M170.0,108.0 A40,40 0 0 0 163.9,86.8" fill="none" stroke="#1c2540" stroke-width="1.8"/><text x="176" y="100" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">α</tspan></text><line x1="48.0" y1="166.0" x2="204.3" y2="166.0" stroke="#1c2540" stroke-width="2.02"/><path d="M220.0,166.0 L197.6,172.0 L203.2,166.0 L197.6,160.0 Z" fill="#1c2540"/><text x="232" y="172" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">d</tspan></text><path d="M232.0,154.4 H244.4 M239.6,151.4 L244.4,154.4 L239.6,157.4" fill="none" stroke="#1c2540" stroke-width="1.6"/></svg></div>
+    <div class="ben">
+      <p class="kw">🔑 Lực · Dịch chuyển · Góc giữa hai</p>
+      <p>Lực sinh công là <b>truyền</b> năng lượng cho vật.</p>
+      <div class="fx">$A=$ <b>$F$</b> $\cdot$ <b>$s$</b> $\cdot$ <b>$\cos\alpha$</b></div>
+      <p>$\alpha$ là góc giữa <b>$\vec F$</b> và <b>$\vec d$</b></p>
+      <p class="hoi">Phần nào của $F$ kéo vật dọc đường đi?</p>
+      <button class="mo" data-mo="p3a">Mở: phần lực dọc đường đi</button>
+      <div class="an" id="p3a" hidden><p>Chỉ phần lực dọc đường đi, <b>$F\cos\alpha$</b>, mới sinh công. Vật đi thẳng một chiều thì độ dịch chuyển $d=s$.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m3g">
+  <div class="top"><span class="so">4/8 · Ghi</span><span>phút 8,5–9</span><span class="tap">tr.2 · Ghi chú 3</span></div>
+  <h2>3. Công của lực không đổi</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Khái niệm mới</dt><dd><b>Công</b>: lực làm vật <b class="o">dịch chuyển</b> thì thực hiện công, tức là <b class="o">truyền năng lượng</b> cho vật.<br>Chỉ phần lực <b class="o">dọc đường đi</b>, <b class="o">$F\cos\alpha$</b>, mới sinh công.</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m3g2">
+  <div class="top"><span class="so">4/8 · Ghi</span><span>phút 9–10</span><span class="tap">tr.2 · Ghi chú 3</span></div>
+  <h2>3. Công của lực không đổi</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Công thức</dt><dd><div class="fx">$A=Fs\cos\alpha$</div></dd>
+    <dt>Kí hiệu, đơn vị</dt><dd>$A$: công (J) · $F$: <b class="o">độ lớn lực</b> (N)<br>$s$: <b class="o">quãng đường</b> (m) vật nhận lực, đi thẳng một chiều<br>$\alpha$: góc giữa <b class="o">$\vec F$</b> và <b class="o">$\vec d$</b>, không phải góc dốc</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m3v">
+  <div class="top"><span class="so">4/8 · Ví dụ</span><span>phút 10–11,5 · tự làm 1 phút</span><span class="tap">tr.3 · Ghi chú 3 · Ví dụ</span></div>
+  <div class="giua">
+    <p>Kéo xe hàng bằng lực <b class="ts">80 N</b>, dây hợp với phương ngang <b class="ts">$60^\circ$</b>, xe đi thẳng <b class="ts">5,0 m</b> trên sàn ngang. Tính công của lực kéo và công của trọng lực.</p>
+    <button class="mo" data-mo="m3vx0">Mở: lực kéo</button>
+    <div class="an" id="m3vx0" hidden><p>$A_F=80\cdot5{,}0\cdot\cos60^\circ=200$ J</p></div>
+    <button class="mo" data-mo="m3vx1">Mở: trọng lực</button>
+    <div class="an" id="m3vx1" hidden><p>Vuông góc đường đi: $A_P=0$</p></div>
+  </div>
+</section>
+
+<section class="man" id="cau2">
+  <div class="top"><span class="so">4/8 · Câu 3</span><span>phút 11,5–12 · 30 giây</span><span class="tap">tr.3 · Câu 3</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 3.</b> Kéo vali bằng lực <b class="ts">50 N</b>, dây hợp với phương ngang <b class="ts">$60^\circ$</b>, vali đi thẳng <b class="ts">20 m</b> trên sàn. Công của lực kéo là</p>
+    <ol class="opt lo hang">
+          <li><b>A.</b> $1000\ \mathrm J.$</li>
+          <li><b>B.</b> $866\ \mathrm J.$</li>
+          <li><b>C.</b> $-500\ \mathrm J.$</li>
+          <li data-dung><b>D.</b> $500\ \mathrm J.$</li>
+        </ol>
+    <button class="mo" data-mo="a1">Mở đáp án</button>
+    <div class="an" id="a1" hidden>
+      <p><b>D.</b> $A=50\cdot20\cdot\cos60^\circ=500$ J. Góc nhọn nên công dương (phát động).</p>
+      <ul class="nho sai"><li><b>A:</b> quên $\cos\alpha$</li><li><b>B:</b> dùng $\sin60^\circ$</li><li><b>C:</b> gán dấu trừ cho góc nhọn</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="man z86" id="cau6">
+  <div class="top"><span class="so">4/8 · Câu 4</span><span>phút 12–12,5 · 30 giây</span><span class="tap">tr.3 · Câu 4</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 4.</b> Một học sinh ngồi trên ghế xoay có bánh xe, đẩy mép bàn bằng lực <b class="ts">150 N</b> và lùi ra xa được <b class="ts">2 m</b>. Công của lực đẩy lên mép bàn là</p>
+    <ol class="opt lo hang">
+          <li><b>A.</b> $300\ \mathrm J.$</li>
+          <li data-dung><b>B.</b> $0.$</li>
+          <li><b>C.</b> $-300\ \mathrm J.$</li>
+          <li><b>D.</b> $75\ \mathrm J.$</li>
+        </ol>
+    <button class="mo" data-mo="a4">Mở đáp án</button>
+    <div class="an" id="a4" hidden>
+      <div class="bay"><p class="nhan">Bẫy: lấy dịch chuyển của vật khác</p><p><b>B.</b> Lực đặt lên mép bàn, bàn không dịch chuyển: $A=0$. Quãng $2$ m là của học sinh.</p><p class="kw">🔑 $\vec F$ đặt lên vật nào · $s$ của vật đó</p></div>
+      <ul class="nho sai"><li><b>A, C:</b> lấy nhầm $2$ m làm quãng đường của bàn</li><li><b>D:</b> chia $F/s$</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="man z93" id="cau7">
+  <div class="top"><span class="so">4/8 · Câu 5</span><span>phút 12,5–13 · 30 giây</span><span class="tap">tr.3 · Câu 5</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 5.</b> Kéo thùng lên dốc nghiêng <b class="ts">$30^\circ$</b> bằng lực <b class="ts">200 N</b> song song mặt dốc, thùng đi được <b class="ts">5 m</b> dọc dốc. Công của lực kéo là</p>
+    <ol class="opt lo hang">
+          <li><b>A.</b> $866\ \mathrm J.$</li>
+          <li><b>B.</b> $500\ \mathrm J.$</li>
+          <li><b>C.</b> $-1000\ \mathrm J.$</li>
+          <li data-dung><b>D.</b> $1000\ \mathrm J.$</li>
+        </ol>
+    <button class="mo" data-mo="a5">Mở đáp án</button>
+    <div class="an" id="a5" hidden>
+      <div class="bay"><p class="nhan">Bẫy: α là góc với mặt đất</p><p><b>D.</b> Lực cùng hướng đường đi: $\alpha=0^\circ$, $A=200\cdot5=1000$ J. Góc dốc chỉ dùng cho công trọng lực.</p><p class="kw">🔑 Góc giữa lực và đường đi</p></div>
+      <ul class="nho sai"><li><b>A:</b> lấy $\alpha=30^\circ$ (góc dốc)</li><li><b>B:</b> nhân $\sin30^\circ$</li><li><b>C:</b> nghĩ lên dốc thì công âm (đó là dấu của công trọng lực)</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Ghi chú 4 ===== -->
+
+<section class="man z85" id="m3b">
+  <div class="top"><span class="so">5/8 · Dấu của công</span><span>phút 13–14,5</span><span class="tap">tr.3 · Ghi chú 4 · Đặc điểm</span></div>
+  <p class="kw">🔑 Góc nhọn: dương · Vuông: không · Tù: âm</p>
+  <div class="hai">
+    <div class="fig f3"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 366 156" role="img" aria-label="Cùng độ dịch chuyển, đổi hướng lực"><line x1="12.0" y1="104.0" x2="74.3" y2="104.0" stroke="#1c2540" stroke-width="2.02"/><path d="M90.0,104.0 L67.6,110.0 L73.2,104.0 L67.6,98.0 Z" fill="#1c2540"/><text x="82" y="94" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">d</tspan></text><path d="M78.0,112.4 H90.4 M85.6,109.4 L90.4,112.4 L85.6,115.4" fill="none" stroke="#1c2540" stroke-width="1.6"/><line x1="12.0" y1="104.0" x2="46.2" y2="69.8" stroke="#b3261e" stroke-width="2.02"/><path d="M57.3,58.7 L45.7,78.8 L45.4,70.6 L37.2,70.3 Z" fill="#b3261e"/><text x="63.254833995939045" y="56.74516600406096" fill="#b3261e" font-size="22.4" text-anchor="start"><tspan font-style="italic">F</tspan></text><path class="vt" d="M65.49,38.83 H79.18 M75.37,36.62 L79.18,38.83 L75.37,41.03" fill="none" stroke="#b3261e" stroke-width="1.23"/><path d="M63.3,39.1 H74.9 M70.1,36.1 L74.9,39.1 L70.1,42.1" fill="none" stroke="#b3261e" stroke-width="1.6"/><path d="M32.0,104.0 A20,20 0 0 0 26.1,89.9" fill="none" stroke="#1c2540" stroke-width="1.8"/><text x="45.41190410538375" y="94.98876329958695" fill="#1c2540" font-size="22.4" text-anchor="start">45°</text><text x="53" y="138" fill="#1c2540" font-size="22.4" text-anchor="middle"><tspan font-style="italic">A</tspan> ? 0</text><line x1="136.0" y1="104.0" x2="198.3" y2="104.0" stroke="#1c2540" stroke-width="2.02"/><path d="M214.0,104.0 L191.6,110.0 L197.2,104.0 L191.6,98.0 Z" fill="#1c2540"/><text x="206" y="94" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">d</tspan></text><path d="M202.0,112.4 H214.4 M209.6,109.4 L214.4,112.4 L209.6,115.4" fill="none" stroke="#1c2540" stroke-width="1.6"/><line x1="136.0" y1="104.0" x2="136.0" y2="55.7" stroke="#b3261e" stroke-width="2.02"/><path d="M136.0,40.0 L142.0,62.4 L136.0,56.8 L130.0,62.4 Z" fill="#b3261e"/><text x="142" y="38" fill="#b3261e" font-size="22.4" text-anchor="start"><tspan font-style="italic">F</tspan></text><path class="vt" d="M144.24,20.08 H157.93 M154.12,17.87 L157.93,20.08 L154.12,22.29" fill="none" stroke="#b3261e" stroke-width="1.23"/><path d="M142.0,20.4 H153.6 M148.8,17.4 L153.6,20.4 L148.8,23.4" fill="none" stroke="#b3261e" stroke-width="1.6"/><path d="M148,104 L148,92 L136,92" fill="none" stroke="#1c2540" stroke-width="2"/><text x="162.0416305603426" y="83.95836943965739" fill="#1c2540" font-size="22.4" text-anchor="start">90°</text><text x="177" y="138" fill="#1c2540" font-size="22.4" text-anchor="middle"><tspan font-style="italic">A</tspan> ? 0</text><line x1="260.0" y1="104.0" x2="322.3" y2="104.0" stroke="#1c2540" stroke-width="2.02"/><path d="M338.0,104.0 L315.6,110.0 L321.2,104.0 L315.6,98.0 Z" fill="#1c2540"/><text x="330" y="94" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">d</tspan></text><path d="M326.0,112.4 H338.4 M333.6,109.4 L338.4,112.4 L333.6,115.4" fill="none" stroke="#1c2540" stroke-width="1.6"/><line x1="260.0" y1="104.0" x2="225.8" y2="69.8" stroke="#b3261e" stroke-width="2.02"/><path d="M214.7,58.7 L234.8,70.3 L226.6,70.6 L226.3,78.8 Z" fill="#b3261e"/><text x="208.74516600406096" y="56.745166004060955" fill="#b3261e" font-size="22.4" text-anchor="end"><tspan font-style="italic">F</tspan></text><path class="vt" d="M197.3,38.83 H210.99 M207.18,36.62 L210.99,38.83 L207.18,41.03" fill="none" stroke="#b3261e" stroke-width="1.23"/><path d="M198.1,39.1 H209.7 M204.9,36.1 L209.7,39.1 L204.9,42.1" fill="none" stroke="#b3261e" stroke-width="1.6"/><path d="M280.0,104.0 A20,20 0 0 0 245.9,89.9" fill="none" stroke="#1c2540" stroke-width="1.8"/><text x="267.01123670041306" y="76.58809589461626" fill="#1c2540" font-size="22.4" text-anchor="middle">135°</text><text x="301" y="138" fill="#1c2540" font-size="22.4" text-anchor="middle"><tspan font-style="italic">A</tspan> ? 0</text></svg></div>
+    <div class="ben">
+      <table class="bang">
+        <thead><tr><th>Góc $\alpha$</th><th>Dấu $A$</th><th>Tên gọi</th></tr></thead>
+        <tbody>
+          <tr><td>$0^\circ\le\alpha\lt90^\circ$</td><td class="ns" style="white-space:nowrap"><span class="an-o" data-o="d3">$A\gt0$</span></td><td class="ns"><span class="an-o" data-o="d3">phát động</span></td></tr>
+          <tr><td>$\alpha=90^\circ$</td><td class="ns" style="white-space:nowrap"><span class="an-o" data-o="d3">$A=0$</span></td><td class="ns"><span class="an-o" data-o="d3">không sinh công</span></td></tr>
+          <tr><td>$90^\circ\lt\alpha\le180^\circ$</td><td class="ns" style="white-space:nowrap"><span class="an-o" data-o="d3">$A\lt0$</span></td><td class="ns"><span class="an-o" data-o="d3">công cản</span></td></tr>
+        </tbody>
+      </table>
+      <p>$\vec F$ cùng hướng $\vec d$: $A=$ <b><span class="an-o" data-o="d3">$+Fs$</span></b> · ngược hướng: $A=$ <b><span class="an-o" data-o="d3">$-Fs$</span></b></p>
+      <p class="nho">Chuyển động đều vẫn có dịch chuyển nên từng lực <b><span class="an-o" data-o="d3">vẫn có thể</span></b> sinh công.</p>
+      <button class="mo" data-mo="d3">Mở: dấu và tên gọi</button>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m3h">
+  <div class="top"><span class="so">5/8 · Ghi</span><span>phút 14,5–15</span><span class="tap">tr.3 · Ghi chú 4</span></div>
+  <h2>4. Dấu của công</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Đặc điểm</dt><dd>Góc nhọn: <b class="o">$A\gt0$</b>, <b class="o">công phát động</b>, truyền năng lượng cho vật<br>Góc vuông: <b class="o">$A=0$</b>, lực <b class="o">không sinh công</b><br>Góc tù: <b class="o">$A\lt0$</b>, <b class="o">công cản</b>, lấy bớt năng lượng của vật</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m3h2">
+  <div class="top"><span class="so">5/8 · Ghi</span><span>phút 15–15,5</span><span class="tap">tr.3 · Ghi chú 4</span></div>
+  <h2>4. Dấu của công</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Lưu ý</dt><dd>Mỏi tay chưa chắc có công: giữ vật <b class="o">đứng yên</b>, $d=0$, hoặc xách vật <b class="o">đi ngang</b> ($\vec F\perp\vec d$)<br>thì <b class="o">$A=0$</b>.</dd>
+  </dl></div>
+</section>
+
+<section class="man z84" id="cau3">
+  <div class="top"><span class="so">5/8 · Câu 6</span><span>phút 15,5–16 · 30 giây</span><span class="tap">tr.4 · Câu 6</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 6.</b> Thang máy hạ cabin thẳng xuống, chậm đều. Công của lực căng dây cáp lên cabin</p>
+    <ol class="opt lo hai-cot">
+          <li data-dung><b>A.</b> âm, vì lực hướng lên, cabin đi xuống.</li>
+          <li><b>B.</b> dương, vì dây cáp kéo giữ cabin.</li>
+          <li><b>C.</b> bằng 0, vì cabin đi đều.</li>
+          <li><b>D.</b> dương, vì cabin đi cùng chiều trọng lực.</li>
+        </ol>
+    <button class="mo" data-mo="a2">Mở đáp án</button>
+    <div class="an" id="a2" hidden>
+      <p><b>A.</b> $\vec T$ hướng lên, $\vec d$ hướng xuống: $\alpha=180^\circ$, $A=-Ts$. Dây cáp lấy bớt năng lượng của cabin: công cản.</p>
+      <ul class="nho sai"><li><b>B:</b> "kéo" chưa nói gì về dấu, phải so hướng lực với hướng dịch chuyển</li><li><b>C:</b> đều vẫn có dịch chuyển</li><li><b>D:</b> lấy chiều của trọng lực</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="man z84" id="cau5">
+  <div class="top"><span class="so">5/8 · Câu 7</span><span>phút 16–16,5 · 30 giây</span><span class="tap">tr.4 · Câu 7</span></div>
+  <p class="hoi de-c"><b>Câu 7.</b> Một người xách xô nước nặng <b class="ts">100 N</b>, đi đều <b class="ts">10 m</b> trên sàn nằm ngang, xô giữ ở độ cao không đổi. Công của lực tay lên xô là</p>
+  <div class="hai">
+    <div class="fig f5"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 320 182" role="img" aria-label="Xách xô đi ngang"><line x1="8" y1="172" x2="312" y2="172" stroke="#1c2540" stroke-width="2.02"/><line x1="16" y1="172" x2="8" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="34" y1="172" x2="26" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="52" y1="172" x2="44" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="70" y1="172" x2="62" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="88" y1="172" x2="80" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="106" y1="172" x2="98" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="124" y1="172" x2="116" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="142" y1="172" x2="134" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="160" y1="172" x2="152" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="178" y1="172" x2="170" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="196" y1="172" x2="188" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="214" y1="172" x2="206" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="232" y1="172" x2="224" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="250" y1="172" x2="242" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="268" y1="172" x2="260" y2="180" stroke="#5b6478" stroke-width="1.8"/><line x1="286" y1="172" x2="278" y2="180" stroke="#5b6478" stroke-width="1.8"/><circle cx="80" cy="50" r="11" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><line x1="80" y1="61" x2="80" y2="112" stroke="#1c2540" stroke-width="2.02"/><line x1="80" y1="112" x2="66" y2="154" stroke="#1c2540" stroke-width="2.02"/><line x1="80" y1="112" x2="94" y2="154" stroke="#1c2540" stroke-width="2.02"/><line x1="80" y1="80" x2="110" y2="104" stroke="#1c2540" stroke-width="2.02"/><line x1="66" y1="154" x2="56" y2="172" stroke="#1c2540" stroke-width="2.02"/><line x1="94" y1="154" x2="104" y2="172" stroke="#1c2540" stroke-width="2.02"/><path d="M98,106 L130,106 L126,140 L102,140 z" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><line x1="114.0" y1="100.0" x2="114.0" y2="45.7" stroke="#b3261e" stroke-width="2.02"/><path d="M114.0,30.0 L120.0,52.4 L114.0,46.8 L108.0,52.4 Z" fill="#b3261e"/><text x="124" y="40" fill="#b3261e" font-size="22.4" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="16.8" dy="5">tay</tspan><tspan dy="-5"> </tspan></text><path class="vt" d="M126.24,22.08 H139.93 M136.12,19.87 L139.93,22.08 L136.12,24.29" fill="none" stroke="#b3261e" stroke-width="1.23"/><path d="M124.0,22.4 H135.6 M130.8,19.4 L135.6,22.4 L130.8,25.4" fill="none" stroke="#b3261e" stroke-width="1.6"/><line x1="150.0" y1="120.0" x2="274.3" y2="120.0" stroke="#1f5fa8" stroke-width="2.02"/><path d="M290.0,120.0 L267.6,126.0 L273.2,120.0 L267.6,114.0 Z" fill="#1f5fa8"/><text x="220" y="110" fill="#1f5fa8" font-size="22.4" text-anchor="middle"><tspan font-style="italic">d</tspan></text><path d="M214.3,92.4 H226.7 M221.9,89.4 L226.7,92.4 L221.9,95.4" fill="none" stroke="#1f5fa8" stroke-width="1.6"/><text x="220" y="154" fill="#1c2540" font-size="22.4" text-anchor="middle"><tspan font-style="italic">α</tspan> = ?</text></svg></div>
+    <div class="ben">
+      <ol class="opt lo hai-cot">
+          <li><b>A.</b> $1000\ \mathrm J.$</li>
+          <li><b>B.</b> $-1000\ \mathrm J.$</li>
+          <li data-dung><b>C.</b> $0.$</li>
+          <li><b>D.</b> $10\ \mathrm J.$</li>
+        </ol>
+      <button class="mo" data-mo="a3">Mở đáp án</button>
+      <div class="an" id="a3" hidden>
+        <div class="bay"><p class="nhan">Bẫy: mỏi tay là có công</p><p><b>C.</b> Lực tay hướng thẳng lên, xô đi ngang: $\alpha=90^\circ$, $\cos\alpha=0$.</p><p class="kw">🔑 Đứng yên · vuông góc → $A=0$</p></div>
+        <ul class="nho sai"><li><b>A:</b> quên góc</li><li><b>B:</b> công cản</li><li><b>D:</b> chia $F/s$</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Ghi chú 5 ===== -->
+
+<section class="man z93" id="m4a">
+  <div class="top"><span class="so">6/8 · Trọng lực và ma sát</span><span>phút 16,5–17,5 · nghe, chưa ghi</span><span class="tap">tr.4 · Ghi chú 5</span></div>
+  <div class="hai hep">
+    <div class="fig f4"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 320 196" role="img" aria-label="Vật trên mặt dốc nghiêng"><path d="M20,182 L241.7,54.0 L241.7,182 z" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><path d="M64.0,182.0 A44,44 0 0 0 58.1,160.0" fill="none" stroke="#1c2540" stroke-width="1.8"/><text x="72" y="174" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">θ</tspan></text><line x1="253.7025033688163" y1="54.000000000000014" x2="253.7025033688163" y2="182" stroke="#5b6478" stroke-width="2" stroke-dasharray="5 4"/><text x="259.70250336881634" y="140" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">h</tspan></text><g transform="rotate(-30 126.4 120.6)"><rect x="102.4" y="90.6" width="48" height="30" rx="3" fill="#fff" stroke="#1c2540" stroke-width="2.02"/></g><text x="179.1917523581714" y="122.40000000000002" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">s</tspan></text><line x1="118.9" y1="107.6" x2="118.9" y2="153.9" stroke="#b3261e" stroke-width="2.02"/><path d="M118.9,169.6 L112.9,147.2 L118.9,152.8 L124.9,147.2 Z" fill="#b3261e"/><text x="131.92" y="165.57" fill="#b3261e" font-size="22.4" text-anchor="start"><tspan font-style="italic">P</tspan></text><path class="vt" d="M134.16,147.65 H147.85 M144.04,145.44 L147.85,147.65 L144.04,149.86" fill="none" stroke="#b3261e" stroke-width="1.23"/><path d="M126.9,152.0 H140.3 M135.5,149.0 L140.3,152.0 L135.5,155.0" fill="none" stroke="#b3261e" stroke-width="1.6"/><line x1="52.9" y1="108.8" x2="79.2" y2="93.6" stroke="#1f5fa8" stroke-width="2.02"/><path d="M92.8,85.8 L76.4,102.2 L78.2,94.2 L70.4,91.7 Z" fill="#1f5fa8"/></svg></div>
+    <div class="ben">
+      <p class="kw">🔑 Trọng lực: ±Ph · Ma sát, mặt đứng yên: âm</p>
+      <div class="fx" style="font-size:1em;text-align:left"><p>Đi <b>xuống</b> $h$: $A_P=$ <b>$+Ph$</b> · đi <b>lên</b>: $A_P=$ <b>$-Ph$</b> · <b>ngang</b>: <b>$0$</b></p>
+      <p>Ma sát trượt, quãng $s$:<br>$A_{\text{ms}}=$ <b>$-F_{\text{ms}}s$</b></p></div>
+      <p>Dốc dài $s$, nghiêng $\theta$: $h=$ <b>$s\sin\theta$</b></p>
+      <p class="nho">Mặt đứng yên: ma sát ngược chiều dịch chuyển của vật, $\alpha=180^\circ$</p>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m4g">
+  <div class="top"><span class="so">6/8 · Ghi</span><span>phút 17,5–18</span><span class="tap">tr.4 · Ghi chú 5</span></div>
+  <h2>5. Công của trọng lực và của lực ma sát</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Công thức</dt><dd><div class="fx">Trọng lực: xuống $+Ph$, lên $-Ph$, ngang $0$<br>Ma sát trượt: $A_{\mathrm{ms}}=-F_{\mathrm{ms}}s$</div></dd>
+    <dt>Kí hiệu, đơn vị</dt><dd>$P=mg$: <b class="o">trọng lượng</b> (N) · $h$: <b class="o">độ chênh cao</b> (m)<br>$F_{\mathrm{ms}}=\mu N$: lực ma sát (N)<br>$s$: <b class="o">quãng đường trượt</b> (m)</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m4g2">
+  <div class="top"><span class="so">6/8 · Ghi</span><span>phút 18–18,5</span><span class="tap">tr.4 · Ghi chú 5</span></div>
+  <h2>5. Công của trọng lực và của lực ma sát</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Lưu ý</dt><dd>Công của trọng lực chỉ phụ thuộc <b class="o">độ cao đầu và cuối</b>: trọng lực là <b class="o">lực thế</b>.<br>Vật trượt trên mặt <b class="o">đứng yên</b>: công của ma sát <b class="o">luôn âm</b>.</dd>
+  </dl></div>
+</section>
+
+<section class="man z72" id="m6b">
+  <div class="top"><span class="so">6/8 · Ví dụ</span><span>phút 18,5–20,5 · đọc đề</span><span class="tap">tr.4 · Ghi chú 5 · Ví dụ</span></div>
+  <p class="de">Lan kéo ván trượt chở em nhỏ, tổng khối lượng <b class="ts">$30$ kg</b>, trên sân ngang bằng dây chếch lên <b class="ts">$30^\circ$</b>, lực kéo <b class="ts">$40$ N</b>. Ván đi thẳng <b class="ts">$15$ m</b>; hệ số ma sát lăn <b class="ts">$0{,}05$</b>; <b class="ts">$g=10\ \text{m/s}^2$</b>. Tính công của lực kéo, trọng lực, phản lực và lực ma sát.</p>
+  <table>
+    <thead><tr><th>Câu trong đề</th><th>Dữ liệu → kiến thức</th></tr></thead>
+    <tbody>
+      <tr><td>"tổng khối lượng 30 kg"</td><td>$P=mg=300$ N</td></tr>
+      <tr><td>"chếch lên … $30^\circ$, lực kéo 40 N"</td><td class="ns"><span class="an-o" data-o="p6">$\alpha_F=30^\circ$; phần lực hướng lên $F\sin30^\circ$ làm giảm áp lực</span></td></tr>
+      <tr><td>"sân ngang … đi thẳng 15 m"</td><td class="ns"><span class="an-o" data-o="p6">$s=15$ m; $\vec P$, $\vec N$ vuông góc đường đi</span></td></tr>
+      <tr><td>"hệ số ma sát lăn 0,05"</td><td class="ns"><span class="an-o" data-o="p6">$F_{\text{ms}}=\mu N$, ngược hướng chuyển động</span></td></tr>
+      <tr><td>Ngầm: ván không chuyển động theo phương thẳng đứng</td><td class="ns"><span class="an-o" data-o="p6">$N+F\sin30^\circ=P$</span></td></tr>
+    </tbody>
+  </table>
+  <button class="mo" data-mo="p6">Mở: phân tích đề</button>
+</section>
+
+<section class="man z85" id="m6c">
+  <div class="top"><span class="so">6/8 · Ví dụ</span><span>phút 20,5–22,5 · giải</span><span class="tap">tr.4 · Ghi chú 5 · Ví dụ</span></div>
+  <div class="hai hep">
+    <div class="fig f6"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 320 200" role="img" aria-label="Các lực tác dụng lên vật kéo trên mặt ngang"><line x1="10" y1="140" x2="312" y2="140" stroke="#1c2540" stroke-width="2.02"/><line x1="18" y1="140" x2="10" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="36" y1="140" x2="28" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="54" y1="140" x2="46" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="72" y1="140" x2="64" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="90" y1="140" x2="82" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="108" y1="140" x2="100" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="126" y1="140" x2="118" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="144" y1="140" x2="136" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="162" y1="140" x2="154" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="180" y1="140" x2="172" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="198" y1="140" x2="190" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="216" y1="140" x2="208" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="234" y1="140" x2="226" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="252" y1="140" x2="244" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="270" y1="140" x2="262" y2="148" stroke="#5b6478" stroke-width="1.8"/><line x1="288" y1="140" x2="280" y2="148" stroke="#5b6478" stroke-width="1.8"/><rect x="96" y="104" width="112" height="36" rx="4" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><line x1="208.0" y1="112.0" x2="267.1" y2="77.8" stroke="#b3261e" stroke-width="2.02"/><path d="M280.7,70.0 L264.3,86.4 L266.2,78.4 L258.3,76.0 Z" fill="#b3261e"/><text x="286" y="56" fill="#b3261e" font-size="22.4" text-anchor="end"><tspan font-style="italic">F</tspan> = 40 N</text><line x1="208" y1="112" x2="296" y2="112" stroke="#5b6478" stroke-width="2" stroke-dasharray="5 4"/><path d="M242.0,112.0 A34,34 0 0 0 237.4,95.0" fill="none" stroke="#1c2540" stroke-width="1.8"/><text x="248" y="106" fill="#1c2540" font-size="22.4" text-anchor="start">30°</text><line x1="152.0" y1="122.0" x2="152.0" y2="176.3" stroke="#b3261e" stroke-width="2.02"/><path d="M152.0,192.0 L146.0,169.6 L152.0,175.2 L158.0,169.6 Z" fill="#b3261e"/><text x="165" y="190" fill="#b3261e" font-size="22.4" text-anchor="start"><tspan font-style="italic">P</tspan></text><path class="vt" d="M167.24,172.08 H180.93 M177.12,169.87 L180.93,172.08 L177.12,174.29" fill="none" stroke="#b3261e" stroke-width="1.23"/><path d="M160.0,172.4 H173.4 M168.6,169.4 L173.4,172.4 L168.6,175.4" fill="none" stroke="#b3261e" stroke-width="1.6"/><line x1="152.0" y1="104.0" x2="152.0" y2="67.7" stroke="#1c2540" stroke-width="2.02"/><path d="M152.0,52.0 L158.0,74.4 L152.0,68.8 L146.0,74.4 Z" fill="#1c2540"/><text x="141" y="60" fill="#1c2540" font-size="22.4" text-anchor="end"><tspan font-style="italic">N</tspan></text><path class="vt" d="M128.3,42.08 H143.24 M139.43,39.87 L143.24,42.08 L139.43,44.29" fill="none" stroke="#1c2540" stroke-width="1.23"/><path d="M131.6,42.4 H145.0 M140.2,39.4 L145.0,42.4 L140.2,45.4" fill="none" stroke="#1c2540" stroke-width="1.6"/><line x1="96.0" y1="130.0" x2="55.7" y2="130.0" stroke="#1c2540" stroke-width="2.02"/><path d="M40.0,130.0 L62.4,124.0 L56.8,130.0 L62.4,136.0 Z" fill="#1c2540"/><text x="14" y="112" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="16.8" dy="5">ms</tspan><tspan dy="-5"> </tspan></text><path class="vt" d="M16.24,94.08 H29.93 M26.12,91.87 L29.93,94.08 L26.12,96.29" fill="none" stroke="#1c2540" stroke-width="1.23"/><path d="M14.0,104.4 H25.6 M20.8,101.4 L25.6,104.4 L20.8,107.4" fill="none" stroke="#1c2540" stroke-width="1.6"/><line x1="214.0" y1="166.0" x2="284.3" y2="166.0" stroke="#1f5fa8" stroke-width="2.02"/><path d="M300.0,166.0 L277.6,172.0 L283.2,166.0 L277.6,160.0 Z" fill="#1f5fa8"/><text x="300" y="190" fill="#1f5fa8" font-size="22.4" text-anchor="end">hướng đi</text></svg></div>
+    <div class="ben">
+      <p class="hoi de-c">$N$ có bằng <b class="ts">$P=300$ N</b> không?</p>
+      <button class="mo" data-mo="g6a">Mở: công kéo, $P$, $N$</button>
+      <div class="an" id="g6a" hidden>
+        <p>$A_F=40\cdot15\cos30^\circ\approx520$ J (phát động)</p>
+        <p>$A_P=A_N=0$ (vuông góc đường đi)</p>
+      </div>
+      <button class="mo" data-mo="g6b">Mở: $N$, ma sát</button>
+      <div class="an" id="g6b" hidden>
+        <p>$N=300-40\sin30^\circ=280$ N</p>
+        <p>$F_{\text{ms}}=0{,}05\cdot280=14$ N<br>$A_{\text{ms}}=-14\cdot15=-210$ J</p>
+      </div>
+      <button class="mo" data-mo="g6c">Mở: tổng công</button>
+      <div class="an" id="g6c" hidden><p>$520-210\approx310$ J $\gt0$: ván nhanh dần.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="man z93" id="cau8">
+  <div class="top"><span class="so">6/8 · Câu 8</span><span>phút 22,5–23 · 30 giây</span><span class="tap">tr.5 · Câu 8</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 8.</b> Lan kéo ván trượt (tổng khối lượng <b class="ts">30 kg</b>) trên sân ngang bằng lực <b class="ts">40 N</b>, dây chếch lên <b class="ts">$30^\circ$</b>; hệ số ma sát lăn 0,05; <b class="ts">$g=10\ \mathrm{m/s^2}$</b>. Ván đi được <b class="ts">30 m</b> thì công của lực ma sát là</p>
+    <ol class="opt lo hang">
+          <li data-dung><b>A.</b> $-420\ \mathrm J.$</li>
+          <li><b>B.</b> $-210\ \mathrm J.$</li>
+          <li><b>C.</b> $420\ \mathrm J.$</li>
+          <li><b>D.</b> $-450\ \mathrm J.$</li>
+        </ol>
+    <button class="mo" data-mo="a6">Mở đáp án</button>
+    <div class="an" id="a6" hidden>
+      <p><b>A.</b> $F_{\text{ms}}=14$ N không đổi, $A_{\text{ms}}=-14\cdot30=-420$ J. Quãng đường gấp đôi thì công cản gấp đôi.</p>
+      <ul class="nho sai"><li><b>B:</b> giữ nguyên $s=15$ m</li><li><b>C:</b> quên dấu trừ</li><li><b>D:</b> lấy $N=mg=300$ N, quên phần lực kéo hướng lên</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Ghi chú 6 ===== -->
+
+<section class="man" id="m5a">
+  <div class="top"><span class="so">7/8 · Kéo xe lên cùng độ cao</span><span>phút 23–25,5 · clip</span><span class="tap">tr.5 · Ghi chú 6, Câu 9</span></div>
+  <div class="vg vuong" data-bat="0.4" data-het="51.9">
+    <div class="vk"><video data-phude="[[0.4, 5.63, &quot;Xe 2,0 N, lên cao 20 cm.&quot;], [5.63, 12.73, &quot;Cùng độ cao, máng dài gấp đôi.&quot;], [13.13, 20.62, &quot;Số liệu minh hoạ.&quot;], [28.06, 35.44, &quot;Công = lực kéo × quãng kéo&quot;], [52.59, 62.19, &quot;Máng trơn 75 cm, cao 30 cm.&quot;]]" src="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l10-nang-luong-cong-02-20261226-3.mp4" poster="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l10-nang-luong-cong-02-20261226-3.webp" preload="metadata" playsinline title="Kéo xe lên cùng độ cao qua nhiều máng"></video><p class="pd"></p></div>
+    <div class="ben">
+      <div class="buoc" data-t="-1"><p class="nhin">Nhìn vào: số chỉ lực kế $F$ và tích $F\cdot s$ ở mỗi máng.</p><p class="nho">Xe lăn $P=2{,}0$ N lên cao $h=0{,}20$ m.</p></div>
+      <div class="buoc" data-t="0.4"><p class="hoi de-c">Kéo đều xe <b class="ts">$2{,}0$ N</b> lên cao <b class="ts">$0{,}20$ m</b>.</p></div>
+      <div class="buoc" data-t="12.4" data-dung><p class="hoi de-c"><b>Câu 9.</b> Kéo đều xe <b class="ts">2,0 N</b> lên cùng độ cao <b class="ts">0,20 m</b>. Máng dài gấp đôi (từ <b class="ts">0,40 m</b> lên <b class="ts">0,80 m</b>) thì công kéo $F\cdot s$</p>
+        <ol class="opt lo hai-cot"><li><b>A.</b> giảm còn một nửa.</li><li><b>B.</b> tăng gấp đôi.</li><li data-dung><b>C.</b> gần như không đổi.</li><li><b>D.</b> tăng gấp bốn.</li></ol></div>
+      <div class="buoc" data-t="12.5"><p class="hoi de-c">Kéo song song máng <b class="ts">$40$ cm</b>, máng <b class="ts">$80$ cm</b>, rồi kéo thẳng đứng. Chú ý số lực kế $F$.</p></div>
+      <div class="buoc" data-t="35.0" data-dung><table class="bang"><thead><tr><th>$s$ (m)</th><th>$F$ (N)</th></tr></thead><tbody><tr><td>$0{,}20$ (đứng)</td><td class="ns">$2{,}00$</td></tr><tr><td>$0{,}40$</td><td class="ns">$1{,}06$</td></tr><tr><td>$0{,}80$</td><td class="ns">$0{,}56$</td></tr><tr><td>$1{,}00$ (Tập)</td><td class="ns">$0{,}46$</td></tr></tbody></table><p class="hoi de-c">Khớp hàng $F$ in trong Tập. Máng <b class="ts">$1{,}00$ m</b> chỉ có trong Tập.</p></div>
+      <div class="buoc" data-t="35.1"><p class="so-lon">$F\cdot s$ luôn sát $0{,}40$ J</p><p class="hoi">Đáp án <b>C</b>: máng dài gấp đôi thì $F$ giảm gần một nửa, nên $F\cdot s$ gần như không đổi.</p></div>
+      <div class="buoc" data-t="51.9"><p class="hoi de-c">Đi lên: <b class="ts">$A_P=-Ph=-0{,}40$ J</b> ở cả bốn đường.</p><p class="nho">Phần nhỉnh hơn $0{,}40$ J: công thắng ma sát trên máng.</p></div>
+    </div>
+  </div>
+  <div class="vnut"><button class="vn" data-v="tiep">▶ Phát</button><button class="vn phu" data-v="lai">↺ Xem lại đoạn</button><span class="moc"></span></div>
+</section>
+
+<section class="man z84" id="m5b">
+  <div class="top"><span class="so">7/8 · Kết quả</span><span>phút 25,5–26,5</span><span class="tap">tr.5 · Ghi chú 6 · Kết quả</span></div>
+  <div class="giua">
+    <table class="bang">
+      <thead><tr><th>$s$ (m)</th><th>$F$ (N)</th><th>$A=Fs$ (J)</th></tr></thead>
+      <tbody>
+        <tr><td>0,20 (thẳng đứng)</td><td>2,00</td><td class="ns"><span class="an-o" data-o="t5">0,400</span></td></tr>
+        <tr><td>0,40</td><td>1,06</td><td class="ns"><span class="an-o" data-o="t5">0,424</span></td></tr>
+        <tr><td>0,80</td><td>0,56</td><td class="ns"><span class="an-o" data-o="t5">0,448</span></td></tr>
+        <tr><td>1,00</td><td>0,46</td><td class="ns"><span class="an-o" data-o="t5">0,460</span></td></tr>
+      </tbody>
+    </table>
+    <p>$Ph=2{,}0\cdot0{,}20=$ <b><span class="an-o" data-o="t5">$0{,}40$</span></b> J. Lần nào lệch nhiều nhất? Phần dôi ra đi đâu?</p>
+    <div class="nut"><button class="mo" data-mo="t5">Mở: tích $Fs$</button><button class="mo" data-mo="r5">Mở: phần dôi ra</button></div>
+    <div class="an" id="r5" hidden><p>Lệch nhiều nhất ở $s=$ <b>$1{,}00$</b> m ($+15\,\%$): phần dôi ra thành <b>nhiệt</b> do ma sát lăn ở bánh xe và trục.</p></div>
+  </div>
+</section>
+
+<section class="man" id="m5g">
+  <div class="top"><span class="so">7/8 · Ghi</span><span>phút 26,5–27</span><span class="tap">tr.5 · Ghi chú 6</span></div>
+  <h2>6. Kéo xe lên cùng độ cao bằng nhiều đường</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Nhận xét</dt><dd>$Fs$ sát <b class="o">$Ph=0{,}40$ J</b>; phần dôi ra do <b class="o">ma sát lăn</b>, thành nhiệt.</dd>
+    <dt>Rút ra</dt><dd>Mặt nghiêng cho lợi về <b class="o">lực</b>, thiệt về <b class="o">đường đi</b>, không cho lợi về <b class="o">công</b>.</dd>
+  </dl></div>
+</section>
+
+<!-- ===== Kết ===== -->
+
+<section class="man" id="m6a">
+  <div class="top"><span class="so">8/8 · Trả bài</span><span>phút 27–29 · che Tập, nói trước</span><span class="tap">tr.1, 3 · Ghi chú 1, 4</span></div>
+  <div class="giua">
+    <p class="hoi">Phát biểu định luật bảo toàn năng lượng.</p>
+    <button class="mo" data-mo="t2">Mở câu 1</button>
+    <div class="an" id="t2" hidden><p>Năng lượng không tự sinh ra, không tự mất đi; chỉ chuyển hoá từ dạng này sang dạng khác hoặc truyền từ vật này sang vật khác.</p></div>
+    <p class="hoi">Khi nào công dương, âm, bằng 0? Gọi tên.</p>
+    <button class="mo" data-mo="t4">Mở câu 2</button>
+    <div class="an" id="t4" hidden><p>Góc nhọn: dương, phát động · $90^\circ$: bằng 0, không sinh công · góc tù: âm, công cản.</p></div>
+  </div>
+</section>
+
+<section class="man z86" id="m6e">
+  <div class="top"><span class="so">8/8 · Quay lại sân trường</span><span>phút 29–30</span><span class="tap">tr.1 · Dự đoán</span></div>
+  <div class="hai">
+    <div class="fig f1" data-chep="m1"></div>
+    <div class="ben">
+      <p class="hoi de-c">Minh giữ ba lô đứng yên <b class="ts">$5$ phút</b>. Lan đẩy Hà <b class="ts">$0{,}5$ m</b> rồi buông; xe Hà lăn <b class="ts">$3$ m</b>.</p>
+      <button class="mo" data-mo="b6">Mở: ai thực hiện công</button>
+      <div class="an" id="b6" hidden>
+        <p><b>Lan</b>: lực đẩy có dịch chuyển $0{,}5$ m theo hướng lực → đáp án <b>B</b></p>
+        <p>Minh: $d=0$ nên $A=$ <b>$0$</b>; mỏi là chuyện cơ bắp</p>
+        <p>Lan buông rồi, xe Hà lăn tiếp $3$ m: Lan không còn tác dụng lực</p>
+      </div>
+      <button class="mo" data-mo="b7">Mở: vì sao A, C, D sai</button>
+      <div class="an" id="b7" hidden><ul class="nho sai"><li><b>A, C:</b> đo công bằng cảm giác mỏi</li><li><b>D:</b> công không đòi vật phải nóng lên</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m6f">
+  <div class="top"><span class="so">8/8 · Kiểm tra lý thuyết</span><span>phút 30–45</span><span class="tap">nộp xong: xem điểm trên web</span></div>
+  <div class="qr"><svg viewBox="-4 -4 41 41" role="img" aria-label="Mã QR mở đề 1244" shape-rendering="crispEdges"><rect x="-4" y="-4" width="41" height="41" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM17 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM0 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM19 31h1v1h-1zM23 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM24 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1z" fill="#000"/></svg></div>
+  <p class="made">Mã đề <b>1244</b> · 20 câu · 15 phút</p>
+  <p class="nho" style="text-align:center">thachlab → Quét mã, hoặc gõ số đề 1244 · làm một mình · nộp xong xem điểm trên web</p>
+</section>
+
+<section class="man ve-nha" id="m6g">
+  <div class="top"><span class="so">Về nhà theo Tập bài 23</span><span class="tap">chụp lại màn này</span></div>
+  <ul>
+    <li><b>tr.1–5</b> Ghi chú: hàng nào còn trống thì mở mục <b>Bảng ghi chép</b> cuối bài trên web, chép nốt</li>
+    <li><b>Kiểm tra nhanh:</b> câu nào chưa khoanh thì làm nốt, câu sai thì tự sửa</li>
+    <li>Che Ghi chú, nhìn tên hàng, tự nói lại</li>
+    <li><b>Đề BTVN:</b> mã đề, hạn nộp thầy ghi bảng</li>
+    <li><b>Bài tập mẫu:</b> làm phần Tự làm theo lời thầy dặn</li>
+  </ul>
+</section>
+
+<script>(function(){
+  function toggle(btn){
+    var id=btn.getAttribute('data-mo'), box=document.getElementById(id), open=btn.getAttribute('aria-expanded')==='true';
+    if(box){ box.hidden=open; }
+    document.querySelectorAll('.an-o[data-o="'+id+'"]').forEach(function(s){ s.style.visibility=open?'hidden':'visible'; });
+    btn.setAttribute('aria-expanded', open?'false':'true');
+    btn.textContent = open ? btn.dataset.label : btn.dataset.label.replace(/^Mở:?\s*/, 'Ẩn ');
+    // mở đáp án của câu biểu quyết thì tô phương án đúng trong cùng màn
+    var sec=btn.closest('.man');
+    if(sec && (/^(a|r)/.test(id) || btn.hasAttribute('data-to'))){ sec.querySelectorAll('ol.opt li[data-dung]').forEach(function(li){ li.classList.toggle('dung', !open); }); }
+  }
+  document.querySelectorAll('[data-chep]').forEach(function(d){ var s=document.querySelector('#'+d.dataset.chep+' .fig svg'); if(s) d.appendChild(s.cloneNode(true)); });
+  document.querySelectorAll('button.mo').forEach(function(b){
+    b.dataset.label=b.textContent; b.setAttribute('aria-expanded','false');
+    var id=b.getAttribute('data-mo'); if(document.getElementById(id)) b.setAttribute('aria-controls',id);
+    b.addEventListener('click',function(){toggle(b)});
+  });
+  document.querySelectorAll('.an-o').forEach(function(s){ s.style.visibility='hidden'; });
+  // Dòng giáo viên (bước "2/6 · …", phút, ghi chú) và màn .du-phong chỉ hiện khi bấm G — tivi chỉ để mã trang/ô Tập.
+  document.querySelectorAll('.top>span:not(.tap)').forEach(function(x){ if(!x.classList.contains('so') || /^\s*\d+\s*\/\s*\d+\s*·/.test(x.textContent)) x.classList.add('gv-chi'); });
+  try{ if(localStorage.getItem('tren-lop-gv')==='1') document.body.classList.add('gv'); }catch(e){}
+  var tatCa=[].slice.call(document.querySelectorAll('.man'));
+  function ds(){ return tatCa.filter(function(s){ return s.getClientRects().length>0; }); }
+  var mans=tatCa;
+  function cur(){ mans=ds(); var y=window.scrollY+window.innerHeight*0.35, k=0; mans.forEach(function(s,i){ if(s.offsetTop<=y) k=i; }); return k; }
+  function go(d){ var k=Math.max(0,Math.min(ds().length-1,cur()+d)); mans[k].scrollIntoView({behavior:'smooth'}); }
+  function manHien(){ var k=cur(); return mans[k]; }
+  function doiGv(){ var c=manHien(); var on=document.body.classList.toggle('gv'); try{ localStorage.setItem('tren-lop-gv',on?'1':'0'); }catch(e){} canCo(); if(c && c.getClientRects().length) c.scrollIntoView(); }
+  // clip có điểm dừng: bắt đầu từ data-bat, tự dừng ở mỗi .buoc[data-dung] và ở data-het; Enter/Space/bấm video = phát tiếp
+  var vgs=[].slice.call(document.querySelectorAll('.vg')).map(function(g){
+    var v=g.querySelector('video'), sec=g.closest('.man'), bs=[].slice.call(g.querySelectorAll('.buoc'));
+    var bat=+g.dataset.bat, het=+g.dataset.het, raf=0, chay=false, o=-1;
+    var dung=bs.filter(function(b){return b.hasAttribute('data-dung')}).map(function(b){return +b.dataset.t}).concat([het]);
+    var qua=dung.map(function(){return false});
+    var moc=sec.querySelector('.moc'), nutTiep=sec.querySelector('[data-v="tiep"]');
+    dung.forEach(function(){ moc.appendChild(document.createElement('i')); });
+    var pdO=g.querySelector('.pd'), pds=v.dataset.phude?JSON.parse(v.dataset.phude):[];
+    function phuDe(){ if(!pdO) return; var t=v.currentTime, x=(!chay||v.paused)?null:pds.filter(function(p){return t>=p[0]&&t<p[1]})[0]; var c=x?x[2]:''; if(pdO.textContent!==c) pdO.textContent=c; }
+    function ve(){
+      phuDe();
+      var t=chay?v.currentTime:-1, hien=bs[0];
+      if(o>=0) t=dung[o];   // đang đứng ở điểm dừng: hiện đúng ô của điểm đó
+      bs.forEach(function(b){ if(+b.dataset.t<=t+0.001) hien=b; });
+      bs.forEach(function(b){ b.classList.toggle('hien', b===hien); });
+      [].forEach.call(moc.children,function(c,i){ c.classList.toggle('qua', qua[i]); });
+      nutTiep.textContent = qua[qua.length-1] ? '→ Sang màn sau' : (!chay ? '▶ Phát' : (v.paused ? '▶ Phát tiếp' : '❚❚ Tạm dừng'));
+    }
+    function lap(){
+      var t=v.currentTime;
+      for(var i=0;i<dung.length;i++){ if(!qua[i] && t>=dung[i]-0.02){ qua[i]=true; o=i; v.pause(); break; } }
+      ve(); if(!v.paused) raf=requestAnimationFrame(lap);
+    }
+    v.addEventListener('play',function(){ o=-1; cancelAnimationFrame(raf); raf=requestAnimationFrame(lap); ve(); });
+    v.addEventListener('pause',ve);
+    function tiep(){
+      // <body data-mo-truoc>: clip đang dừng mà bước hiện tại còn nút "Mở" chưa bấm → phím Tiếp mở đáp án trước (bài Lực ma sát)
+      var mo=document.body.hasAttribute('data-mo-truoc') && g.querySelector('.buoc.hien button.mo[aria-expanded="false"]');
+      if(v.paused && mo){ toggle(mo); ve(); return; }
+      if(qua[qua.length-1]){ go(1); return; }
+      if(!chay){ chay=true; v.currentTime=bat; }
+      if(v.paused) v.play(); else v.pause();
+    }
+    function lai(){
+      if(!chay) return;
+      var t=v.currentTime, tu=bat;
+      dung.forEach(function(d,i){ if(qua[i] && d<t-0.3) tu=d; });
+      dung.forEach(function(d,i){ if(d>tu+0.001) qua[i]=false; });
+      o=-1; v.currentTime=tu; v.play();
+    }
+    v.addEventListener('click',tiep);
+    nutTiep.addEventListener('click',tiep);
+    sec.querySelector('[data-v="lai"]').addEventListener('click',lai);
+    ve();
+    return {sec:sec, tiep:tiep};
+  });
+  document.addEventListener('keydown',function(e){
+    var t=e.target;
+    if(t.isContentEditable){ if(e.key==='Enter'||e.key==='Escape'){ e.preventDefault(); t.blur(); } return; }
+    if(t.closest && (t.closest('button')||t.closest('video')) && (e.key==='Enter'||e.key===' ')) return;
+    var vg=vgs.filter(function(x){return x.sec===manHien()})[0];
+    if(vg && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); vg.tiep(); return; }
+    if((e.key==='g'||e.key==='G') && !e.ctrlKey && !e.metaKey){ e.preventDefault(); doiGv(); return; }
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); go(1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(-1); }
+    else if(e.key==='Enter'){ var b=manHien().querySelector('button.mo[aria-expanded="false"]'); if(b){ e.preventDefault(); toggle(b); } }
+  });
+  // rời màn thì dừng clip đang chạy
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting) return; var r=en.target.getBoundingClientRect(); /* tín hiệu có thể đến trễ: đo lại chỗ đứng thật rồi mới dừng */ if(Math.min(r.bottom,innerHeight)-Math.max(r.top,0) <= r.height*.2) en.target.pause(); }); },{threshold:.2});
+    document.querySelectorAll('video').forEach(function(v){ io.observe(v); });
+  }
+  // Tự co chữ (22/12/2026): .hai/.vg/.ben canh giữa nên chữ dài tràn lên TRÊN, đè câu hỏi mà scrollHeight không báo; máy phóng chữ
+  // (iPad, cỡ chữ lớn) thì đè nặng. Đo từng màn khi mở hết đáp án (cỡ chữ không nhảy khi bấm Mở); thừa thì co cả màn cho vừa.
+  function thua(s){
+    var t=Math.max(s.scrollHeight-s.clientHeight, s.scrollWidth-s.clientWidth);
+    [].forEach.call(s.querySelectorAll('.hai,.vg,.ben,.giua,.buoc'),function(o){
+      if(!o.getClientRects().length) return; var b=o.getBoundingClientRect();
+      [].forEach.call(o.children,function(c){ if(!c.getClientRects().length) return; var r=c.getBoundingClientRect(); t=Math.max(t,b.top-r.top,r.bottom-b.bottom,r.right-b.right); });
+    });
+    return t;
+  }
+  function thuaMo(s){
+    var bs=[].slice.call(s.querySelectorAll('.vg .buoc')); if(!bs.length) return thua(s);
+    var hien=bs.filter(function(b){return b.classList.contains('hien')}), t=0;
+    bs.forEach(function(x){ bs.forEach(function(y){ y.classList.toggle('hien',y===x); }); t=Math.max(t,thua(s)); });
+    bs.forEach(function(y){ y.classList.toggle('hien',hien.indexOf(y)>=0); });
+    return t;
+  }
+  function canCo(){
+    tatCa.forEach(function(s){ s.style.fontSize=''; s.removeAttribute('data-co'); });
+    if(window.innerWidth<=760) return;
+    tatCa.forEach(function(s){
+      if(!s.getClientRects().length) return;
+      var an=[].filter.call(s.querySelectorAll('.an'),function(a){return a.hidden}); an.forEach(function(a){ a.hidden=false; });
+      if(thuaMo(s)>2){
+        var goc=parseFloat(getComputedStyle(s).fontSize), thap=.45, cao=1;
+        for(var i=0;i<7;i++){ var k=(thap+cao)/2; s.style.fontSize=goc*k+'px'; if(thuaMo(s)>2) cao=k; else thap=k; }
+        s.style.fontSize=goc*thap+'px'; s.setAttribute('data-co',thap.toFixed(2));
+      }
+      an.forEach(function(a){ a.hidden=true; });
+    });
+  }
+  window.trenLopCanCo=canCo; window.trenLopThua=thuaMo;
+  var hen=0; window.addEventListener('resize',function(){ clearTimeout(hen); hen=setTimeout(function(){ var c=manHien(); canCo(); if(c && window.innerWidth>760) c.scrollIntoView({behavior:'instant'}); },150); });
+  window.addEventListener('load',canCo);
+  document.addEventListener('DOMContentLoaded',function(){
+    if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+    canCo(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(canCo);
+  });
+})();
+</script>
+</body>
+</html>

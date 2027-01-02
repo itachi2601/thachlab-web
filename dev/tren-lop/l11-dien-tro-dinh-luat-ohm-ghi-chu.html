@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điện trở. Định luật Ohm · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Điện trở. Định luật Ohm (L11 Bài 23) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Bản thử, chưa chạy lớp ảo. Tập bản khung ghi: trên lớp dùng tr.13–16 (sáu phần Ghi chú và Kiểm tra nhanh).</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Ba clip thí nghiệm dựng lại</b> (cần mạng, số liệu mô phỏng — clip có ghi, nói rõ với lớp): điện trở 10 Ω (màn m3b), bóng đèn 6 V – 3 W (màn m4b), NTC trong cốc nước (màn d1). Clip nằm bên trái cao hết màn, cột phải hiện chữ to; mỗi clip <b>tự dừng 2 lần</b> + lần cuối. Clip mới gần vuông, có giọng đọc và phụ đề dưới hình: nhớ mở tiếng tivi. <b>Enter</b> (Space, bấm clip, nút ▶) = phát tiếp; ↺ xem lại đoạn; lần dừng cuối Enter sang màn sau. Trước giờ bấm ▶ rồi ↺ ở cả ba màn để máy tải sẵn.</li>
+  <li><b>Có đồ thật thì làm thật thay clip:</b> điện trở công suất 10 Ω, bóng đèn 6 V – 3 W, nguồn điều chỉnh 0–6 V, hai đồng hồ vạn năng (DCA nối tiếp, DCV song song); NTC 10 kΩ + cốc nước ấm + nhiệt kế. Bảng Kết quả trong Tập để trống, lớp ghi số đo thật.</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net) và clip. Mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li>Cuối tiết làm <b>đề 1218 "Kiểm tra nhanh — Bài 23. Điện trở. Định luật Ohm"</b> (20 câu, 15 phút, mục 207) trên điện thoại: màn m6b có mã QR (đã giải mã lại, ra đúng <code>thachlab.id.vn/kiem-tra/lam/?id=1218&amp;item=207</code>) và số đề để gõ tay ở trang Quét mã. Hỏi trước lớp có đủ điện thoại + mạng; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li><b>PhET "Định luật Ohm"</b> (cần mạng, bản tiếng Việt): không có màn riêng; mở thẳng https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_all.html?locale=vi khi dư giờ hoặc khi clip m3b không chạy. Đoán trước: gấp đôi $U$ (giữ $R$) thì $I$ gấp đôi; gấp đôi $R$ (giữ $U$) thì $I$ còn một nửa.</li>
+  <li><b>Chiếu tivi 50 inch:</b> 37 màn chính, thêm màn về nhà và 10 màn dự phòng; mỗi màn một ý. Trên tivi đầu màn chỉ có số trang, số Ghi chú hoặc số Câu; <b>phím G</b> hiện thêm số phút và màn dự phòng, tắt G trước khi chiếu. Chữ thường = 5,2% chiều cao màn (khoảng 3,2 cm trên tivi 50"). Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ cần ghi; bên trái là tên hàng y như trong Tập, góc phải là trang và số Ghi chú. Đọc to: "ghi vào hàng…".</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời và đúng mạch của Tập in; bản 28/12/2026</small></h2>
+<table>
+<thead><tr><th>Sau phần</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>Ghi chú 1</td><td>m2c</td><td>Câu 1 (tr.14): <b>B</b></td></tr>
+<tr><td>Ghi chú 3</td><td>m5c</td><td>Câu 3 (tr.15): <b>C</b></td></tr>
+<tr><td>Ghi chú 5</td><td>cau2</td><td>Câu 2 (tr.16): <b>C</b></td></tr>
+<tr><td>Ghi chú 5</td><td>m9</td><td>Câu 5 (tr.16): <b>B</b></td></tr>
+<tr><td>Ghi chú 6</td><td>tap1</td><td>Câu 4 (tr.16): <b>A</b>, bài tự làm</td></tr>
+</tbody>
+</table>
+<p class="nho">Số Câu giữ như bài trên web nên thứ tự là 1, 3, 2, 5, 4: Tập xếp câu ngay dưới phần mà nó hỏi. Ghi chú 2 và 4 không có Câu.</p>
+
+<h2>Đi theo Tập, Bài 23 <small>sáu phần Ghi chú: tr.13 → tr.16</small></h2>
+<table>
+<thead><tr><th>Phần</th><th>Màn</th><th>Phút</th><th>Trang</th><th>Ghi trên lớp</th></tr></thead>
+<tbody>
+<tr><td>Dự đoán</td><td>m1b, m1a</td><td>0–2</td><td>tr.13</td><td>khoanh A–D; viết lí do</td></tr>
+<tr><td>1. Điện trở</td><td>m3h, g1a, m2a, g1v, m2c</td><td>2–7</td><td>tr.13–14</td><td>Khái niệm mới, Công thức, Kí hiệu, Ví dụ; khoanh Câu 1</td></tr>
+<tr><td>2. Đường đặc trưng vôn – ampe của điện trở</td><td>m3a, m3b, g2k, m3c, g2n</td><td>7–13</td><td>tr.14</td><td>bảng Kết quả, Khái niệm mới, Nhận xét (Cách làm in sẵn)</td></tr>
+<tr><td>3. Định luật Ohm</td><td>g3a, g3c, g3v, m5c</td><td>13–16</td><td>tr.14–15</td><td>Khái niệm mới, Công thức, Ví dụ; khoanh Câu 3</td></tr>
+<tr><td>4. Đường đặc trưng vôn – ampe của bóng đèn</td><td>m4b, g4k, m4c, g4n</td><td>16–20</td><td>tr.15</td><td>bảng Kết quả, Nhận xét (Cách làm in sẵn)</td></tr>
+<tr><td>5. Điện trở của kim loại theo nhiệt độ</td><td>m4a, g5a, g5b, m4d, g5v, cau2, m9</td><td>20–26</td><td>tr.15–16</td><td>Giải thích, Công thức, Ví dụ; khoanh Câu 2, 5</td></tr>
+<tr><td>6. Điện trở nhiệt NTC và PTC</td><td>m5b, d1, g6k, g6a, g6b, g6l, tap1</td><td>26–29</td><td>tr.16</td><td>bảng Kết quả, Khái niệm mới, Lưu ý; khoanh Câu 4</td></tr>
+<tr><td>Quay lại bóng đèn + đề 1218</td><td>m6bd, m6b, m6c</td><td>29–30, đề 30–45</td><td>tr.13 · Dự đoán</td><td>đáp án đúng, chỗ đã hiểu sai</td></tr>
+</tbody>
+</table>
+<p class="nho">Tên phần và tên hàng trên màn chép y Tập. Các trang sau tr.16 gọi bằng tên (Đề BTVN, Bài tập mẫu), không gọi số trang. Bước 8 (bài mẫu) là Ví dụ của Ghi chú 5, bước 9 (tự làm) là Câu 4.</p>
+
+<h2>Dự đoán <small>phút 0–2 · tr.13</small></h2>
+<ul>
+  <li><span class="k">Gợi mở:</span> "Bóng đèn sợi đốt nào từng 'tạch' đúng lúc bật chưa? Ổ lúc nào cũng 220 V, vậy lúc vừa bật khác lúc đang sáng ở đâu?" Khoanh, viết lí do. Ghi tỉ lệ lên góc bảng, đáp án ở màn "Quay lại bóng đèn".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn C ($U$ không đổi nên dòng không đổi); chọn B (lúc nóng nhất "mệt" nhất).</div>
+
+<h2>Ghi chú 1 · Điện trở <small>phút 2–7 · tr.13–14</small></h2>
+<ul>
+  <li>Màn m3h: chỉ hỏi dây nào cản mạnh hơn, chưa nói chữ "điện trở". Màn g1a, m2a: đặt tên, công thức, đổi đơn vị.</li>
+  <li><span class="k">Ví dụ:</span> lớp tự làm 40 giây rồi mở từng ý: $1500\ \Omega=1{,}5$ kΩ.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> thế thẳng kΩ (Câu 1 ra 5 A); chia ngược $R/U$; nhầm $1$ mA $=10^{-6}$ A.</div>
+
+<h2>Ghi chú 2 · Đường đặc trưng của điện trở <small>phút 7–13 · tr.14</small></h2>
+<ul>
+  <li>Màn m3a: hỏi cách mắc hai đồng hồ, không cần ghi (Tập in sẵn).</li>
+  <li><span class="k">Clip m3b (khoảng 2 phút):</span> trước khi phát, hỏi miệng "tăng $U$ thì $U/I$ thế nào?". ① 26,9 s: tính $U/I$ từng lần, ghi bảng; ② 31,7 s: đều 10 Ω, hỏi dạng đồ thị; cuối 39,6 s. Màn g2k chiếu lại cả bảng.</li>
+  <li>Màn m3c: "đường đứt 20 Ω dốc hơn hay thoải hơn?", rồi ghi ở màn g2n.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> mắc ampe kế song song; nghĩ dốc hơn là điện trở lớn hơn.</div>
+
+<h2>Ghi chú 3 · Định luật Ohm <small>phút 13–16 · tr.14–15</small></h2>
+<ul>
+  <li>Đọc định luật, nhấn điều kiện nhiệt độ không đổi: đó là chỗ bóng đèn sẽ khác. Ví dụ: $0{,}20$ A; $12{,}5$ V. Câu 3: biểu quyết.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 3 chọn A, B vì tưởng $R$ tăng theo $U$. $R=U/I$ chỉ là cách đo.</div>
+
+<h2>Ghi chú 4 · Đường đặc trưng của bóng đèn <small>phút 16–20 · tr.15</small></h2>
+<ul>
+  <li><span class="k">Clip m4b (khoảng 2 phút):</span> ① 13,4 s: 6,0 V cho 0,50 A, giơ tay "hạ còn 3,0 V, $I$ có đúng 0,25 A?" (lớn hơn); ② 26,6 s: tự tính $U/I$ ở 2,0; 4,0; 6,0 V; cuối 32,4 s: đối chiếu. Màn g4k chiếu lại cả bảng, màn g4n ghi Nhận xét.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> "U lớn nên R lớn" (nguyên nhân là nhiệt độ).</div>
+
+<h2>Ghi chú 5 · Điện trở kim loại theo nhiệt độ <small>phút 20–26 · tr.15–16</small></h2>
+<ul>
+  <li>Màn m4a: hỏi "nóng lên thì electron đi khó hay dễ hơn?" trước khi mở. Hàng Giải thích ghi ở màn g5a, g5b.</li>
+  <li>Màn m4d: $t-t_0$ tính °C hay K như nhau, không cộng 273. <span class="k">Ví dụ (bài mẫu):</span> $28{,}6\ \Omega$.</li>
+  <li>Câu 2: biểu quyết. Câu 5: 1 phút tính, kết quả 20 Ω, giữ lại để trả lời Dự đoán.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc (Câu 5):</b> A (0,2): chia 10. C (18): quên "1 +". D (11): cộng 9 thẳng vào $R_0$. Nhiều em vướng thì bấm G, làm d3.</div>
+
+<h2>Ghi chú 6 · NTC và PTC <small>phút 26–29 · tr.16</small></h2>
+<ul>
+  <li><span class="k">Clip d1 (45 giây kể cả đoạn chạy, 3 điểm dừng):</span> ① 12,5 s: đoán xu hướng; ② 31,9 s: chép bốn số vào bảng; cuối 45,4 s: so với dây kim loại.</li>
+  <li>Nói thêm: PTC làm cầu chì tự phục hồi (quá dòng, nóng lên, $R$ tăng vọt). <b>Câu 4: làm một mình.</b> 50 °C nằm giữa 45 và 55 °C nên $R$ nằm giữa 4,3 và 3,0 kΩ.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> "nóng lên thì $R$ luôn tăng", sai với NTC.</div>
+
+<h2>Quay lại bóng đèn + đề 1218 <small>phút 29–30 · 30–45 làm đề</small></h2>
+<ul>
+  <li>Màn m6bd: mở đáp án A. Dây tóc ở Câu 5: nguội 2,0 Ω, sáng 20 Ω; đèn 220 V cũng tương tự. Lật tr.13 ghi đáp án vào dòng Dự đoán, đánh dấu Mục tiêu.</li>
+  <li>Chiếu mã QR, làm 15 phút, xem điểm trên web. Đọc màn "Về nhà theo Tập".</li>
+</ul>
+<div class="sai"><b>Đề 1218 so với phần học trên lớp:</b> ít nhất 4 câu trùng câu trong bài: 2,2 kΩ – 11 V (Câu 1), 10 Ω 2,0 lên 4,0 V (Câu 3), NTC pin 25 lên 45 °C (clip d1), dây tóc 2,0 Ω lên 2 020 °C (Câu 5); thêm câu hai đường qua (4,0 V; 0,40 và 0,20 A) nếu có chiếu màn dự phòng m5d. Các câu này đo "nhớ lại", chưa đo "chuyển sang tình huống mới".</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu, số liệu khác mọi câu đã chữa · đồng $\alpha=4{,}3\cdot10^{-3}$ K⁻¹</small></h2>
+<ol>
+<li>Điện trở $4{,}7$ kΩ mắc vào $9{,}4$ V. Dòng điện: A. $2{,}0$ A · B. $2{,}0$ mA · C. $0{,}5$ mA · D. $44$ mA</li>
+<li>Điện trở 20 Ω (nhiệt độ ổn định) đang chịu 3,0 V. Tăng lên 6,0 V thì: A. $R$ = 40 Ω, $I$ giữ 0,15 A · B. $R$ vẫn 20 Ω, $I$ từ 0,15 A lên 0,30 A · C. $R$ = 10 Ω, $I$ = 0,60 A · D. $R$ = 40 Ω, $I$ = 0,30 A</li>
+<li>Đồ thị $U$ theo $I$ (trục đứng là $U$): (1) qua (2,0 mA; 9,0 V), (2) qua (2,0 mA; 5,0 V). A. $R_1=4{,}5$ kΩ, $R_2=2{,}5$ kΩ · B. $R_1=2{,}5$ kΩ, $R_2=4{,}5$ kΩ · C. $R_1=4{,}5$ Ω, $R_2=2{,}5$ Ω · D. $R_1=0{,}22$ kΩ, $R_2=0{,}40$ kΩ</li>
+<li>Cuộn dây đồng $R_0=10\ \Omega$ ở 20 °C, nóng lên 70 °C. Điện trở: A. $2{,}2\ \Omega$ · B. $12{,}2\ \Omega$ · C. $10{,}2\ \Omega$ · D. $13{,}0\ \Omega$</li>
+<li>Pin sạc nóng lên, mạch sạc giảm dòng nhờ đọc điện trở của: A. dây đồng, $R$ tăng mạnh · B. NTC, $R$ giảm · C. PTC, $R$ giảm · D. NTC, $R$ tăng</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>B</td><td>$I=9{,}4/4700=0{,}0020$ A $=2{,}0$ mA</td><td>A: để nguyên kΩ · C: chia ngược · D: nhân</td></tr>
+<tr><td>2</td><td>B</td><td>$R$ không đổi; $I=3{,}0/20=0{,}15$ A → $6{,}0/20=0{,}30$ A</td><td>A, D: $R$ tăng theo $U$ (như Câu 3) · C: ngược chiều</td></tr>
+<tr><td>3</td><td>A</td><td>Trục đứng là $U$: độ dốc $=R$; $9{,}0/2{,}0$ mA $=4{,}5$ kΩ, $5{,}0/2{,}0$ mA $=2{,}5$ kΩ</td><td>B: gán ngược · C: quên mA · D: lấy $I/U$</td></tr>
+<tr><td>4</td><td>B</td><td>$10[1+4{,}3\cdot10^{-3}\cdot50]=12{,}15\approx12{,}2\ \Omega$</td><td>A: quên "1 +" · C: cộng $\alpha\Delta t$ thẳng vào $R_0$ ($10+0{,}215$) · D: dùng $t=70$ thay $t-t_0$</td></tr>
+<tr><td>5</td><td>B</td><td>NTC hệ số âm: nóng thì $R$ giảm, dùng làm cảm biến</td><td>A: kim loại tăng ít · C: PTC tăng · D: ngược chiều NTC</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: ở clip m4b dừng ở lần ② rồi sang màn g4k; bỏ màn m5b (clip đã nói cách làm); Câu 2 về nhà. Không cắt Câu 4 (tự làm) và giờ làm đề 1218.</li>
+  <li>Dư: bấm G, chọn màn dự phòng: nhắc Bài 22 (m1), tính dây A, B (m2b), LED (led), bẫy độ dốc (m5d), sai số (d2), điốt và điện trở suất (dio), điền bước (d3), bài mẫu dây tóc 12 V (m8a, m8b), tóm tắt (m14); PhET mở tab riêng (link ở mục chuẩn bị).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình có đọc được không.</li>
+  <li>Tỉ lệ đoán đúng (A) đầu giờ; tỉ lệ đúng lần đầu ở Câu 1, 3, 2, 5; <b>tỉ lệ đúng Câu 4 (tự làm)</b>.</li>
+  <li>Ba clip có tải kịp không; dừng đúng chỗ không.</li>
+  <li>Đề 1218: điểm trung bình lớp, câu sai nhiều nhất, số em chưa nộp kịp.</li>
+  <li>Phần nào vượt mốc phút (dự đoán: Ghi chú 2, 4 và 6, ba phần có clip).</li>
+</ul>
+</body>
+</html>

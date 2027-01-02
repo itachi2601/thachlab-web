@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân hạch, nhiệt hạch · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Phân hạch, nhiệt hạch (L12 · Tập: Bài 22 (IV) và Bài 24) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Tập in số bài theo SGK: <b>Bài 22 (IV) và Bài 24</b>, phần học trên lớp ở <b>tr.29–33</b> (đánh số liền cả quyển); trang web cùng số bài — đọc to "Tập, trang 29" để học sinh lật đúng.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net). Mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li>Cuối tiết làm <b>đề 1193 "Kiểm tra nhanh — Bài 22 (IV) và Bài 24. Phản ứng phân hạch, phản ứng nhiệt hạch và ứng dụng"</b> (19 câu: 13 câu A–D + 6 câu Đúng/Sai, 15 phút, mục Lý thuyết id 181) trên điện thoại: màn 6d có mã QR (đã giải mã lại, ra đúng <code>thachlab.id.vn/kiem-tra/lam/?id=1193&amp;item=181</code>) và số đề để gõ tay ở trang Quét mã. Thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li><b>Chiếu tivi 50 inch:</b> 34 màn chính, mỗi màn một ý; thêm 9 màn dự phòng (phím G). Chữ thường = 5,2% chiều cao màn; nhãn trong hình ≥ 0,7 chữ thường. Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ cần ghi; bên trái là tên hàng y như trong Tập, góc phải là trang và số Ghi chú. Đọc to: "ghi vào hàng Đặc điểm…".</li>
+  <li><b>Clip "Che dần bàn ghim"</b> (màn 4b, cần mạng, 46 giây chiếu): mô hình thanh điều khiển. Clip tự dừng 3 lần: (1) dự đoán A–D "che 30 % rồi 60 % thì số ghim đổ ra sao?"; (2) bảng số ghim đổ ba lần mỗi mức, trung bình khoảng 36/11/4 (clip chiếu một lần mỗi mức: 36/12/4) → "vì sao giảm mạnh hơn phần bị che?"; (3) "Thanh điều khiển làm nguội lò — đúng hay sai?". Enter phát tiếp, ↺ xem lại đoạn. Cảnh cuối clip (ghim cách 3 cm) không chiếu, để ôn trên web. Trước giờ tới màn bấm ▶ rồi ↺ để máy tải sẵn.</li>
+  <li>Bài không có PhET. Clip bàn ghim thứ nhất (khoảng cách ghim ↔ $k$, đúng thí nghiệm của Ghi chú 4) và clip bẫy chuột + bóng bàn chỉ có trên web, học sinh xem khi ôn.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+  <li><b>Kiểm tra nhanh in ngay dưới phần mà nó hỏi.</b> Mỗi câu: biểu quyết xong, học sinh khoanh vào Tập rồi mới mở đáp án và tự sửa.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời và đúng mạch của Tập in; bản 28/12/2026</small></h2>
+<table>
+<thead><tr><th>Sau phần</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>Ghi chú 1</td><td>cau1</td><td>Câu 1 (tr.30): <b>B</b></td></tr>
+<tr><td>Ghi chú 2</td><td>m2d</td><td>Câu 2 (tr.30): <b>B</b></td></tr>
+<tr><td>Ghi chú 3</td><td>m3b</td><td>Câu 3 (tr.31): <b>A</b></td></tr>
+<tr><td>Ghi chú 3</td><td>m5g</td><td>Câu 7 (tr.31): <b>A</b></td></tr>
+<tr><td>Ghi chú 4</td><td>cau4</td><td>Câu 4 (tr.32): <b>D</b></td></tr>
+<tr><td>Ghi chú 5</td><td>cau8m</td><td>Câu 8 (tr.32): <b>C</b></td></tr>
+<tr><td>Ghi chú 6</td><td>cau5</td><td>Câu 5 (tr.33): <b>C</b></td></tr>
+<tr><td>Ghi chú 6</td><td>m5d</td><td>Câu 6 (tr.33): <b>D</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Số Câu giữ như bài trên web nên Câu 7 đứng trước Câu 4: Tập xếp câu ngay dưới phần mà nó hỏi. Câu 8 (Ghi chú 5) chỉ có trong Tập và bản chiếu, chưa có trên web.</p>
+
+<h2>Đi theo Tập, Bài 22 (IV) và Bài 24 <small>sáu phần Ghi chú: tr.29 → tr.33</small></h2>
+<table>
+<thead><tr><th>Phần</th><th>Phút</th><th>Trang</th><th>Ghi trên lớp</th></tr></thead>
+<tbody>
+<tr><td>Dự đoán</td><td>0–2</td><td>tr.29</td><td>khoanh A–D; viết lí do</td></tr>
+<tr><td>1. Phản ứng hạt nhân</td><td>2–7</td><td>tr.29–30</td><td>Khái niệm mới, Bảo toàn, Công thức, Ví dụ; khoanh Câu 1</td></tr>
+<tr><td>2. Năng lượng của phản ứng</td><td>7–11</td><td>tr.30</td><td>Công thức, Lưu ý, Ví dụ; khoanh Câu 2</td></tr>
+<tr><td>3. Phản ứng phân hạch</td><td>11–16</td><td>tr.31</td><td>Khái niệm mới, Đặc điểm; khoanh Câu 3, 7</td></tr>
+<tr><td>4. Phản ứng dây chuyền: mô hình bàn ghim</td><td>16–21</td><td>tr.31–32</td><td>bảng Kết quả, Hệ số nhân nơtron, Công thức, Ví dụ (Cách làm in sẵn); khoanh Câu 4</td></tr>
+<tr><td>5. Lò phản ứng, nhà máy điện hạt nhân</td><td>21–25,5</td><td>tr.32</td><td>Cấu tạo, Hoạt động; khoanh Câu 8</td></tr>
+<tr><td>6. Phản ứng nhiệt hạch</td><td>25,5–29</td><td>tr.33</td><td>Khái niệm mới, Điều kiện, So với phân hạch; khoanh Câu 5, 6</td></tr>
+<tr><td>Quay lại nhà máy + đề 1193</td><td>29–30, đề 30–45</td><td>tr.29 · Dự đoán</td><td>đáp án đúng, chỗ đã hiểu sai</td></tr>
+</tbody>
+</table>
+<p class="nho">Tên phần và tên hàng trên màn chép y Tập. Các trang sau tr.33 gọi bằng tên (Đề BTVN, Bài tập mẫu), không gọi số trang. Sáu phần Ghi chú đã kín 30 phút nên Bài tổng hợp (Xe – Sr) giao về nhà; màn 5e, 5f để ở dự phòng.</p>
+
+<h2>Dự đoán <small>phút 0–2 · tr.29</small></h2>
+<ul>
+  <li>Gợi mở: "Đêm cả khu phố sáng đèn, điện từ một nhà máy không đốt than, không đốt khí: trong lò chỉ có những thanh urani ngâm trong nước. Không có lửa, nhiệt lấy từ đâu?" Chỉ hình: lò → bộ trao đổi nhiệt → tua bin → máy phát (nhãn trong hình là tiếng Anh, đọc giúp lớp).</li>
+  <li>Màn 1 không có ô đáp án: khoanh vào Tập, viết một dòng "Vì sao" cạnh chữ "Dự đoán:". Ghi tỉ lệ lên góc bảng, nói "cuối giờ quay lại" (màn 6c).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A (phản ứng hoá học) vì quen "đốt nhiên liệu". Hỏi "đốt cháy đụng tới phần nào của nguyên tử?" (để mở, chưa chốt).</div>
+
+<h2>Ghi chú 1 · Phản ứng hạt nhân <small>phút 2–7 · tr.29, 30, Ví dụ và Câu 1 ở tr.30</small></h2>
+<ul>
+  <li>Màn g1a hàng Khái niệm mới, g1b hàng Bảo toàn, g1c hàng Công thức. Đề 1193 câu 1, 2, 8 hỏi đúng ba màn này.</li>
+  <li>Màn g1v Ví dụ (La – Br): lật sang tr.30, lớp tự làm 30 giây rồi mở từng bước. Nhấn "cộng cả nơtron bắn vào ở vế trái".</li>
+  <li>Màn Câu 1 ($x=2$).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> "khối lượng được bảo toàn" (đề câu 2, 16b); quên nơtron vế trái.</div>
+
+<h2>Ghi chú 2 · Năng lượng của phản ứng <small>phút 7–11 · tr.30</small></h2>
+<ul>
+  <li>Màn g2a hàng Công thức, g2b hàng Lưu ý: "trước nặng hơn thì toả".</li>
+  <li>Màn g2v Ví dụ ($8{,}0270$ u → $8{,}0030$ u): giữ đủ bốn chữ số thập phân khi trừ, rồi mới nhân $931{,}5$.</li>
+  <li>Màn 2d Câu 2.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đọc ngược dấu $W$ (Câu 2 A, D).</div>
+
+<h2>Ghi chú 3 · Phản ứng phân hạch <small>phút 11–16 · tr.31</small></h2>
+<ul>
+  <li>Màn 3a: hình bốn bước (a)–(d) của phân hạch; lớp kể sản phẩm rồi mới mở. Màn g3a, g3b ghi hai hàng.</li>
+  <li>Số 200 MeV là trung bình; cặp mảnh Ba – Kr ở màn 6c toả 173 MeV, cặp Xe – Sr của Bài tổng hợp ra 185 MeV.</li>
+  <li>Màn 3b Câu 3 (vì sao toả). Màn 5g Câu 7 (200 MeV → $3{,}1\cdot10^{10}$ phân hạch cho 1 J).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ U-235 tự vỡ như phóng xạ (đề 1193 câu 6): đọc to "phân hạch cần nơtron, phóng xạ thì tự phát"; đổi MeV → J bằng cách chia cho $1{,}6\cdot10^{-13}$ (đề câu 19a).</div>
+
+<h2>Ghi chú 4 · Phản ứng dây chuyền: mô hình bàn ghim <small>phút 16–21 · tr.31, 32, từ hàng Công thức ở tr.32</small></h2>
+<ul>
+  <li>Màn g4a: đọc hàng Cách làm (in sẵn), cho lớp đoán, rồi mở từng dòng 4 cm, 3 cm, 2 cm. Nói rõ đây là <b>số liệu minh hoạ, không phải đo thật</b>.</li>
+  <li>Màn 3c: hình số nơtron theo thế hệ ($k$ = 1,5 / 1 / 0,5). Màn g4b hàng Hệ số nhân nơtron, g4c hàng Công thức (lật sang tr.32), g4v Ví dụ $k=1{,}005$.</li>
+  <li>Nói thêm "$k$ so với 1, không so với 0": đề 1193 câu 18 hỏi $k=0{,}9$ và $k=1{,}002$.</li>
+  <li>Màn Câu 4: phương án D có chữ "khối lượng tới hạn", Ghi chú không có hàng này; giải thích một câu "lượng nhiên liệu tối thiểu để giữ $k\ge1$" hoặc bấm G mở màn dự phòng.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chia ngược $N_{\text{trước}}/N_{\text{sau}}$; coi $k=1{,}002$ như $k=1$ (đề câu 18d).</div>
+
+<h2>Ghi chú 5 · Lò phản ứng, nhà máy điện hạt nhân <small>phút 21–25,5 · tr.32</small></h2>
+<ul>
+  <li>Màn g5a và 4a cùng hàng Cấu tạo (4a là sơ đồ khối, ghi tiếp dòng cuối của hàng). Hỏi trước khi mở clip: "muốn tắt lò thì làm gì với thanh điều khiển?"</li>
+  <li>Màn 4b clip (khoảng 2,5 phút kể cả dừng). Dừng 1: biểu quyết A–D (đáp án C), không ghi vào Tập. Dừng 2: bảng số ghim đổ — gọi 1 em giải thích "ghim bị che còn cắt nhánh lan tiếp". Dừng 3: "thanh điều khiển làm nguội lò" — sai.</li>
+  <li>Màn g5b hàng Hoạt động. Hỏi miệng: "rút hết thanh ra thì sao?" → $k&gt;1$, công suất tăng vọt (đề 1193 câu 15a).</li>
+  <li>Màn Câu 8 (30 giây, câu mới 28/12, chưa có trên web): chiều ngược lại, cắm sâu thêm thì $k$ giảm.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ thanh điều khiển làm nguội lò; nghĩ rút thanh ra thì lò tắt (đề câu 15a); nghĩ nhiệt do urani cháy (câu 15b).</div>
+
+<h2>Ghi chú 6 · Phản ứng nhiệt hạch <small>phút 25,5–29 · tr.33</small></h2>
+<ul>
+  <li>Màn 5a hàng Khái niệm mới (đơteri + triti), g6b hàng Điều kiện, g6c hàng So với phân hạch (ghi hai cột cho nhanh).</li>
+  <li>Màn Câu 5 và Câu 6: đề 1193 câu 14 hỏi Đúng/Sai cùng ý.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đổi chỗ điều kiện của hai loại phản ứng; nghĩ nhiệt hạch thu năng lượng vì "phải nung nóng".</div>
+
+<h2>Quay lại nhà máy + đề 1193 <small>phút 29–30 · 30–45 làm đề</small></h2>
+<ul>
+  <li>Màn 6c: mở đáp án B; lớp viết đáp án đúng và chỗ đã hiểu sai ở dòng Dự đoán tr.29.</li>
+  <li>Màn 6d mã QR: làm đề 1193 trong 15 phút, nộp xong xem điểm trên web. Rồi đọc màn "Về nhà theo Tập".</li>
+</ul>
+<div class="sai"><b>Đề 1193 so với phần học trên lớp:</b>
+<ul>
+  <li>Đã dạy trực tiếp: câu 1, 2, 8 ở Ghi chú 1; 7, 9, 10, 17 ở Ghi chú 2; 3, 6 ở Ghi chú 3; 11, 18a–c ở Ghi chú 4; 5, 15 ở Ghi chú 5; 4, 14 ở Ghi chú 6.</li>
+  <li>Chuyển sang tình huống mới: câu 12 ($\Delta m$ gấp đôi → $W$ gấp đôi); câu 13 (Ba – Kr, cùng cách với Ví dụ và Câu 1; màn dự phòng 2b làm y câu này); câu 16 (bảo toàn $A$, $Z$ cho đơteri + triti); câu 18d ($k=1{,}002$, gần Ví dụ $k=1{,}005$); câu 19 (cùng cách tính Bài tổng hợp, nay làm ở nhà).</li>
+  <li>Chỉ có trên web: câu 19b (độ hụt khối của phản ứng ≠ của một hạt nhân).</li>
+</ul></div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu, số liệu khác mọi câu đã chữa · $1\ \mathrm{u}=931{,}5\ \mathrm{MeV}/c^2$ · $1\ \mathrm{MeV}=1{,}6\cdot10^{-13}$ J</small></h2>
+<ol>
+<li>${}^{1}_{0}\mathrm{n}+{}^{235}_{92}\mathrm{U}\to{}^{141}_{55}\mathrm{Cs}+{}^{93}_{37}\mathrm{Rb}+x\,{}^{1}_{0}\mathrm{n}$. Giá trị $x$: A. $1$ · B. $2$ · C. $3$ · D. $4$</li>
+<li>Ba thế hệ nơtron: 2 000; 2 400; 2 880. A. $k=1{,}2$, tăng nhanh · B. $k=0{,}83$, tắt dần · C. $k=1$, tự duy trì · D. $k=0{,}2$, tăng nhanh</li>
+<li>Một phản ứng có độ hụt khối $\Delta m=0{,}02$ u. Năng lượng toả ra: A. $18{,}6$ MeV · B. $1{,}86$ MeV · C. $186$ MeV · D. $18{,}6$ J</li>
+<li>Tổng khối lượng nghỉ sau phản ứng lớn hơn trước $0{,}0013$ u. Phản ứng: A. toả $1{,}21$ MeV · B. thu $1{,}21$ MeV · C. toả $0{,}0013$ MeV · D. không toả, không thu</li>
+<li>Mỗi phân hạch toả 200 MeV. Số phân hạch để toả $3{,}2$ J: A. $1{,}0\cdot10^{11}$ · B. $1{,}0\cdot10^{14}$ · C. $2{,}0\cdot10^{13}$ · D. $6{,}4\cdot10^{-10}$</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>B</td><td>$1+235=141+93+x$ ⇒ $x=2$ (kiểm $Z$: $92=55+37$)</td><td>A: quên nơtron vế trái · C, D: nhớ máy móc "3 nơtron"</td></tr>
+<tr><td>2</td><td>A</td><td>$2\,400/2\,000=2\,880/2\,400=1{,}2&gt;1$</td><td>B: chia ngược · C: thấy tăng đều · D: lấy phần tăng $400/2\,000$</td></tr>
+<tr><td>3</td><td>A</td><td>$0{,}02\times931{,}5\approx18{,}6$ MeV</td><td>B, C: lệch dấu phẩy · D: nhầm đơn vị</td></tr>
+<tr><td>4</td><td>B</td><td>sau nặng hơn ⇒ $W&lt;0$, $|W|=0{,}0013\times931{,}5\approx1{,}21$ MeV</td><td>A: đọc ngược dấu · C: quên nhân 931,5 · D: "khối lượng bảo toàn"</td></tr>
+<tr><td>5</td><td>A</td><td>$200\cdot1{,}6\cdot10^{-13}=3{,}2\cdot10^{-11}$ J; $3{,}2/3{,}2\cdot10^{-11}=10^{11}$</td><td>B: lấy 1 MeV $=1{,}6\cdot10^{-16}$ J · C: quên nhân 200 · D: nhân thay vì chia</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: bỏ dừng 3 của clip (bấm phát tiếp ngay) hoặc bỏ cả clip; Câu 7 về nhà; màn 3c chỉ nhìn 10 giây. Không cắt giờ làm đề 1193.</li>
+  <li>Dư, bấm <b>G</b> để hiện 9 màn dự phòng: 5e, 5f Bài tổng hợp Xe – Sr (có trong Bài tập mẫu của Tập); khối lượng tới hạn; 5b Mặt Trời; 6a ba cái bẫy; 6b trả bài Ghi chú 3, 4; ba câu thêm 2b, 3d, 5c.</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình nhà máy (màn 1) và Hình 3 (màn 3c) có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu câu dự đoán và dừng 1 của clip (C).</li>
+  <li>Đề 1193: điểm trung bình lớp, câu sai nhiều nhất (dự kiến 12, 16, 18d, 19), số em chưa nộp kịp.</li>
+  <li>Ghi chú 4 và Ghi chú 5 (clip) có vượt mốc phút không.</li>
+</ul>
+
+</body>
+</html>

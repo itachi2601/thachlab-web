@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trọng lực và lực căng · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Trọng lực và lực căng (L10 Bài 17) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Số trang, tên phần, tên hàng, số Câu theo Tập bản khung ghi 27–28/12/2026; từ BTVN trở đi gọi bằng tên (Đề BTVN, Bài tập mẫu).</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Thí nghiệm tấm bìa (màn m2d, Ghi chú 2):</b> 1 tấm bìa cứng hình bất kì có 3 lỗ nhỏ A, B, C gần mép, 1 cây đinh (hoặc bút cắm vào lỗ, cầm ngang), 1 dây dọi (chỉ + đai ốc), bút dạ, 1 cây bút chì để kiểm tra thăng bằng. Thử ở nhà một lần: đường kẻ phải đi qua đúng điểm treo, ba đường lệch nhau vài mm là chuyện thường.</li>
+  <li><b>Một đĩa CD cũ + đoạn chỉ</b> (không bắt buộc): buộc ở mép, treo cho lớp xem lúc dự đoán và lúc khép bài.</li>
+  <li>Cuối tiết làm <b>đề 1238 "Kiểm tra nhanh — Bài 17. Trọng lực và lực căng"</b> (18 câu, 15 phút) trên điện thoại: màn m6b có mã QR và số đề để gõ tay. Hỏi trước lớp có đủ điện thoại + mạng không; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net) và clip. Mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li><b>Chiếu tivi 50 inch:</b> mỗi màn một ý, chữ thường = 5,2% chiều cao màn. Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối.</li>
+  <li><b>Chữ gạch chân xanh</b> = đúng chữ để chép vào hàng cùng tên trong khung Ghi chú của Tập; góc phải màn ghi trang và số Ghi chú. Bản điền đủ: mục "Bảng ghi chép" cuối bài lý thuyết trên web.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp, <b>G</b> hiện số phút và màn dự phòng.</li>
+  <li><b>Clip thí nghiệm dựng lại</b> bỏ phần mở đầu, <b>tự dừng ở mỗi điểm dừng</b>: cột phải hiện số vừa đo và câu hỏi. Enter (hoặc Space, bấm vào clip, nút ▶) = phát tiếp; ↺ xem lại đoạn vừa chiếu; lần dừng cuối Enter sang màn sau. Trước giờ bấm ▶ rồi ↺ để máy tải sẵn.</li>
+  <li>Clip chính: lực kế và quả nặng (m3b), ròng rọc (m4c). Clip tấm bìa (m2e) là màn dự phòng, chỉ chiếu khi không làm thật được.</li>
+  <li>Hình đáp án (đèn treo, con lắc, đĩa CD) hiện đè lên hình đề khi bấm Mở; bấm lại để ẩn.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+</ul>
+
+<h2>Thứ tự màn <small>32 màn chính · 10 màn dự phòng (phím G)</small></h2>
+<table>
+<thead><tr><th>Màn</th><th>Phần</th><th>Phút</th><th>Chỗ ghi trong Tập</th></tr></thead>
+<tbody>
+<tr><td>m0</td><td>Vật lí 10 · Bài 17</td><td>6 phần ghi chú · 15 cuối làm đề</td><td>Tập · tr.58</td></tr>
+<tr><td>m1a</td><td>1/8 · Dự đoán</td><td>0–2</td><td>tr.58 · Dự đoán</td></tr>
+<tr><td>m1b</td><td>1/8 · Dự đoán</td><td>0–2</td><td>tr.58 · Dự đoán</td></tr>
+<tr><td>m2a</td><td>2/8 · Ghi</td><td>2–3</td><td>tr.58 · Ghi chú 1</td></tr>
+<tr><td>m2f</td><td>2/8 · Công thức</td><td>3–4</td><td>tr.58 · Ghi chú 1</td></tr>
+<tr><td>m2v</td><td>2/8 · Ví dụ</td><td>3–4 · tự làm 30 giây</td><td>tr.58 · Ghi chú 1 · Ví dụ</td></tr>
+<tr><td>cau1</td><td>2/8 · Câu 1</td><td>4–5 · 30 giây</td><td>tr.59 · Câu 1</td></tr>
+<tr><td>m2c</td><td>3/8 · Ghi</td><td>5–6</td><td>tr.59 · Ghi chú 2</td></tr>
+<tr><td>m2d</td><td>3/8 · Thí nghiệm tại lớp</td><td>6–9 · Cách làm</td><td>tr.59 · Ghi chú 2</td></tr>
+<tr><td>m2r</td><td>3/8 · Ghi</td><td>9–10</td><td>tr.59 · Ghi chú 2</td></tr>
+<tr><td>m3b</td><td>4/8 · Lực kế + quả nặng 50 g</td><td>10–12 · 2 điểm dừng</td><td>tr.59 · Ghi chú 3</td></tr>
+<tr><td>m3k</td><td>4/8 · Ghi</td><td>12–13</td><td>tr.59 · Ghi chú 3</td></tr>
+<tr><td>m3a</td><td>4/8 · Ghi</td><td>12–13</td><td>tr.59 · Ghi chú 3</td></tr>
+<tr><td>cau2</td><td>4/8 · Câu 2</td><td>13–14 · 30 giây</td><td>tr.60 · Câu 2</td></tr>
+<tr><td>m3d</td><td>4/8 · Câu 6</td><td>14–15 · 30 giây</td><td>tr.60 · Câu 6</td></tr>
+<tr><td>m4b</td><td>5/8 · Hình</td><td>15–16</td><td>tr.60 · Ghi chú 4</td></tr>
+<tr><td>m4a</td><td>5/8 · Ghi</td><td>16–17</td><td>tr.60 · Ghi chú 4</td></tr>
+<tr><td>m4l</td><td>5/8 · Ghi</td><td>16–17</td><td>tr.60 · Ghi chú 4</td></tr>
+<tr><td>m4v</td><td>5/8 · Ví dụ</td><td>17–18 · tự làm 1 phút</td><td>tr.60 · Ghi chú 4 · Ví dụ</td></tr>
+<tr><td>cau3</td><td>5/8 · Câu 3</td><td>18–19 · 30 giây</td><td>tr.61 · Câu 3</td></tr>
+<tr><td>cau7</td><td>5/8 · Câu 7</td><td>19–20 · 30 giây</td><td>tr.61 · Câu 7</td></tr>
+<tr><td>m4d</td><td>5/8 · Câu 8</td><td>20–21 · 30 giây</td><td>tr.61 · Câu 8</td></tr>
+<tr><td>m5a</td><td>6/8 · Ghi</td><td>21–22</td><td>tr.61 · Ghi chú 5</td></tr>
+<tr><td>m5w</td><td>6/8 · Ví dụ</td><td>22–24 · tự làm 1 phút</td><td>tr.61 · Ghi chú 5 · Ví dụ</td></tr>
+<tr><td>cau4</td><td>6/8 · Câu 4</td><td>24–25 · 30 giây</td><td>tr.62 · Câu 4</td></tr>
+<tr><td>cau5</td><td>6/8 · Câu 5</td><td>25–26 · 30 giây</td><td>tr.62 · Câu 5</td></tr>
+<tr><td>cau9</td><td>6/8 · Câu 9</td><td>26–27 · 30 giây</td><td>tr.62 · Câu 9</td></tr>
+<tr><td>m4c</td><td>7/8 · Thí nghiệm dựng lại</td><td>27–28 · 1 điểm dừng</td><td>tr.62 · Ghi chú 6</td></tr>
+<tr><td>m6r</td><td>7/8 · Ghi</td><td>28–29</td><td>tr.62 · Ghi chú 6</td></tr>
+<tr><td>m6dia</td><td>8/8 · Quay lại đĩa CD</td><td>29–30</td><td>tr.58 · Dự đoán</td></tr>
+<tr><td>m6b</td><td>8/8 · Kiểm tra lý thuyết</td><td>30–45</td><td>làm trên điện thoại</td></tr>
+<tr><td>m6c</td><td>Về nhà theo Tập, Bài 17</td><td></td><td>chụp lại màn này</td></tr>
+</tbody>
+</table>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời và đúng mạch của Tập in</small></h2>
+<table>
+<thead><tr><th>Phần</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>2/8</td><td>cau1</td><td>Câu 1 (tr.59): <b>C</b></td></tr>
+<tr><td>4/8</td><td>cau2</td><td>Câu 2 (tr.60): <b>D</b></td></tr>
+<tr><td>4/8</td><td>m3d</td><td>Câu 6 (tr.60): <b>C</b></td></tr>
+<tr><td>5/8</td><td>cau3</td><td>Câu 3 (tr.61): <b>A</b></td></tr>
+<tr><td>5/8</td><td>cau7</td><td>Câu 7 (tr.61): <b>B</b></td></tr>
+<tr><td>5/8</td><td>m4d</td><td>Câu 8 (tr.61): <b>D</b></td></tr>
+<tr><td>6/8</td><td>cau4</td><td>Câu 4 (tr.62): <b>A</b></td></tr>
+<tr><td>6/8</td><td>cau5</td><td>Câu 5 (tr.62): <b>C</b></td></tr>
+<tr><td>6/8</td><td>cau9</td><td>Câu 9 (tr.62): <b>A</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Mỗi câu: biểu quyết xong, học sinh khoanh vào Tập rồi mới mở đáp án và tự sửa. Câu đứng ngay sau phần Ghi chú mà nó hỏi.</p>
+
+<h2>Màn dự phòng <small>bấm G mới hiện, nằm cuối tệp</small></h2>
+<table>
+<thead><tr><th>Màn</th><th>Nội dung</th><th>Khi nào</th><th>Tập</th></tr></thead>
+<tbody>
+<tr><td>m2b</td><td>Dây dọi ở hai phía Trái Đất</td><td>dư giờ, sau Ghi chú 1</td><td>không in trong Tập</td></tr>
+<tr><td>m2e</td><td>Tấm bìa (clip)</td><td>chỉ chiếu khi không làm thật được</td><td>tr.59 · Ghi chú 2</td></tr>
+<tr><td>m3c</td><td>Đọc bảng số liệu</td><td>dư giờ, sau Ghi chú 3</td><td>không in trong Tập</td></tr>
+<tr><td>m5b</td><td>Bài toán mẫu · đề</td><td>dư giờ, sau Ghi chú 5</td><td>không in trong Tập</td></tr>
+<tr><td>m5c</td><td>Bài toán mẫu · đọc đề</td><td>dư giờ</td><td>không in trong Tập</td></tr>
+<tr><td>m5d</td><td>Bài toán mẫu · giải</td><td>dư giờ</td><td>không in trong Tập</td></tr>
+<tr><td>m5d2</td><td>Bài toán mẫu · lực căng</td><td>dư giờ</td><td>không in trong Tập</td></tr>
+<tr><td>m5v</td><td>Hướng của gia tốc</td><td>dư giờ, trước bẫy lực căng</td><td>không in trong Tập</td></tr>
+<tr><td>m5e</td><td>Bẫy: lực căng luôn bằng P</td><td>dư giờ</td><td>không in trong Tập</td></tr>
+<tr><td>m6a</td><td>Trả bài</td><td>dư giờ, trước khi khép bài</td><td>tr.59–60 · Ghi chú 2, 4</td></tr>
+</tbody>
+</table>
+
+<h2>Mở bài · Dự đoán đĩa CD <small>phút 0–2 · tr.58 · Dự đoán</small></h2>
+<ul>
+  <li><span class="k">Gợi mở:</span> treo đĩa CD thật (nếu có). "Trái Đất hút từng mẩu nhựa của đĩa. Gộp lại thành một lực, lực đó đặt ở đâu?"</li>
+  <li>Khoanh vào Tập, ghi dòng "Dự đoán:". Màn m1b không có ô đáp án: ghi tỉ lệ biểu quyết lên góc bảng, cuối tiết quay lại (màn m6dia).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> A (điểm buộc dây) — lẫn điểm đặt lực căng với điểm đặt trọng lực. D (điểm thấp nhất) — "gần đất nhất thì bị hút mạnh nhất". C — không tin trọng lực có thể đặt ở chỗ không có vật chất.</div>
+
+<h2>Ghi chú 1 · Trọng lực <small>phút 2–5 · tr.58 → Câu 1 (tr.59)</small></h2>
+<ul>
+  <li>Màn m2a: ghi hai hàng Khái niệm mới, Đặc điểm. Phân biệt lời: trọng lực là vectơ, trọng lượng là độ lớn của nó.</li>
+  <li>Màn m2f: vế phải ẩn, hỏi lớp rồi mới mở. Màn m2v: $2{,}5\cdot9{,}8=24{,}5$ N.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 1 chọn A (để nguyên 200 g); viết đơn vị trọng lượng là kg; nhầm $P=m/g$.</div>
+
+<h2>Ghi chú 2 · Trọng tâm, dây dọi <small>phút 5–10 · tr.59</small></h2>
+<ul>
+  <li>Màn m2c: dòng "G có thể nằm ngoài phần vật chất" chỉ nêu, để đĩa CD cuối giờ chứng minh.</li>
+  <li><span class="k">Thí nghiệm tấm bìa (m2d), làm thật khoảng 3 phút:</span> gọi 1 bạn lên cầm dây dọi. Treo ở A, đợi đứng yên, kẻ; trước khi treo ở B hỏi "đường mới sẽ cắt đường cũ ở đâu?". Treo ở C, ba đường gặp nhau; đặt điểm đó lên đầu bút chì, bìa thăng bằng. Hỏi "cần ít nhất mấy lần treo?" → 2, lần 3 để kiểm tra.</li>
+  <li>Màn m2r: ghi hai hàng Kết quả, Rút ra. Phần này trong Tập không có câu Kiểm tra nhanh.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ trọng tâm luôn ở "giữa" hình, kể cả hình không đối xứng; nghĩ trọng tâm phải nằm trên vật.</div>
+
+<h2>Ghi chú 3 · Trọng lượng và khối lượng <small>phút 10–15 · tr.59 → Câu 2, 6 (tr.60)</small></h2>
+<ul>
+  <li><span class="k">Clip lực kế (m3b):</span> ① biểu quyết 4 quả → C (1,95 N, không đúng 2,00 vì đọc kim); ② cả lớp tính $P/m$ rồi mới xem tiếp. Làm tròn tới 0,1: $1{,}45/0{,}150=9{,}67\to9{,}7$; $1{,}95/0{,}200=9{,}75\to9{,}8$. Bảng trong Tập in sẵn $m$ và $P$, chỉ điền hàng $P/m$.</li>
+  <li>Màn m3a: hỏi miệng từng ô rồi mới "Mở bảng".</li>
+  <li>Câu 6: sau khi mở, hỏi "nói nặng 50 kg thì sai ở đâu?" → kg là khối lượng; trọng lượng khoảng 490 N.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 2 chọn A hoặc B (cho khối lượng giảm). Câu 6 chọn A (chia khối lượng cho 6) hoặc B (giữ $g=9{,}8$).</div>
+
+<h2>Ghi chú 4 · Lực căng dây <small>phút 15–21 · tr.60 → Câu 3, 7, 8 (tr.61)</small></h2>
+<ul>
+  <li><span class="k">Hình đèn treo (m4b):</span> cả lớp vẽ nháp $\vec T$ lên đèn và lên móc trần (40 giây), gọi 1 bạn lên bảng, rồi mới mở: lên đèn hướng lên, gốc ở đèn; lên móc hướng xuống, gốc ở móc; cùng độ lớn.</li>
+  <li>Màn m4a, m4l: ghi ba hàng. Nhấn hàng Lưu ý: $T=P$ chỉ khi đứng yên hoặc thẳng đều; ví dụ m4v ngay sau đó cho $T=36$ N, $P=30$ N.</li>
+  <li>Câu 8 (con lắc): gốc ở chỗ dây buộc vào quả cầu, mũi chĩa về điểm treo.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> vẽ $\vec T$ lên móc trần hướng lên; Câu 3 chọn D (dây "đẩy"); Câu 7 chọn A ($T=P$); Câu 8 chọn A hoặc B (vẽ theo chiều từ điểm treo xuống).</div>
+
+<h2>Ghi chú 5 · Hệ vật nối dây qua ròng rọc <small>phút 21–27 · tr.61 → Câu 4, 5, 9 (tr.62)</small></h2>
+<ul>
+  <li>Phần mở rộng: lớp yếu thì chỉ ghi hàng Đặc điểm, làm Câu 4; Câu 5, 9 về nhà.</li>
+  <li>Màn m5w: tự viết hai phương trình 1 phút. $15=5a$ → $a=3\ \text{m/s}^2$; $T=10{,}5$ N; thử lại ở B: $15-10{,}5=4{,}5=1{,}5\cdot3$. Nếu lớp hỏi "chưa biết vật chạy chiều nào thì chọn chiều dương sao?": cứ chọn một chiều; giải ra $a\lt0$ thì chiều thật ngược lại.</li>
+  <li>Câu 9: $T=\dfrac{m_A}{m_A+0{,}5}\cdot5$, luôn nhỏ hơn 5 N.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> coi $T=P_B$; Câu 5 chọn B (chia $P_B$ cho riêng $m_A$); Câu 9 chọn C hoặc D.</div>
+
+<h2>Ghi chú 6 · Lực kế kéo dây vắt qua ròng rọc <small>phút 27–29 · tr.62</small></h2>
+<ul>
+  <li><span class="k">Clip ròng rọc (m4c):</span> dừng sau "thẳng đứng 1,0 N", biểu quyết kéo nằm ngang → B.</li>
+  <li>Màn m6r: ghi số chỉ ba hướng rồi hàng Rút ra. Phần này trong Tập không có câu Kiểm tra nhanh.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ kéo nằm ngang thì lực kế chỉ ít hơn vì "không phải nâng vật".</div>
+
+<h2>Khép bài và đề 1238 <small>phút 29–30 · đề 30–45</small></h2>
+<ul>
+  <li>Màn m6dia: nhắc "tấm bìa: G ngay dưới điểm treo" → mở: dây kéo dài đi qua tâm lỗ → B. Lớp lật về tr.58, ghi đáp án đúng cạnh dòng "Dự đoán:".</li>
+  <li>Chiếu mã QR, cả lớp làm đề 1238 trong 15 phút; điểm xem trên web. Sau đó đọc màn "Về nhà".</li>
+</ul>
+<div class="sai"><b>Đề 1238 so với phần học trên lớp:</b> câu 1, 2, 3, 11, 12 là Ghi chú 1–2; câu 4 (đĩa CD) là màn khép bài; câu 5 (con lắc) là Câu 8 của Tập; câu 6 (hệ vật) Ghi chú 5; câu 7, 13 là Câu 6 của Tập với số khác; câu 8 (dây dọi) Ghi chú 2; câu 9 (đèn treo) màn m4b; câu 14, 17 (lực kế) Ghi chú 3; câu 10, 15, 16, 18 ($T$ khi có gia tốc, thang máy) là Ví dụ của Ghi chú 4 và Câu 7; riêng trường hợp gia tốc hướng xuống chỉ có ở màn dự phòng m5e. <b>Câu 7, 8, 9, 17, 18 (Đúng/Sai) trong file đề xuất ra không có các ý a)–d) và đáp án</b>: kiểm trên web trước giờ xem đề có đủ ý không.</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu tính số, số liệu khác mọi câu đã chữa · lấy $g=10$ m/s² trừ khi đề cho khác</small></h2>
+<ol>
+<li>Một vật $3$ kg được đưa lên Mặt Trăng ($g=1{,}6$ m/s²). Khối lượng và trọng lượng của vật ở đó: A. $3$ kg; $4{,}8$ N · B. $0{,}5$ kg; $4{,}8$ N · C. $3$ kg; $29{,}4$ N · D. $0{,}49$ kg; $3$ N</li>
+<li>Treo vật $0{,}30$ kg vào lực kế, đứng yên lực kế chỉ $2{,}94$ N. Gia tốc rơi tự do tại đó: A. $0{,}10$ m/s² · B. $9{,}8$ m/s² · C. $0{,}88$ m/s² · D. $3{,}24$ m/s²</li>
+<li>Thang máy (kể cả người) $400$ kg đang đi lên chậm dần với gia tốc $0{,}5$ m/s². Lực căng cáp: A. $4000$ N · B. $4200$ N · C. $200$ N · D. $3800$ N</li>
+<li>Khối A $4$ kg trên bàn ngang nhẵn, nối dây nhẹ không dãn qua ròng rọc nhẹ với vật B $1$ kg treo. Gia tốc và lực căng: A. $2{,}5$ m/s²; $10$ N · B. $2$ m/s²; $10$ N · C. $2$ m/s²; $8$ N · D. $2$ m/s²; $2$ N</li>
+<li>Vật $2$ kg treo dưới dây, đang đi xuống nhanh dần với gia tốc $3$ m/s². Lực căng dây: A. $26$ N · B. $14$ N · C. $20$ N · D. $6$ N</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A</td><td>$m$ không đổi $=3$ kg; $P=3\cdot1{,}6=4{,}8$ N</td><td>B, D: cho khối lượng đổi · C: dùng $g=9{,}8$</td></tr>
+<tr><td>2</td><td>B</td><td>$g=P/m=2{,}94/0{,}30=9{,}8$ m/s²</td><td>A: $m/P$ · C: $Pm$ · D: $P+m$</td></tr>
+<tr><td>3</td><td>D</td><td>Đi lên chậm dần: $\vec a$ hướng xuống; $T=m(g-a)=400\cdot9{,}5=3800$ N</td><td>A: coi $T=P$ · B: thấy "đi lên" nên dùng $g+a$ · C: chỉ lấy $ma$</td></tr>
+<tr><td>4</td><td>C</td><td>$a=P_B/(m_A+m_B)=10/5=2$ m/s²; $T=m_Aa=8$ N</td><td>A: chia cho riêng $m_A$, $T=P_B$ · B: coi $T=P_B$ · D: lấy $m_Ba$</td></tr>
+<tr><td>5</td><td>B</td><td>$\vec a$ hướng xuống: $T=m(g-a)=2\cdot7=14$ N</td><td>A: dùng $g+a$ · C: coi $T=P$ · D: chỉ lấy $ma$</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: Câu 4 và Câu 9 để về nhà; Ghi chú 6 chỉ xem clip, ghi ở nhà. Không cắt giờ làm đề 1238.</li>
+  <li>Dư: bấm G, chiếu m2b (dây dọi hai phía Trái Đất), m3c (lần đo nào kém tin cậy), m5b–m5d2 (bài toán mẫu 2 kg và 0,5 kg), m5v và m5e (hướng gia tốc, so T với P), m6a (trả bài 2 câu).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình (P, T, G, A, B) có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu ở Câu 6, Câu 8, Câu 9.</li>
+  <li>Đề 1238: điểm trung bình lớp, câu sai nhiều nhất, số bạn chưa nộp kịp trong 15 phút.</li>
+  <li>Phần nào vượt mốc phút (đoán trước: Ghi chú 2 và Ghi chú 5); hàng nào chép không kịp.</li>
+</ul>
+</body>
+</html>

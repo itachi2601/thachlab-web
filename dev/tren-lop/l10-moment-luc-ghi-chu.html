@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moment lực · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Moment lực. Cân bằng của vật rắn (L10 Bài 21) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Bản 22/12 đã chạy lớp ảo; bản xếp lại theo khung Ghi chú 28/12/2026 chưa chạy lại.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX) và clip. Mở trước khi vào lớp để trình duyệt nhớ sẵn; không có mạng thì công thức hiện dạng ký hiệu đô-la thô.</li>
+  <li>Cuối tiết làm <b>đề 1242 "Kiểm tra lý thuyết — Bài 21"</b> (20 câu, 15 phút, mục id 129) trên điện thoại: màn "Kiểm tra lý thuyết" có mã QR và số đề để gõ tay ở trang Quét mã. Hỏi trước lớp có đủ điện thoại và mạng không; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này. Điểm xem trên web.</li>
+  <li><b>Chiếu tivi 50 inch:</b> 38 màn chính, thêm 2 màn dự phòng. Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối: màn nào không đọc được thì ghi lại để chỉnh.</li>
+  <li><b>Phím:</b> → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu; <b>G</b> hiện số phút, tên bước và các màn dự phòng ở cuối.</li>
+  <li><b>Hai clip</b> (màn "Thước có trục", "Đẩy hai đầu thước"), có giọng đọc: mở tiếng tivi. Clip tự dừng ở chỗ có câu hỏi, Enter phát tiếp, ↺ xem lại, lần dừng cuối Enter sang màn sau. Trước giờ bấm ▶ rồi ↺ ở từng clip để máy tải sẵn.</li>
+  <li><b>Dụng cụ:</b> cửa lớp (điểm dừng 3, làm thật); một thước 30 cm để đẩy hai đầu trên mặt bàn nhẵn (điểm dừng 6, làm trước clip nếu bàn đủ nhẵn). Có thước, quả nặng, lực kế thì làm thật thí nghiệm thước có trục; không có thì clip là đủ.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+  <li>Các câu chiếu — in thẳng trên trang Ghi chú trên lớp của Tập, số Câu theo Tập (khác số trong bài web cũ). Thứ tự chiếu: bảng ngay dưới. Học sinh khoanh ngay tại câu; mở đáp án thì tự sửa.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời, đúng thứ tự của Tập in</small></h2>
+<table>
+<thead><tr><th>Điểm dừng</th><th>Câu trong Tập</th><th>Phút</th><th>Đáp án</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Câu 3 (tr.116)</td><td>5–5,5</td><td><b>D</b></td></tr>
+<tr><td>3</td><td>Câu 1 (tr.116)</td><td>10–10,5</td><td><b>B</b></td></tr>
+<tr><td>3</td><td>Câu 2 (tr.117)</td><td>10,5–11</td><td><b>C</b></td></tr>
+<tr><td>3</td><td>Câu 6 (tr.117)</td><td>11–11,5</td><td><b>C</b></td></tr>
+<tr><td>3</td><td>Câu 7 (tr.117)</td><td>11,5–12</td><td><b>B</b></td></tr>
+<tr><td>4</td><td>Câu 4 (tr.118)</td><td>17,5–18</td><td><b>A</b></td></tr>
+<tr><td>5</td><td>Câu 5 (tr.119)</td><td>22,5–23</td><td><b>B</b></td></tr>
+<tr><td>5</td><td>Câu 9 (tr.119)</td><td>23–23,5</td><td><b>A</b></td></tr>
+<tr><td>6</td><td>Câu 8 (tr.120)</td><td>27,5–28</td><td><b>D</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Mỗi Câu đứng ngay sau phần Ghi chú mà nó hỏi. Hết giờ thì bỏ qua, về nhà làm nốt.</p>
+
+<h2>Đi theo Tập <small>Ghi chú và Kiểm tra nhanh: tr.115–120</small></h2>
+<table>
+<thead><tr><th>Điểm dừng</th><th>Phút</th><th>Chỗ ghi trong Tập</th><th>Câu</th></tr></thead>
+<tbody>
+<tr><td>1 · Dự đoán búa nhổ đinh</td><td>0–2</td><td>tr.115 · Dự đoán</td><td>–</td></tr>
+<tr><td>2 · Moment lực</td><td>2–5,5</td><td>tr.115 · Ghi chú 1 → tr.116 · Câu 3</td><td>3</td></tr>
+<tr><td>3 · Cánh tay đòn, đẩy cánh cửa</td><td>5,5–12</td><td>tr.116 · Ghi chú 2 → tr.116–117 · Câu 1, 2, 6, 7</td><td>1, 2, 6, 7</td></tr>
+<tr><td>4 · Quy tắc moment</td><td>12–18</td><td>tr.117 · Ghi chú 3 → tr.118 · Câu 4</td><td>4</td></tr>
+<tr><td>5 · Điều kiện cân bằng</td><td>18–23,5</td><td>tr.118 · Ghi chú 4 → tr.119 · Câu 5, 9</td><td>5, 9</td></tr>
+<tr><td>6 · Ngẫu lực</td><td>23,5–28</td><td>tr.119 · Ghi chú 5 → tr.120 · Câu 8</td><td>8</td></tr>
+<tr><td>7 · Trả bài, búa nhổ đinh, đề 1242</td><td>28–45, đề 30–45</td><td>tr.115, 118 · Ghi chú 1, 4 → tr.115 · Dự đoán</td><td>–</td></tr>
+</tbody>
+</table>
+<p class="nho">Tên phần, tên hàng trên màn "Ghi" chép y khung Ghi chú trong Tập; chữ gạch chân là chữ cho lớp chép. Hàng đã in sẵn (Cách làm của thí nghiệm, đề Ví dụ) chỉ đọc, không chép.</p>
+
+<h2>Điểm dừng 1 · Dự đoán búa nhổ đinh <small>phút 0–2 · tr.115 · Dự đoán</small></h2>
+<ul>
+  <li>Hỏi "Ở nhà ai từng nhổ đinh bằng búa? Cầm sát đầu búa hay cuối cán?" Đề đầy đủ (8 cm, 30 cm) in trong Tập và trên hình.</li>
+  <li>Lớp khoanh A–D, viết lí do một dòng. Màn này không có đáp án: ghi tỉ lệ lên góc bảng, cuối giờ quay lại.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A (lực lớn thì thắng): hỏi "Minh kéo gấp đôi, sao đinh không lên?"; chọn C: "hai người dùng cùng một cái búa".</div>
+
+<h2>Điểm dừng 2 · Moment lực <small>phút 2–5,5 · tr.115 · Ghi chú 1 → tr.116 · Câu 3</small></h2>
+<ul>
+  <li>Màn "Hình" (nghe, chưa ghi): chỉ trục $O$, giá của lực (nét đứt xám), đoạn vuông góc $d$.</li>
+  <li>Ghi Khái niệm mới, Công thức. Ví dụ in sẵn đề: Minh $24$, anh Tuấn $45$ N·m. Số này đã gợi ra đáp án Dự đoán; không chữa Dự đoán lúc này, để lớp tự nối ở cuối tiết.</li>
+  <li>Câu 3: moment cho theo N·m thì đổi $d$ ra mét.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 3 chọn A (nhân), B (để nguyên cm).</div>
+
+<h2>Điểm dừng 3 · Cánh tay đòn, đẩy cánh cửa <small>phút 5,5–12 · tr.116 · Ghi chú 2 → tr.116–117 · Câu 1, 2, 6, 7</small></h2>
+<ul>
+  <li>Màn "Lực xiên": "Cánh tay đòn là đoạn nào trên hình?" Lớp chỉ ra $OH$. Mở tam giác, rồi lượt 1, lượt 2. Ghi Khái niệm mới.</li>
+  <li>Cửa lớp, làm thật: một em đẩy bằng một ngón tay ở ① mép ngoài, ② giữa, ③ sát bản lề; cả lớp đoán trước mỗi lần. Lần ④ đẩy ở mép ngoài, hướng thẳng vào bản lề: cửa không quay.</li>
+  <li>Lần ① và ④ đẩy cùng chỗ mà ④ không quay, nên $d$ tính tới giá của lực, không tới chỗ đẩy. Ghi Kết quả, Rút ra.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 2 chọn B (dùng cos), A (lấy $OA$); Câu 6 chọn A (lấy $r$ làm $d$); Câu 7 chọn D (xa bản lề nhất thì lớn nhất).</div>
+
+<h2>Điểm dừng 4 · Quy tắc moment <small>phút 12–18 · tr.117 · Ghi chú 3 → tr.118 · Câu 4</small></h2>
+<ul>
+  <li>Clip: móc ở 5 cm kéo hết thang 5 N mà thước vẫn nghiêng. Điểm dừng 1: biểu quyết "móc ở 20 cm, lực kế chỉ khoảng…" (C). Số chỉ khớp hàng $F_2$ in trong Tập.</li>
+  <li>Màn "Kết quả": bốn dãy, mỗi dãy tính một tích $F_2d_2$, rồi mở. Hàng 10 cm lệch nhiều nhất vì đọc lệch vị trí móc 0,5 cm đã là 5 % của 10 cm.</li>
+  <li>Màn "Hai chiều quay": chỉ từng mũi tên cong trước khi ghi "thuận", "ngược". Ghi Rút ra, Công thức. Ví dụ: tự làm 30 giây ($3{,}0$ N).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> clip chọn A (xa hơn thì cần lực lớn hơn); Câu 4 chọn B (ngược tỉ lệ), C (ngồi đối xứng).</div>
+
+<h2>Điểm dừng 5 · Điều kiện cân bằng <small>phút 18–23,5 · tr.118 · Ghi chú 4 → tr.119 · Câu 5, 9</small></h2>
+<ul>
+  <li>Ghi hai điều kiện, rồi Lưu ý. "Trục" ở đây là điểm tự chọn, không cần là trục quay thật.</li>
+  <li>Ví dụ thanh gỗ, màn đọc đề: lớp nêu từng dòng, mở để so. Màn giải: lớp tự làm trước 1 phút rồi mở: trục qua $O$, $P_1=20$ N, $N=60$ N, kiểm tra quanh $A$ ($24=24$ N·m).</li>
+  <li>Câu 9: $OB=0{,}8$ m gấp đôi $OA$, nên ở $A$ phải treo thêm gấp đôi.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> lấy $AG=0{,}6$ m làm cánh tay đòn của $P$ thay vì $OG=0{,}2$ m; quên trọng lượng thanh khi tính $N$.</div>
+
+<h2>Điểm dừng 6 · Ngẫu lực <small>phút 23,5–28 · tr.119 · Ghi chú 5 → tr.120 · Câu 8</small></h2>
+<ul>
+  <li>Clip: dừng 1 biểu quyết "thước sẽ…" (C: quay quanh điểm giữa thước, không phải giữa hai ngón tay). Dừng cuối: vạch 15 cm đứng yên.</li>
+  <li>Màn "Hình" vô lăng: "Tổng hai lực bằng bao nhiêu? Vậy vô lăng có cân bằng không?" Ghi Khái niệm mới, Nhận xét, Công thức. Ví dụ cờ lê: $10$ N·m.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 8 chọn B (tổng lực bằng 0 là đứng yên), C (lấy nửa $d$).</div>
+
+<h2>Điểm dừng 7 · Trả bài, búa nhổ đinh, đề 1242 <small>phút 28–45 · tr.115, 118 · Ghi chú 1, 4 → tr.115 · Dự đoán</small></h2>
+<ul>
+  <li>Trả bài: che Tập, nói với bạn bên cạnh trước, rồi mới mở.</li>
+  <li>"Quay lại búa nhổ đinh": lớp nhắc hai moment đã tính ở Ví dụ phần 1, mở đáp án B, mở vì sao A, C, D sai. Ghi đúng/sai cạnh dòng Dự đoán.</li>
+  <li>Chiếu mã QR, làm đề 1242 trong 15 phút. Trước khi hết giờ ghi mã Đề BTVN và hạn nộp lên bảng, chiếu màn "Về nhà".</li>
+</ul>
+<div class="sai"><b>Đề 1242:</b> chưa đối chiếu từng câu với phần học trên lớp.</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu, số liệu khác mọi câu đã chữa</small></h2>
+<ol>
+<li>Vặn bu-lông bằng cờ lê: lực $50$ N vuông góc cán, đặt cách tâm bu-lông $0{,}20$ m. Moment của lực: A. $10\ \text{N}\cdot\text{m}$ · B. $250\ \text{N}\cdot\text{m}$ · C. $1000\ \text{N}\cdot\text{m}$ · D. $0{,}004\ \text{N}\cdot\text{m}$</li>
+<li>Lực $60$ N đặt ở mép cửa cách bản lề $0{,}50$ m, hợp với mặt cửa góc $30^\circ$. Moment của lực đối với bản lề: A. $30\ \text{N}\cdot\text{m}$ · B. $15\ \text{N}\cdot\text{m}$ · C. $26\ \text{N}\cdot\text{m}$ · D. $120\ \text{N}\cdot\text{m}$</li>
+<li>Bập bênh có trục ở giữa, bỏ qua khối lượng ván. An $40$ kg ngồi cách trục $1{,}2$ m. Bình $60$ kg phải ngồi bên kia cách trục: A. $0{,}8$ m · B. $1{,}8$ m · C. $1{,}2$ m · D. $0{,}67$ m</li>
+<li>Hai tay tác dụng ngẫu lực lên tay lái, mỗi lực $15$ N, hai giá cách nhau $0{,}40$ m. Kết luận đúng: A. Hợp lực $30$ N, moment $6\ \text{N}\cdot\text{m}$ · B. Hợp lực bằng 0, moment $3\ \text{N}\cdot\text{m}$ · C. Hợp lực bằng 0, moment $6\ \text{N}\cdot\text{m}$ · D. Hợp lực bằng 0 nên tay lái đứng yên</li>
+<li>Thanh đồng chất $AB$ dài $1{,}0$ m, trọng lượng $30$ N, kê trên giá đỡ tại $O$ cách $A$ $0{,}3$ m. Treo vật ở $A$ thì thanh nằm ngang cân bằng. Trọng lượng vật: A. $20$ N · B. $50$ N · C. $30$ N · D. $45$ N</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A</td><td>$M=Fd=50\cdot0{,}20=10\ \text{N}\cdot\text{m}$</td><td>B: chia $F/d$ · C: để nguyên $20$ cm · D: chia ngược $d/F$</td></tr>
+<tr><td>2</td><td>B</td><td>$d=0{,}50\sin30^\circ=0{,}25$ m; $M=60\cdot0{,}25=15\ \text{N}\cdot\text{m}$</td><td>A: lấy $0{,}50$ m làm $d$ · C: dùng $\cos30^\circ$ · D: chia $F/d$</td></tr>
+<tr><td>3</td><td>A</td><td>$40g\cdot1{,}2=60g\cdot x$ ⇒ $x=0{,}8$ m</td><td>B: ngược tỉ lệ · C: ngồi đối xứng · D: lấy $40/60$, quên nhân $1{,}2$</td></tr>
+<tr><td>4</td><td>C</td><td>Tổng hai lực ngược chiều bằng 0; $M=Fd=15\cdot0{,}40=6\ \text{N}\cdot\text{m}$</td><td>A: cộng như cùng chiều · B: lấy nửa $d$ · D: quên điều kiện moment</td></tr>
+<tr><td>5</td><td>A</td><td>$OG=0{,}5-0{,}3=0{,}2$ m; $P_1\cdot0{,}3=30\cdot0{,}2$ ⇒ $P_1=20$ N</td><td>B: lấy $AG=0{,}5$ m làm cánh tay đòn của $P$ · C: cho bằng trọng lượng thanh · D: ngược tỉ lệ ($30\cdot0{,}3/0{,}2$)</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: Câu 1, 2 giơ tay nhanh; Câu 9 về nhà; màn "Kết quả" thước chỉ mở tích, không chia dãy. Không cắt giờ làm đề.</li>
+  <li>Dư (phím G, cuối bản chiếu): "Nhắc: khoảng cách, sin, cos", "Tấm ván bắc qua mương" ($100$ N mỗi bên).</li>
+</ul>
+
+<h2>Sau buổi dạy: ghi lại</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình búa, hình thước, hình vô lăng có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu ở câu dự đoán búa, câu clip thước, Câu 7, Câu 8.</li>
+  <li>Thí nghiệm cửa lớp mất bao lâu; lớp có thấy rõ lần ④ cửa không quay không.</li>
+  <li>Đề 1242: điểm trung bình, câu sai nhiều nhất, số em chưa nộp kịp.</li>
+  <li>Điểm dừng nào vượt mốc phút (dự đoán: 3 và 5).</li>
+</ul>
+</body>
+</html>

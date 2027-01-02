@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Năng lượng liên kết · trên lớp</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js"></script>
+<style>/* Bản chiếu cho TIVI 50 inch: một cột, mỗi màn một ý, cỡ chữ tính theo chiều cao màn (vh)
+   nên lên 1080p hay 4K chữ vẫn chiếm cùng tỉ lệ. Chữ thường = 5,2% chiều cao màn (~3,2 cm trên tivi 50"). */
+/* Màu = token nền sáng của web (app/globals.css, docs/MAU-NEN-SANG.md): ink/muted/primary/ok/warn/danger.
+   Lệch có chủ ý: nền trắng (web #f5f7fa) và đường kẻ đậm hơn (web rgba .10) để rõ trên tivi xa 6–8 m. */
+:root{
+  --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:rgba(15,23,42,.2);
+  --accent:#1d4ed8; --ok:#047857; --ok-bg:#ecfdf5; --no:#b91c1c; --warn-bg:#fffbeb; --warn:#b45309;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}  /* iPad/iPhone không tự phóng chữ */
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:min(5.2vh,2.95vw);line-height:1.32}
+.man{height:100vh;scroll-snap-align:start;padding:2.5vh 4vw 2vh;display:flex;flex-direction:column;gap:1.6vh;border-bottom:4px solid var(--line);overflow:hidden}
+.top{display:flex;align-items:center;gap:.8em;font-size:.62em;color:var(--muted);font-weight:700}
+.top .so{color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+.top .tap{margin-left:auto}
+.tap{display:inline-block;font-weight:800;color:var(--warn);background:var(--warn-bg);border:3px solid #e8b04a;border-radius:999px;padding:.05em .7em;white-space:nowrap;font-size:1.15em}
+h1,h2{margin:0;line-height:1.15}
+h1{font-size:2.4em} h2{font-size:1.3em}
+p{margin:0}
+ul{margin:0;padding-left:1.1em} li{margin:.12em 0}
+/* ul.cap = ý mẹ (đậm) + ý con thụt vào, đầu dòng ◦ (không dùng gạch "–": dễ nhầm dấu âm trước kí hiệu/số, thầy chốt 19/12/2026): mỗi ý một dòng, phân cấp (thầy chốt 18/12/2026) */
+/* ul.sai = giải thích phương án sai, mỗi phương án một dòng (thầy chốt 18/12/2026) */
+ul.sai{list-style:none;padding-left:0} ul.sai li{margin:.05em 0}
+ul.cap>li{font-weight:700} ul.cap ul{font-weight:400;list-style:"◦  ";padding-left:1.3em}
+.giua{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6vh}
+.hoi{font-weight:800}
+/* Đề bài: lời chữ thường, chỉ thông số (.ts, de_bai.py gắn lúc build) và nhãn "Câu n." đậm (thầy chiếu thử tivi, 23/12/2026) */
+.hoi.de-c{font-weight:400} .hoi.de-c b,.ts{font-weight:800} .ts{white-space:nowrap} .ts .katex{font-weight:700}
+.ts .katex .mathnormal{font-weight:700}
+ol.opt{list-style:none;margin:0;padding:0;display:grid;gap:.7vh}
+ol.opt li{border:4px solid var(--line);border-radius:14px;padding:.12em .55em}
+ol.opt li b{display:inline-block;min-width:1.5em}
+ol.opt.hang{grid-template-columns:repeat(4,1fr);text-align:center}
+ol.opt.hang li b{min-width:0;margin-right:.3em}
+.lo .dung{border-color:var(--ok);background:var(--ok-bg)}
+button.mo,a.mo,button.vn{align-self:flex-start;display:inline-block;text-decoration:none;font:inherit;font-size:.68em;font-weight:800;color:#fff;background:var(--accent);
+  border:0;border-radius:999px;padding:.35em 1.1em;cursor:pointer;min-height:44px}
+button.mo[aria-expanded="true"]{background:#94a3b8}
+button.vn.phu{background:#64748b}
+.nut{display:flex;gap:.6em;flex-wrap:wrap}
+.an[hidden]{display:none}
+.an{border-left:10px solid var(--ok);background:var(--ok-bg);border-radius:0 14px 14px 0;padding:.25em .7em}
+.an.nhap{border-color:var(--warn);background:var(--warn-bg)}
+.nho{font-size:.7em;color:var(--muted)}
+.fig{display:flex;justify-content:center;min-height:0}
+.fig svg{height:100%;width:auto;max-width:100%;color:var(--ink)}
+/* chữ gạch chân xanh = đúng chữ của ô trống trong Tập (mục 19 góp ý) */
+.o{color:var(--accent);text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.14em}
+.hai{flex:1;min-height:0;display:flex;gap:3vw;align-items:center}
+.hai>.fig{flex:none;width:44%;height:100%;align-items:center}
+.hai>.ben{gap:1.6vh}
+ol.opt.hai-cot{grid-template-columns:1fr 1fr}
+.gian{flex:1;min-height:0} .gian svg{height:100%}
+.f4 svg{height:100%}
+/* Khung "phải nhớ" giống trang bài trên web (app/globals.css .tl-fx/.tl-keep, thầy chốt 21/10/2026): viền màu mực,
+   nền surface-2, huy hiệu tròn 📌 ở góc phải trên. Nét viền 4px thay 2px của web để rõ trên tivi.
+   .fx = công thức (tuỳ chọn .ten tên công thức, ul.dn bảng "trong đó" như .tl-fx-def) · .chot = Chốt mục (.nhan + 🎯 .chot-h)
+   .bay = bẫy ⚠️ (.tl-trap, màu warn) · .kw = dòng 🔑 từ khoá in đậm ngay dưới tiêu đề mục, chép đúng chữ của web. */
+.fx,.chot,.bay{position:relative;border:4px solid var(--ink);border-radius:16px;background:#eef1f6;padding:.12em .6em .1em;margin-top:.32em}
+.fx{padding-left:1em;padding-right:1em}  /* chừa chỗ huy hiệu 📌, công thức vẫn giữa khung */
+.fx::before,.chot::before,.bay::before{content:"📌";position:absolute;top:-.5em;right:.5em;width:1.24em;height:1.24em;display:grid;place-items:center;
+  border-radius:50%;background:#fff;border:4px solid var(--ink);font-size:.82em;line-height:1;transform:rotate(8deg)}
+.bay{border-color:var(--warn);background:#fff8ec} .bay::before{content:"⚠️";border-color:var(--warn)}
+.fx{font-size:1.45em;text-align:center}
+.fx .ten,.chot .nhan,.bay .nhan{font-size:.62em;font-weight:800;text-align:left;padding-right:2em}
+.fx ul.dn{list-style:none;font-size:.62em;margin:.3em 0 0;padding:.3em 0 0;border-top:3px dashed var(--line);display:grid;grid-template-columns:max-content 1fr;gap:.15em .5em;text-align:left}
+.fx ul.dn>li{display:contents} .fx ul.dn .ky{text-align:right;white-space:nowrap} .fx ul.dn .ky::after{content:" :"}
+.chot .chot-h{font-weight:700;margin:.15em 0 .3em}
+.kw{font-weight:800}
+/* Hình lấy từ trang bài (<!--HINHn-->, build.py): ảnh <img> cũng vừa khung như SVG; .hso = "Hình n" đúng số trên web */
+.fig img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.fig .h3d{height:100%;max-width:100%} .fig .h3d>img{height:100%!important;object-fit:contain}  /* ảnh 3D + lớp vectơ: cùng thu vừa khung nên không lệch nhau */
+.fig{position:relative} .hso{position:absolute;left:0;bottom:0;font-size:.55em;color:var(--muted);font-weight:700}
+table{border-collapse:collapse;width:100%}
+th,td{border:3px solid var(--line);padding:.12em .4em;text-align:left;vertical-align:middle}
+th{background:#eef2f7;font-size:.8em}
+td.trong{min-width:4.5em;font-weight:800;color:var(--accent);text-align:center;outline:none}
+td.trong:focus{background:#eef4ff}
+td.ns{color:var(--ok);font-weight:400;text-align:center}
+/* màn clip: video dọc 9:16 bên trái cao hết màn, cột phải chữ to (câu hỏi ở điểm dừng) — N8, V2, V12 */
+.vg{flex:1;min-height:0;display:flex;gap:3vw}
+.vg video{height:100%;aspect-ratio:9/16;flex:none;background:#000;border-radius:12px;cursor:pointer}
+.vg.ngang{gap:2.5vw}
+.vg.ngang video{height:auto;width:min(60vw,calc(78vh*16/9));aspect-ratio:16/9;align-self:center}
+/* clip gần vuông 1000×972: phụ đề một dòng NGAY DƯỚI hình, tối đa nửa màn để cột câu hỏi không bị ép (N8) */
+.vg.vuong{gap:2.5vw}
+.vk{flex:none;width:min(48vw,calc(70vh*1000/972));align-self:center;display:flex;flex-direction:column;gap:.8vh}
+.vk video{height:auto;width:100%;aspect-ratio:1000/972}
+.pd{margin:0;min-height:1.35em;font-size:.68em;line-height:1.35;font-weight:600;text-align:center}
+.ben{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.buoc{display:none;flex-direction:column;gap:2vh} .buoc.hien{display:flex}
+.nhin{font-weight:800;border-left:10px solid var(--accent);padding-left:.5em}
+.so-lon{font-size:1.45em;font-weight:800;color:var(--accent)}
+.bang td,.bang th{text-align:center}
+/* bảng bốn ý Đúng/Sai: câu dài → canh trái, chữ gần cỡ thân màn (N8, C2) */
+.bang.ds .katex{white-space:nowrap} .bang.ds td{text-align:left;font-size:.94em;padding:.12em .4em} .bang.ds td:first-child{font-weight:800;width:2em}
+.vnut{display:flex;align-items:center;gap:.6em}
+.moc{display:flex;gap:.35em;margin-left:.4em} .moc i{width:.5em;height:.5em;border-radius:50%;border:3px solid var(--accent)} .moc i.qua{background:var(--accent)}
+.qr svg{display:block;height:62vh;width:auto;margin:0 auto}
+.made{font-size:1.5em;text-align:center}
+.made b{color:var(--accent)}
+/* N1, N4: dòng giáo viên + màn dự phòng ẩn trên tivi, phím G bật (khung.js gắn .gv-chi) */
+.top .gv-chi,.man.du-phong{display:none}
+body.gv .top .gv-chi{display:inline} body.gv .man.du-phong{display:flex}
+.dk{display:none} body.gv .dk{display:block}  /* dòng gợi ý phím đè chữ đáy màn → chỉ hiện ở chế độ G */
+.man.du-phong .top .so::before{content:"Dự phòng · "}
+.dk{position:fixed;right:12px;bottom:10px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+@media (max-width:760px){
+  html{scroll-snap-type:none}
+  body{font-size:18px}
+  .man{height:auto;min-height:0;padding:18px 16px 22px;overflow:visible}
+  .fig,.gian{height:auto!important;flex:none} .hai{flex-direction:column} .hai>.fig{width:100%;height:auto} .fig svg{width:100%;height:auto}
+  .vg{flex-direction:column} .vg video{height:70vh;align-self:center} .vg.ngang video{height:auto;width:100%} .vk{width:100%} .vk video{height:auto}
+  ol.opt.hang{grid-template-columns:1fr 1fr}
+  .qr svg{height:auto;width:100%;max-width:320px}
+  .top{flex-wrap:wrap}
+  .dk{display:none}
+}
+@media print{html{scroll-snap-type:none}.man{height:auto;page-break-after:always}button.mo,a.mo,.dk,video,.vnut{display:none}.buoc{display:flex}.an[hidden]{display:block}.top .gv-chi{display:inline}.man.du-phong{display:flex}}
+
+/* riêng bài (chuyen-khung.py tách từ CSS cũ) */
+.f1{height:62vh}
+.f2{height:62vh}
+.f3,.f4,.f5{height:100%}
+.f1 svg text{font-size:16px}
+.f2 svg text{font-size:17px}
+.f3 svg text{font-size:21px}
+.f1 svg,.f2 svg,.f3 svg{overflow:visible}
+.f1 svg>text:first-of-type,.f2 svg>text:first-of-type,.f3 svg>text:first-of-type{display:none}
+.fig svg text[fill="#f87171"]{fill:#b91c1c}
+.fig svg text[fill="#38bdf8"]{fill:#0369a1}
+.fig svg text[fill="#34d399"]{fill:#047857}
+.fig svg text[fill="#fb923c"]{fill:#c2410c}
+/* hàng ghi: tên hàng bên trái y như khung Ghi chú trong Tập */
+.gh{display:grid;grid-template-columns:6.2em 1fr;gap:.7em .7em;margin:0;align-items:baseline}
+.gh dt{font-size:.8em;font-weight:800;color:var(--accent)} .gh dd{margin:0;line-height:1.45}
+.gh .fx{margin-top:0;line-height:1.5;font-size:1.15em} .gh .fx .katex{white-space:nowrap} .fx{padding-bottom:.35em} .kq td,.kq th{padding:.2em .4em} .kq th{font-size:.8em}
+@media (max-width:760px){.gh{grid-template-columns:1fr;gap:.2em}.gh dd{margin-bottom:.6em;min-width:0}.gh .fx{font-size:1em;overflow-x:auto}.kq{display:block;overflow-x:auto}}
+@media (max-width:760px){.f1,.f2,.f3,.f4,.f5,.gian{height:auto;flex:none}}
+</style>
+</head>
+<body>
+
+<!-- Tập bản khung ghi 27–28/12/2026: năm phần Ghi chú tr.14–21, tên phần và tên hàng chép y Tập; Câu đi ngay sau phần của nó.
+     Trang sau tr.18 gọi bằng TÊN (Đề BTVN, Bài tập mẫu): đúng cho cả quyển có và không có phần tóm tắt. -->
+
+<section class="man" id="m0">
+  <div class="top"><span class="so">Vật lí 12 · Bài 22 (mục II)</span><span>5 phần ghi chú · 15 phút cuối làm đề</span><span class="tap">Tập · tr.14</span></div>
+  <div class="giua">
+    <h1>Năng lượng liên kết hạt nhân</h1>
+    <p class="nho">Hôm nay trả lời được:</p>
+    <ul>
+      <li>Prôtôn đẩy nhau, sao hạt nhân không bung?</li>
+      <li>Hạt nhân nặng hay nhẹ hơn các hạt rời?</li>
+      <li>Hạt nhân nào bền nhất, vì sao?</li>
+    </ul>
+    <p class="nho">Đoán trước, giơ tay theo chữ cái phương án, rồi mới mở đáp án.</p>
+  </div>
+  <p class="nho">Phím → ← sang màn · Enter mở ô kế tiếp · câu "Câu 2…8" ghi vào Tập các câu Kiểm tra nhanh</p>
+</section>
+
+<section class="man" id="m1">
+  <div class="top"><span class="so">1/7 · Dự đoán</span><span>phút 0–2</span><span class="tap">tr.14 · Dự đoán</span></div>
+  <div class="giua">
+    <p class="hoi">Hạt nhân heli-4 gồm 2 prôtôn và 2 nơtron. Đo thật chính xác thì khối lượng hạt nhân so với tổng khối lượng 2 prôtôn và 2 nơtron để riêng là:</p>
+    <p class="nho">nuclôn = prôtôn và nơtron (các hạt trong hạt nhân)</p>
+    <ol class="opt">
+          <li><b>A.</b> Lớn hơn một chút</li>
+          <li><b>B.</b> Bằng đúng nhau</li>
+          <li><b>C.</b> Nhỏ hơn một chút</li>
+        </ol>
+    <p class="nho">Khoanh A, B hoặc C, viết một dòng ở "Dự đoán, vì sao:". Đáp án: cuối tiết (màn "Quay lại hạt nhân heli").</p>
+  </div>
+</section>
+
+<!-- ===== Ghi chú 1 ===== -->
+
+<section class="man" id="m2a">
+  <div class="top"><span class="so">2/7 · Thí nghiệm dựng lại</span><span>phút 2–5 · 3 điểm dừng</span><span class="tap">tr.14 · Ghi chú 1</span></div>
+  <div class="vg vuong" data-bat="10.45" data-het="51.2">
+    <div class="vk"><video data-phude="[[0.4, 4.44, &quot;Hai nam châm vòng.&quot;], [4.44, 10.02, &quot;Ép lại rồi buông tay.&quot;], [10.42, 12.82, &quot;Số liệu minh hoạ.&quot;], [16.82, 19.22, &quot;Luồn đai, siết lại.&quot;], [23.52, 28.52, &quot;Hai proton đẩy nhau.&quot;], [30.8, 34.0, &quot;Chỉ vẽ các cặp sát nhau.&quot;], [41.71, 44.91, &quot;Đai bó từ bên ngoài.&quot;], [52.01, 62.16, &quot;Đang có đai, đứng yên.&quot;]]" src="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l12-nllk-01-20261223-2.mp4" poster="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l12-nllk-01-20261223-2.webp" preload="metadata" playsinline title="Hai nam châm vòng trên một que"></video><p class="pd"></p></div>
+    <div class="ben">
+      <div class="buoc" data-t="-1"><p class="nhin">Hai nam châm vòng luồn trên que thẳng đứng, hai mặt N đối nhau. Buông tay, vòng trên sẽ…</p>
+        <ol class="opt hai-cot"><li><b>A.</b> Dính vào vòng dưới</li><li><b>B.</b> Bật lên, lơ lửng</li><li><b>C.</b> Bay khỏi que</li><li><b>D.</b> Trượt xuống sát</li></ol>
+        <p class="nho">Giơ tay trước, rồi mới phát. Clip bỏ qua phần mở đầu.</p></div>
+      <div class="buoc" data-t="10.45"><p class="hoi">Buông tay: nhìn khoảng cách $d$.</p></div>
+      <div class="buoc" data-t="16.3" data-dung><p class="so-lon">Lơ lửng, $d=18$ mm → B</p><p class="hoi">Muốn hai vòng đứng yên sát nhau hơn, cần thêm gì?</p></div>
+      <div class="buoc" data-t="16.4"><p class="hoi">Siết đai quanh hai vòng.</p></div>
+      <div class="buoc" data-t="22.7" data-dung><p class="so-lon">Có đai: đứng yên, $d=5$ mm</p><p class="hoi">Trong hạt nhân heli, cái gì đóng vai chiếc đai?</p></div>
+      <div class="buoc" data-t="22.8"><p class="hoi">Trong hạt nhân: giống và khác chiếc đai.</p></div>
+      <div class="buoc" data-t="51.2"><p class="hoi">Đẩy nhau mà đứng yên: cần <b>lực giữ</b>.</p><p class="hoi">Hạt nhân: <b>lực hạt nhân</b> hút các nuclôn.</p><p class="nho">Đai bó ngoài khác lực hạt nhân. Lực điện giữa prôtôn chỉ đẩy.</p></div>
+    </div>
+  </div>
+  <div class="vnut"><button class="vn" data-v="tiep">▶ Phát</button><button class="vn phu" data-v="lai">↺ Xem lại đoạn</button><span class="moc"></span></div>
+</section>
+
+<section class="man" id="m2b">
+  <div class="top"><span class="so">2/7 · Ghi</span><span>phút 5–7</span><span class="tap">tr.14 · Ghi chú 1</span></div>
+  <h2>1. Lực hạt nhân</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Khái niệm mới</dt><dd><b>Lực hạt nhân</b>: lực <b class="o">hút</b> giữa các <b class="o">nuclôn</b>, giữ chúng trong hạt nhân.</dd>
+    <dt>Đặc điểm</dt><dd>Không phải lực <b class="o">tĩnh điện</b>, lực <b class="o">hấp dẫn</b>.<br><b class="o">Không</b> phụ thuộc điện tích.<br>Rất <b class="o">mạnh</b>, tầm cỡ <b class="o">10<sup>−15</sup></b> m.</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m2c">
+  <div class="top"><span class="so">2/7 · Câu 2</span><span>phút 7–8 · 30 giây</span><span class="tap">tr.14 · Câu 2</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 2.</b> Điều nào đúng về lực hạt nhân?</p>
+    <ol class="opt lo">
+          <li><b>A.</b> Lực hút tĩnh điện giữa prôtôn và êlectron.</li>
+          <li><b>B.</b> Lực đẩy giữa các nuclôn, chống lại lực hút tĩnh điện.</li>
+          <li data-dung><b>C.</b> Lực hút giữa các nuclôn, tầm tác dụng cỡ $10^{-15}\ \mathrm{m}$.</li>
+          <li><b>D.</b> Chỉ tác dụng giữa hai prôtôn, không tác dụng với nơtron.</li>
+        </ol>
+    <button class="mo" data-mo="a2">Mở đáp án</button>
+    <div class="an" id="a2" hidden><p><b>C.</b> Hút mọi cặp nuclôn, kể cả nơtron (D sai) · không phải lực tĩnh điện (A) · không phải lực đẩy (B).</p></div>
+  </div>
+</section>
+
+<!-- ===== Ghi chú 2 ===== -->
+
+<section class="man" id="m3a">
+  <div class="top"><span class="so">3/7 · Cách làm</span><span>phút 8–9 · in sẵn, không ghi</span><span class="tap">tr.15 · Ghi chú 2</span></div>
+  <h2>2. Đo khối lượng hạt nhân bằng phổ kế</h2>
+  <div class="hai">
+    <div class="fig f4" style="width:56%"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="14 -10 372 282" role="img" aria-label="Phổ kế khối lượng: hai ion dương cùng điện tích, cùng hiệu điện thế U, vào từ trường đều B hướng ra; hạt nặng đi nửa vòng tròn bán kính r2 lớn hơn bán kính r1 của hạt nhẹ"><rect x="56" y="-4" width="300" height="170" fill="none" stroke="#1c2540" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="72" cy="14" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="72" cy="14" r="1.8" fill="#1c2540"/><circle cx="72" cy="60" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="72" cy="60" r="1.8" fill="#1c2540"/><circle cx="72" cy="106" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="72" cy="106" r="1.8" fill="#1c2540"/><circle cx="72" cy="150" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="72" cy="150" r="1.8" fill="#1c2540"/><circle cx="122" cy="14" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="122" cy="14" r="1.8" fill="#1c2540"/><circle cx="122" cy="58" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="122" cy="58" r="1.8" fill="#1c2540"/><circle cx="290" cy="14" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="290" cy="14" r="1.8" fill="#1c2540"/><circle cx="340" cy="14" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="340" cy="14" r="1.8" fill="#1c2540"/><circle cx="300" cy="58" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="300" cy="58" r="1.8" fill="#1c2540"/><circle cx="340" cy="58" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="340" cy="58" r="1.8" fill="#1c2540"/><circle cx="340" cy="106" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="340" cy="106" r="1.8" fill="#1c2540"/><circle cx="340" cy="150" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="340" cy="150" r="1.8" fill="#1c2540"/><circle cx="124" cy="146" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="124" cy="146" r="1.8" fill="#1c2540"/><circle cx="264" cy="150" r="5.5" fill="none" stroke="#1c2540" stroke-width="1.3"/><circle cx="264" cy="150" r="1.8" fill="#1c2540"/><text x="364" y="14" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">B</tspan></text><path d="M90,166 A76 76 0 0 1 242,166" fill="none" stroke="#1c2540" stroke-width="2" /><path d="M90,166 A118 118 0 0 1 326,166" fill="none" stroke="#1c2540" stroke-width="2.16" /><circle cx="166" cy="166" r="3" fill="#1c2540"/><path d="M166,166 L228.2,122.4" fill="none" stroke="#1c2540" stroke-width="1.5" stroke-dasharray="6 4"/><text x="170" y="138" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">r</tspan><tspan font-size="15.68" dy="5">1</tspan></text><circle cx="208" cy="166" r="3" fill="#1c2540"/><path d="M208,166 L304.6,98.3" fill="none" stroke="#1c2540" stroke-width="1.5" stroke-dasharray="6 4"/><text x="276" y="138" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">r</tspan><tspan font-size="15.68" dy="5">2</tspan></text><circle cx="166" cy="90" r="7.5" fill="#1c2540"/><text x="166" y="94.125" fill="#fff" font-size="15.12" text-anchor="middle">+</text><path d="M175,90 L214,90 M205.3,85.0 L214,90 L205.3,95.0" fill="none" stroke="#1c2540" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="10"/><circle cx="208" cy="48" r="12" fill="#1c2540"/><text x="208" y="54.6" fill="#fff" font-size="24.19" text-anchor="middle">+</text><path d="M221,48 L252,48 M242.5,42.5 L252,48 L242.5,53.5" fill="none" stroke="#1c2540" stroke-width="1.8" stroke-linejoin="miter" stroke-miterlimit="10"/><text x="208" y="26" fill="#1c2540" font-size="21.28" text-anchor="middle">hạt nặng</text><text x="162" y="118" fill="#1c2540" font-size="21.28" text-anchor="middle">hạt nhẹ</text><path d="M90,240 L90,178 M84.0,188.4 L90,178 L96.0,188.4" fill="none" stroke="#1c2540" stroke-width="1.8" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M56,170 H83 M97,170 H356" fill="none" stroke="#1c2540" stroke-width="5" /><path d="M56,222 H83 M97,222 H140" fill="none" stroke="#1c2540" stroke-width="5" /><rect x="226" y="173" width="116" height="12" fill="#c9cedb" stroke="#1c2540" stroke-width="1.4"/><text x="284" y="205" fill="#1c2540" font-size="21.28" text-anchor="middle">đầu thu</text><text x="102" y="192" fill="#1c2540" font-size="21.28" text-anchor="start">khe</text><path d="M44,172 V222 M39,172 H49 M39,222 H49" fill="none" stroke="#1c2540" stroke-width="1.5" /><text x="34" y="204" fill="#1c2540" font-size="22.4" text-anchor="end"><tspan font-style="italic">U</tspan></text><rect x="52" y="240" width="76" height="26" rx="4" fill="#fff" stroke="#1c2540" stroke-width="2"/><text x="90" y="259" fill="#1c2540" font-size="20.16" text-anchor="middle">ion +</text><text x="138" y="259" fill="#1c2540" font-size="21.28" text-anchor="start">nguồn ion</text></svg></div>
+    <div class="ben">
+      <p><b>Mục đích:</b> tìm xem khối lượng hạt nhân heli-4 có bằng tổng khối lượng các nuclôn tạo nên nó không.</p>
+      <p class="hoi">Hai ion cùng điện tích. Quỹ đạo lớn là hạt nào?</p>
+      <button class="mo" data-mo="a3a">Mở</button>
+      <div class="an" id="a3a" hidden><p><b>Hạt nặng</b>: bán kính $r$ lớn hơn.</p><p>Đo $r$ → khối lượng ion → trừ êlectron → khối lượng hạt nhân.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m3b">
+  <div class="top"><span class="so">3/7 · Kết quả</span><span>phút 9–11</span><span class="tap">tr.15 · Ghi chú 2</span></div>
+  <div class="giua">
+    <p class="nho">$m_p=1{,}007276$ u · $m_n=1{,}008665$ u</p>
+    <table class="bang kq">
+      <tr><th>Hạt nhân</th><th>Khối lượng (u)</th><th>Tổng các nuclôn rời (u)</th><th>Phần chênh (u)</th></tr>
+      <tr><td>${}^{2}_{1}\mathrm{H}$</td><td><b class="o">$2{,}013553$</b></td><td><b class="o">$2{,}015941$</b></td><td><span class="o an-o" data-o="a3b">$0{,}002388$</span></td></tr>
+      <tr><td>${}^{4}_{2}\mathrm{He}$</td><td><b class="o">$4{,}001505$</b></td><td><b class="o">$4{,}031882$</b></td><td><span class="o an-o" data-o="a3b">$0{,}030377$</span></td></tr>
+      <tr><td>${}^{12}_{6}\mathrm{C}$</td><td><b class="o">$11{,}996706$</b></td><td><b class="o">$12{,}095646$</b></td><td><span class="o an-o" data-o="a3b">$0{,}098940$</span></td></tr>
+    </table>
+    <p class="hoi">Bấm máy cột cuối. <button class="mo" data-mo="a3b">Mở phần chênh</button></p>
+  </div>
+</section>
+
+<section class="man" id="m3r">
+  <div class="top"><span class="so">3/7 · Ghi</span><span>phút 11–12</span><span class="tap">tr.15 · Ghi chú 2</span></div>
+  <h2>2. Đo khối lượng hạt nhân bằng phổ kế</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Nhận xét</dt><dd>Hạt nhân <b class="o">nhẹ hơn</b> tổng các nuclôn rời.</dd>
+    <dt>Rút ra</dt><dd>Phần chênh gọi là <b class="o">độ hụt khối</b>.<br>Rất nhỏ: giữ đủ <b class="o">6</b> chữ số thập phân.</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m3d">
+  <div class="top"><span class="so">3/7 · Câu 3</span><span>phút 12–13 · 30 giây</span><button class="mo" data-mo="a3d" style="align-self:center;font-size:1.05em;min-height:44px">Mở đáp án</button><span class="tap">tr.15 · Câu 3</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 3.</b> Về thí nghiệm phổ kế khối lượng với heli-4, phát biểu nào <b>sai</b>?</p>
+    <ol class="opt lo">
+          <li><b>A.</b> Hạt nhân heli-4 đo được nhẹ hơn tổng 2 prôtôn và 2 nơtron rời.</li>
+          <li><b>B.</b> Khối lượng hạt nhân không bằng tổng khối lượng các nuclôn tạo nên nó.</li>
+          <li><b>C.</b> Khối lượng hụt ứng với năng lượng toả ra khi các nuclôn liên kết lại.</li>
+          <li data-dung><b>D.</b> Phần chênh khối lượng chỉ là sai số của máy, đo kĩ hơn thì hết chênh.</li>
+        </ol>
+    <div class="an" id="a3d" hidden><p><b>D sai:</b> chênh $0{,}030377$ u lớn hơn sai số của máy rất nhiều lần, đo kĩ hơn vẫn còn.</p></div>
+  </div>
+</section>
+
+<!-- ===== Ghi chú 3 ===== -->
+
+<section class="man" id="m3c">
+  <div class="top"><span class="so">4/7 · Hệ thức Einstein</span><span>phút 13–14 · nghe, không ghi</span><span class="tap">tr.16 · Ghi chú 3</span></div>
+  <h2>Khối lượng hụt đi đâu?</h2>
+  <div class="giua">
+    <p class="kw">🔑 Vật có khối lượng thì có năng lượng · $E = mc^2$</p>
+    <div class="fx"><p class="ten">Hệ thức Einstein</p>$E=mc^2$ &nbsp;⇔&nbsp; $m=\dfrac{E}{c^2}$</div>
+    <p>Vật đứng yên: năng lượng nghỉ $E_0=m_0c^2$.</p>
+    <p><b class="ts">$1\ \text{u}\cdot c^2=931{,}5$ MeV</b>.</p>
+    <p class="nho">Tính bằng kg và m/s thì $E$ ra jun; tính bằng u thì nhân $931{,}5$ ra MeV (đã gồm $c^2$).</p>
+  </div>
+</section>
+
+<section class="man" id="m4b">
+  <div class="top"><span class="so">4/7 · Ghi</span><span>phút 14–15</span><span class="tap">tr.16 · Ghi chú 3</span></div>
+  <h2>3. Độ hụt khối và năng lượng liên kết</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Khái niệm mới</dt><dd><b>Độ hụt khối</b> $\Delta m$: tổng khối lượng các <b class="o">nuclôn rời</b> trừ khối lượng <b class="o">hạt nhân</b>.</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m4c1">
+  <div class="top"><span class="so">4/7 · Ghi</span><span>phút 14–15</span><span class="tap">tr.16 · Ghi chú 3</span></div>
+  <h2>3. Độ hụt khối và năng lượng liên kết</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Khái niệm mới</dt><dd><b>Năng lượng liên kết</b> $E_{lk}$: năng lượng <b class="o">tối thiểu</b> để <b class="o">tách</b> hạt nhân thành các nuclôn rời.</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m4b2">
+  <div class="top"><span class="so">4/7 · Công thức</span><span>phút 15–16</span><span class="tap">tr.16 · Ghi chú 3</span></div>
+  <div class="giua"><dl class="gh">
+    <dt>Công thức</dt><dd><div class="fx">$\Delta m=Zm_p+(A-Z)m_n-m_X$<br>$E_{lk}=\Delta m\,c^2$</div></dd>
+    <dt>Kí hiệu, đơn vị</dt><dd>$m_X$: khối lượng <b class="o">hạt nhân</b> (u)<br>$E_{lk}$: <b class="o">MeV</b></dd>
+    <dt>Lưu ý</dt><dd>$1\ \text{u}\cdot c^2=$ <b class="o">$931{,}5$ MeV</b>: đã gồm $c^2$, không nhân thêm.</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m4v">
+  <div class="top"><span class="so">4/7 · Ví dụ</span><span>phút 16–18 · tự làm 1 phút</span><span class="tap">tr.16 · Ghi chú 3 · Ví dụ</span></div>
+  <div class="giua">
+    <p>Hạt nhân <b class="ts">${}^{4}_{2}\mathrm{He}$</b> có khối lượng <b class="ts">$4{,}001505$ u</b>. Tính độ hụt khối và năng lượng liên kết.</p>
+    <p class="nho">$m_p=1{,}007276$ u · $m_n=1{,}008665$ u · $1\ \text{u}=931{,}5\ \text{MeV}/c^2$</p>
+    <button class="mo" data-mo="a4v">Mở độ hụt khối</button>
+    <div class="an" id="a4v" hidden><p>$\Delta m=2m_p+2m_n-m_X$<br>$=4{,}031882\ \text{u}-4{,}001505\ \text{u}=0{,}030377$ u</p></div>
+    <button class="mo" data-mo="a4w">Mở năng lượng liên kết</button>
+    <div class="an" id="a4w" hidden><p>$E_{lk}=0{,}030377\ \text{u}\times931{,}5\ \text{MeV/u}\approx28{,}3$ MeV</p></div>
+  </div>
+</section>
+
+<section class="man" id="m4f">
+  <div class="top"><span class="so">4/7 · Câu 6</span><span>phút 18–19 · 30 giây</span><span class="tap">tr.16 · Câu 6</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 6.</b> Một hạt nhân có độ hụt khối <b class="ts">$0{,}02\ \mathrm{u}$</b>. Theo hệ thức Einstein, điều đó nghĩa là:</p>
+    <ol class="opt lo">
+          <li><b>A.</b> khối lượng $0{,}02\ \mathrm{u}$ đã mất hẳn.</li>
+          <li data-dung><b>B.</b> các nuclôn đã toả ra $0{,}02\ \text{u}\times931{,}5\ \text{MeV/u}=18{,}6\ \mathrm{MeV}$ khi kết hợp.</li>
+          <li><b>C.</b> hạt nhân nặng hơn tổng các nuclôn rời $0{,}02\ \mathrm{u}$.</li>
+        </ol>
+    <button class="mo" data-mo="a6">Mở đáp án</button>
+    <div class="an" id="a6" hidden><p><b>B.</b> Khối lượng không mất mà chuyển thành năng lượng (A) · C hiểu ngược dấu. Tách ra phải cấp lại $18{,}6$ MeV.</p></div>
+  </div>
+</section>
+
+<!-- ===== Ghi chú 4 ===== -->
+
+<section class="man" id="m4r">
+  <div class="top"><span class="so">5/7 · Ghi</span><span>phút 19–20</span><span class="tap">tr.17 · Ghi chú 4</span></div>
+  <h2>4. Năng lượng liên kết riêng</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Khái niệm mới</dt><dd><b>Năng lượng liên kết riêng</b>: năng lượng liên kết tính cho <b class="o">một nuclôn</b>. Càng <b class="o">lớn</b>, hạt nhân càng bền vững.</dd>
+    <dt>Công thức</dt><dd><div class="fx">$E_{lkr}=\dfrac{E_{lk}}{A}$</div></dd>
+    <dt>Kí hiệu, đơn vị</dt><dd>$A$: <b class="o">số khối</b> · $E_{lkr}$: <b class="o">MeV/nuclôn</b></dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m4rv">
+  <div class="top"><span class="so">5/7 · Ví dụ</span><span>phút 20–21 · tự làm 45 giây</span><span class="tap">tr.17 · Ghi chú 4 · Ví dụ</span></div>
+  <div class="giua">
+    <p>Hạt nhân <b class="ts">${}^{40}_{20}\mathrm{Ca}$</b> có năng lượng liên kết <b class="ts">$342{,}1$ MeV</b>, hạt nhân <b class="ts">${}^{235}_{92}\mathrm{U}$</b> có <b class="ts">$1783{,}9$ MeV</b>. Hạt nhân nào bền vững hơn?</p>
+    <button class="mo" data-mo="a4x">Mở lời giải</button>
+    <div class="an" id="a4x" hidden><p>Ca: $342{,}1\ \text{MeV}/40\approx8{,}55$ MeV/nuclôn</p><p>U: $1783{,}9\ \text{MeV}/235\approx7{,}59$ MeV/nuclôn</p><p>$8{,}55>7{,}59$: <b>canxi-40</b> bền vững hơn.</p></div>
+  </div>
+</section>
+
+<section class="man" id="m4e">
+  <div class="top"><span class="so">5/7 · Câu 4</span><span>phút 21–22 · 30 giây</span><span class="tap">tr.17 · Câu 4</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 4.</b> Hạt nhân <b class="ts">${}^{56}_{26}\mathrm{Fe}$</b> có năng lượng liên kết <b class="ts">$492\ \mathrm{MeV}$</b>. Năng lượng liên kết riêng của nó là:</p>
+    <ol class="opt lo hai-cot">
+          <li><b>A.</b> 492 MeV/nuclôn.</li>
+          <li><b>B.</b> $2{,}76\cdot10^{4}$ MeV/nuclôn.</li>
+          <li><b>C.</b> 18,9 MeV/nuclôn.</li>
+          <li data-dung><b>D.</b> 8,79 MeV/nuclôn.</li>
+        </ol>
+    <button class="mo" data-mo="a4">Mở đáp án</button>
+    <div class="an" id="a4" hidden><p><b>D.</b> $492/56$.</p><ul class="nho sai"><li><b>A:</b> chưa chia</li><li><b>B:</b> nhân</li><li><b>C:</b> chia cho 26 prôtôn</li></ul></div>
+  </div>
+</section>
+
+<section class="man" id="m5b">
+  <div class="top"><span class="so">5/7 · Câu 5</span><span>phút 22–23 · 30 giây</span><span class="tap">tr.17 · Câu 5</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 5.</b> Hai hạt nhân cùng số nuclôn, năng lượng liên kết riêng là <b class="ts">7,6 MeV</b> và <b class="ts">8,5 MeV</b>. Kết luận nào đúng?</p>
+    <ol class="opt lo">
+          <li><b>A.</b> Hạt 7,6 MeV bền hơn vì con số nhỏ hơn.</li>
+          <li><b>B.</b> Hai hạt bền như nhau vì cùng số nuclôn.</li>
+          <li data-dung><b>C.</b> Hạt 8,5 MeV bền hơn, mỗi nuclôn bị giữ chặt hơn.</li>
+          <li><b>D.</b> Phải biết thêm bán kính hạt nhân mới kết luận được.</li>
+        </ol>
+    <button class="mo" data-mo="a5">Mở đáp án</button>
+    <div class="an" id="a5" hidden><p><b>C.</b> $E_{lkr}$ lớn mới bền; so được cho mọi hạt nhân.</p></div>
+  </div>
+</section>
+
+<!-- ===== Ghi chú 5 ===== -->
+
+<section class="man" id="m5a">
+  <div class="top"><span class="so">6/7 · Hình</span><span>phút 23–24</span><span class="tap">tr.18 · Ghi chú 5 · Hình</span></div>
+  <div class="fig gian"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="28 4 640 380" role="img" aria-label="Phân bố năng lượng liên kết riêng theo số khối của các hạt nhân"><path d="M64,356 L650,356 M640.5,350.5 L650,356 L640.5,361.5" fill="none" stroke="#1c2540" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M64,356 L64,14 M58.5,23.5 L64,14 L69.5,23.5" fill="none" stroke="#1c2540" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M64,36 H636 V356" fill="none" stroke="#1c2540" stroke-width="1.4"/><path d="M64,324 h9 M636,324 h-9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="56" y="330" fill="#1c2540" font-size="19.04" text-anchor="end">1</text><path d="M64,292 h9 M636,292 h-9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="56" y="298" fill="#1c2540" font-size="19.04" text-anchor="end">2</text><path d="M64,260 h9 M636,260 h-9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="56" y="266" fill="#1c2540" font-size="19.04" text-anchor="end">3</text><path d="M64,228 h9 M636,228 h-9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="56" y="234" fill="#1c2540" font-size="19.04" text-anchor="end">4</text><path d="M64,196 h9 M636,196 h-9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="56" y="202" fill="#1c2540" font-size="19.04" text-anchor="end">5</text><path d="M64,164 h9 M636,164 h-9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="56" y="170" fill="#1c2540" font-size="19.04" text-anchor="end">6</text><path d="M64,132 h9 M636,132 h-9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="56" y="138" fill="#1c2540" font-size="19.04" text-anchor="end">7</text><path d="M64,100 h9 M636,100 h-9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="56" y="106" fill="#1c2540" font-size="19.04" text-anchor="end">8</text><path d="M64,68 h9 M636,68 h-9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="56" y="74" fill="#1c2540" font-size="19.04" text-anchor="end">9</text><text x="56" y="42" fill="#1c2540" font-size="19.04" text-anchor="end">10</text><path d="M108,356 v-9 M108,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="108" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">20</text><path d="M152,356 v-9 M152,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="152" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">40</text><path d="M196,356 v-9 M196,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="196" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">60</text><path d="M240,356 v-9 M240,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="240" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">80</text><path d="M284,356 v-9 M284,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="284" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">100</text><path d="M328,356 v-9 M328,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="328" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">120</text><path d="M372,356 v-9 M372,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="372" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">140</text><path d="M416,356 v-9 M416,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="416" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">160</text><path d="M460.00000000000006,356 v-9 M460.00000000000006,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="460.00000000000006" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">180</text><path d="M504.00000000000006,356 v-9 M504.00000000000006,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="504.00000000000006" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">200</text><path d="M548,356 v-9 M548,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="548" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">220</text><path d="M592,356 v-9 M592,36 v9" fill="none" stroke="#1c2540" stroke-width="1.4"/><text x="592" y="375" fill="#1c2540" font-size="19.04" text-anchor="middle">240</text><text x="56" y="375" fill="#1c2540" font-size="19.04" text-anchor="end">0</text><text x="648" y="377" fill="#1c2540" font-size="21.28" text-anchor="start"><tspan font-style="italic">A</tspan></text><text x="76" y="22" fill="#1c2540" font-size="20.16" text-anchor="start"><tspan font-style="italic">E</tspan><tspan font-size="14.56" dy="5">lkr</tspan><tspan dy="-5"> (MeV/nuclôn)</tspan></text><circle cx="116.8" cy="95.7" r="1.7" fill="#1c2540"/><circle cx="125.6" cy="91.5" r="1.7" fill="#1c2540"/><circle cx="134.4" cy="87.2" r="1.7" fill="#1c2540"/><circle cx="149.8" cy="82.2" r="1.7" fill="#1c2540"/><circle cx="158.6" cy="80.5" r="1.7" fill="#1c2540"/><circle cx="167.4" cy="78.7" r="1.7" fill="#1c2540"/><circle cx="176.2" cy="76.9" r="1.7" fill="#1c2540"/><circle cx="196.0" cy="75.3" r="1.7" fill="#1c2540"/><circle cx="204.8" cy="75.9" r="1.7" fill="#1c2540"/><circle cx="213.6" cy="76.5" r="1.7" fill="#1c2540"/><circle cx="222.4" cy="77.1" r="1.7" fill="#1c2540"/><circle cx="237.8" cy="77.8" r="1.7" fill="#1c2540"/><circle cx="246.6" cy="78.0" r="1.7" fill="#1c2540"/><circle cx="268.6" cy="79.5" r="1.7" fill="#1c2540"/><circle cx="277.4" cy="80.8" r="1.7" fill="#1c2540"/><circle cx="292.8" cy="82.7" r="1.7" fill="#1c2540"/><circle cx="314.8" cy="84.6" r="1.7" fill="#1c2540"/><circle cx="323.6" cy="85.3" r="1.7" fill="#1c2540"/><circle cx="332.4" cy="85.9" r="1.7" fill="#1c2540"/><circle cx="350.0" cy="87.4" r="1.7" fill="#1c2540"/><circle cx="358.8" cy="88.3" r="1.7" fill="#1c2540"/><circle cx="367.6" cy="89.1" r="1.7" fill="#1c2540"/><circle cx="383.0" cy="91.1" r="1.7" fill="#1c2540"/><circle cx="391.8" cy="92.5" r="1.7" fill="#1c2540"/><circle cx="400.6" cy="93.8" r="1.7" fill="#1c2540"/><circle cx="409.4" cy="95.1" r="1.7" fill="#1c2540"/><circle cx="424.8" cy="97.2" r="1.7" fill="#1c2540"/><circle cx="433.6" cy="98.2" r="1.7" fill="#1c2540"/><circle cx="442.4" cy="99.2" r="1.7" fill="#1c2540"/><circle cx="451.2" cy="100.3" r="1.7" fill="#1c2540"/><circle cx="468.8" cy="101.9" r="1.7" fill="#1c2540"/><circle cx="477.6" cy="102.5" r="1.7" fill="#1c2540"/><circle cx="486.4" cy="103.1" r="1.7" fill="#1c2540"/><circle cx="506.2" cy="104.6" r="1.7" fill="#1c2540"/><circle cx="515.0" cy="105.3" r="1.7" fill="#1c2540"/><circle cx="532.6" cy="107.2" r="1.7" fill="#1c2540"/><circle cx="541.4" cy="108.3" r="1.7" fill="#1c2540"/><circle cx="550.2" cy="109.4" r="1.7" fill="#1c2540"/><circle cx="559.0" cy="110.5" r="1.7" fill="#1c2540"/><circle cx="567.8" cy="111.6" r="1.7" fill="#1c2540"/><circle cx="576.6" cy="112.7" r="1.7" fill="#1c2540"/><path d="M68.4,320.8 L86.4,305.8" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="68.4" cy="320.8" r="4" fill="#1c2540"/><text x="88.4" y="310.8" fill="#1c2540" font-size="19.04" text-anchor="start"><tspan font-size="12.88" dy="-6">2</tspan><tspan dy="6">H</tspan></text><path d="M77.2,186.4 L159.2,198.4" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="77.2" cy="186.4" r="4" fill="#1c2540"/><text x="161.2" y="203.4" fill="#1c2540" font-size="19.04" text-anchor="start"><tspan font-size="12.88" dy="-6">6</tspan><tspan dy="6">Li</tspan></text><path d="M83.8,152.8 L158.8,180.8" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="83.8" cy="152.8" r="4" fill="#1c2540"/><text x="160.8" y="185.8" fill="#1c2540" font-size="19.04" text-anchor="start"><tspan font-size="12.88" dy="-6">9</tspan><tspan dy="6">Be</tspan></text><path d="M88.2,135.2 L159.2,163.2" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="88.2" cy="135.2" r="4" fill="#1c2540"/><text x="161.2" y="168.2" fill="#1c2540" font-size="19.04" text-anchor="start"><tspan font-size="12.88" dy="-6">11</tspan><tspan dy="6">B</tspan></text><path d="M72.8,129.76 L158.8,145.76" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="72.8" cy="129.76" r="4" fill="#1c2540"/><text x="160.8" y="150.76" fill="#1c2540" font-size="19.04" text-anchor="start"><tspan font-size="12.88" dy="-6">4</tspan><tspan dy="6">He</tspan></text><path d="M94.80000000000001,117.6 L158.8,128.6" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="94.80000000000001" cy="117.6" r="4" fill="#1c2540"/><text x="160.8" y="133.6" fill="#1c2540" font-size="19.04" text-anchor="start"><tspan font-size="12.88" dy="-6">14</tspan><tspan dy="6">N</tspan></text><path d="M90.4,111.19999999999999 L87.4,92.19999999999999" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="90.4" cy="111.19999999999999" r="4" fill="#1c2540"/><text x="87.4" y="89.19999999999999" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">12</tspan><tspan dy="6">C</tspan></text><path d="M105.80000000000001,108 L158.8,111" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="105.80000000000001" cy="108" r="4" fill="#1c2540"/><text x="160.8" y="116" fill="#1c2540" font-size="19.04" text-anchor="start"><tspan font-size="12.88" dy="-6">19</tspan><tspan dy="6">F</tspan></text><path d="M108,100 L108,67" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="108" cy="100" r="4" fill="#1c2540"/><text x="108" y="64" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">20</tspan><tspan dy="6">Ne</tspan></text><path d="M141,84 L141,67" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="141" cy="84" r="4" fill="#1c2540"/><text x="141" y="64" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">35</tspan><tspan dy="6">Cl</tspan></text><path d="M187.20000000000002,74.72000000000003 L187.20000000000002,63.72000000000003" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="187.20000000000002" cy="74.72000000000003" r="4" fill="#1c2540"/><text x="187.20000000000002" y="60.72000000000003" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">56</tspan><tspan dy="6">Fe</tspan></text><path d="M229,77.60000000000002 L233,95.60000000000002" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="229" cy="77.60000000000002" r="4" fill="#1c2540"/><text x="233" y="109.60000000000002" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">75</tspan><tspan dy="6">As</tspan></text><path d="M259.8,78.24000000000001 L257.8,63.24000000000001" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="259.8" cy="78.24000000000001" r="4" fill="#1c2540"/><text x="257.8" y="60.24000000000001" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">89</tspan><tspan dy="6">Y</tspan></text><path d="M284,81.75999999999999 L280,103.75999999999999" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="284" cy="81.75999999999999" r="4" fill="#1c2540"/><text x="280" y="117.75999999999999" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">100</tspan><tspan dy="6">Mo</tspan></text><path d="M306,84 L314,67" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="306" cy="84" r="4" fill="#1c2540"/><text x="314" y="64" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">110</tspan><tspan dy="6">Cd</tspan></text><path d="M341.20000000000005,86.56 L345.20000000000005,104.56" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="341.20000000000005" cy="86.56" r="4" fill="#1c2540"/><text x="345.20000000000005" y="118.56" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">126</tspan><tspan dy="6">Te</tspan></text><path d="M374.20000000000005,89.75999999999999 L378.20000000000005,74.75999999999999" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="374.20000000000005" cy="89.75999999999999" r="4" fill="#1c2540"/><text x="378.20000000000005" y="71.75999999999999" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">141</tspan><tspan dy="6">Pr</tspan></text><path d="M416,96.16000000000003 L420,116.16000000000003" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="416" cy="96.16000000000003" r="4" fill="#1c2540"/><text x="420" y="130.16000000000003" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">160</tspan><tspan dy="6">Dy</tspan></text><path d="M460.00000000000006,101.28 L464.00000000000006,84.28" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="460.00000000000006" cy="101.28" r="4" fill="#1c2540"/><text x="464.00000000000006" y="81.28" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">180</tspan><tspan dy="6">Hf</tspan></text><path d="M497.40000000000003,103.84 L501.40000000000003,123.84" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="497.40000000000003" cy="103.84" r="4" fill="#1c2540"/><text x="501.40000000000003" y="137.84" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">197</tspan><tspan dy="6">Au</tspan></text><path d="M523.8,106.08000000000001 L523.8,89.08000000000001" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="523.8" cy="106.08000000000001" r="4" fill="#1c2540"/><text x="523.8" y="86.08000000000001" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">209</tspan><tspan dy="6">Bi</tspan></text><path d="M587.6,114.08000000000001 L585.6,95.08000000000001" fill="none" stroke="#1c2540" stroke-width="1"/><circle cx="587.6" cy="114.08000000000001" r="4" fill="#1c2540"/><text x="585.6" y="92.08000000000001" fill="#1c2540" font-size="19.04" text-anchor="middle"><tspan font-size="12.88" dy="-6">238</tspan><tspan dy="6">U</tspan></text></svg></div>
+  <p class="hoi">Hạt nhân nào bền vững nhất? Hai đầu đồ thị thế nào?</p>
+</section>
+
+<section class="man" id="m5g">
+  <div class="top"><span class="so">6/7 · Ghi</span><span>phút 24–25</span><span class="tap">tr.18 · Ghi chú 5</span></div>
+  <h2>5. Độ bền vững của các hạt nhân</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Thấy được</dt><dd>Hạt nhân nhẹ: $E_{lkr}$ <b class="o">tăng nhanh</b>.<br>Lớn nhất cỡ <b class="o">8,8</b> MeV/nuclôn, quanh <b class="o">sắt-56</b>; rồi <b class="o">giảm dần</b>.</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m5g2">
+  <div class="top"><span class="so">6/7 · Ghi</span><span>phút 25–26</span><span class="tap">tr.18 · Ghi chú 5</span></div>
+  <h2>5. Độ bền vững của các hạt nhân</h2>
+  <div class="giua"><dl class="gh">
+    <dt>Giải thích</dt><dd>Hai hạt nhân nhẹ <b class="o">hợp</b> lại, hạt nhân nặng <b class="o">vỡ</b> ra: $E_{lkr}$ đều tăng nên đều <b class="o">toả</b> năng lượng.</dd>
+  </dl></div>
+</section>
+
+<section class="man" id="m5v">
+  <div class="top"><span class="so">6/7 · Ví dụ</span><span>phút 26–27</span><span class="tap">tr.18 · Ghi chú 5 · Ví dụ</span></div>
+  <div class="giua">
+    <p>Xếp các hạt nhân <b class="ts">${}^{6}_{3}\mathrm{Li}$</b>, <b class="ts">${}^{56}_{26}\mathrm{Fe}$</b>, <b class="ts">${}^{238}_{92}\mathrm{U}$</b> theo độ bền vững tăng dần.</p>
+    <p class="nho">Đọc trên đồ thị của Ghi chú 5.</p>
+    <button class="mo" data-mo="a5v">Mở</button>
+    <div class="an" id="a5v" hidden><p><b>Li-6</b> (5,3) → <b>U-238</b> (7,6) → <b>Fe-56</b> (8,8)</p></div>
+  </div>
+</section>
+
+<section class="man" id="m5c">
+  <div class="top"><span class="so">6/7 · Câu 7</span><span>phút 27–28 · 30 giây</span><span class="tap">tr.18 · Câu 7</span></div>
+  <div class="giua">
+    <div class="bay"><p class="nhan">Bẫy: so độ bền</p><p class="hoi">Câu 7. Radi-226 có năng lượng liên kết 1731,6 MeV, thiếc-120 có 1020,5 MeV. So sánh nào đúng?</p></div>
+    <ol class="opt lo">
+          <li><b>A.</b> Radi bền hơn vì năng lượng liên kết lớn hơn gần 1,7 lần.</li>
+          <li><b>B.</b> Thiếc bền hơn vì khối lượng hạt nhân nhỏ hơn nên dễ giữ hơn.</li>
+          <li><b>C.</b> Không so được vì hai hạt nhân khác số khối.</li>
+          <li data-dung><b>D.</b> Thiếc bền hơn, vì $1731{,}6/226=7{,}66$ nhỏ hơn $1020{,}5/120=8{,}50$ MeV.</li>
+        </ol>
+    <button class="mo" data-mo="a7">Mở đáp án</button>
+        <div class="an" id="a7" hidden><p><b>D.</b> Chia cho số nuclôn rồi mới so: thiếc $8{,}50$, radi $7{,}66$ MeV/nuclôn.</p><ul class="nho sai"><li><b>A:</b> so năng lượng liên kết chưa chia cho $A$</li><li><b>B:</b> nhỏ hơn không tự động bền hơn</li><li><b>C:</b> $E_{lkr}$ so được mọi hạt nhân</li></ul></div>
+  </div>
+</section>
+
+<section class="man" id="cau8">
+    <div class="top"><span class="so">6/7 · Câu 8</span><span>phút 28–29 · 30 giây</span><span class="tap">tr.18 · Câu 8</span></div>
+      <div class="giua">
+        <p class="hoi de-c"><b>Câu 8.</b> Phản ứng ${}^{2}_{1}\mathrm{H}+{}^{3}_{1}\mathrm{H}\to{}^{4}_{2}\mathrm{He}+{}^{1}_{0}\mathrm{n}$ có tổng khối lượng giảm đi <b class="ts">$0{,}018883\ \mathrm{u}$</b>. Năng lượng toả ra là:</p>
+        <ol class="opt lo hai-cot">
+          <li><b>A.</b> 17,6 MeV cho mỗi nuclôn tham gia.</li>
+          <li data-dung><b>B.</b> 17,6 MeV cho một phản ứng.</li>
+          <li><b>C.</b> 3,52 MeV cho một phản ứng.</li>
+          <li><b>D.</b> 0,018883 MeV cho một phản ứng.</li>
+        </ol>
+        <button class="mo" data-mo="acau8">Mở đáp án</button>
+        <div class="an" id="acau8" hidden><p><b>B.</b> $0{,}018883\ \text{u}\cdot931{,}5\ \text{MeV/u}=17{,}6$ MeV, cho cả một phản ứng.</p><ul class="nho sai"><li><b>A:</b> sai đơn vị: không phải mỗi nuclôn</li><li><b>C:</b> đã chia cho 5 nuclôn</li><li><b>D:</b> quên nhân 931,5</li></ul></div>
+      </div>
+    </section>
+
+<!-- ===== Kết ===== -->
+
+<section class="man" id="m6heli">
+  <div class="top"><span class="so">7/7 · Quay lại hạt nhân heli</span><span>phút 29–30</span><span class="tap">tr.14 · Dự đoán</span></div>
+  <div class="fig f1"><div class="h3d" style="position:relative;aspect-ratio:420/252"><img class="figure" src="/assets/bai-hoc-3d/nang-luong-lk-h1-heli-luc.webp" alt="Mô hình hạt nhân heli-4 gồm hai prôtôn đẩy nhau và hai nơtron, được lực hạt nhân hút lại" width="1200" height="720" loading="lazy" decoding="async" style="display:block;width:100%;max-width:none;height:auto;margin:0;padding:0;background:none;border-radius:0;box-shadow:none"><svg viewBox="0 0 420 252" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="inherit" style="position:absolute;inset:0;width:100%;height:100%"><text x="14" y="24" fill="currentColor" font-size="15" font-weight="600" text-anchor="start">Trong hạt nhân: đẩy và hút cùng tồn tại</text><text x="66.0" y="123.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><text x="166.0" y="123.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><text x="116.0" y="165.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">n</text><text x="116.0" y="81.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">n</text><line x1="79.8" y1="106.4" x2="84.1" y2="102.8" stroke="#fb923c" stroke-width="2.6"/><path d="M89.7,98.1 L84.6,108.2 L83.7,103.1 L78.9,101.4 Z" fill="#fb923c"/><line x1="102.2" y1="87.6" x2="97.9" y2="91.2" stroke="#fb923c" stroke-width="2.6"/><path d="M92.3,95.9 L97.4,85.8 L98.3,90.9 L103.1,92.6 Z" fill="#fb923c"/><line x1="79.8" y1="129.6" x2="84.1" y2="133.2" stroke="#fb923c" stroke-width="2.6"/><path d="M89.7,137.9 L78.9,134.6 L83.7,132.9 L84.6,127.8 Z" fill="#fb923c"/><line x1="102.2" y1="148.4" x2="97.9" y2="144.8" stroke="#fb923c" stroke-width="2.6"/><path d="M92.3,140.1 L103.1,143.4 L98.3,145.1 L97.4,150.2 Z" fill="#fb923c"/><line x1="152.2" y1="106.4" x2="147.9" y2="102.8" stroke="#fb923c" stroke-width="2.6"/><path d="M142.3,98.1 L153.1,101.4 L148.3,103.1 L147.4,108.2 Z" fill="#fb923c"/><line x1="129.8" y1="87.6" x2="134.1" y2="91.2" stroke="#fb923c" stroke-width="2.6"/><path d="M139.7,95.9 L128.9,92.6 L133.7,90.9 L134.6,85.8 Z" fill="#fb923c"/><line x1="152.2" y1="129.6" x2="147.9" y2="133.2" stroke="#fb923c" stroke-width="2.6"/><path d="M142.3,137.9 L147.4,127.8 L148.3,132.9 L153.1,134.6 Z" fill="#fb923c"/><line x1="129.8" y1="148.4" x2="134.1" y2="144.8" stroke="#fb923c" stroke-width="2.6"/><path d="M139.7,140.1 L134.6,150.2 L133.7,145.1 L128.9,143.4 Z" fill="#fb923c"/><line x1="49" y1="118" x2="31.4" y2="118" stroke="#34d399" stroke-width="2.8"/><path d="M18.0,118.0 L36.6,113.2 L31.9,118.0 L36.6,122.8 Z" fill="#34d399"/><line x1="183" y1="118" x2="200.6" y2="118" stroke="#34d399" stroke-width="2.8"/><path d="M214.0,118.0 L195.4,122.8 L200.1,118.0 L195.4,113.2 Z" fill="#34d399"/><text x="116" y="50" fill="currentColor" font-size="15" font-weight="600" text-anchor="middle">hạt nhân heli-4</text><text x="116" y="206" fill="#34d399" font-size="15" font-weight="600" text-anchor="middle">hai prôtôn đẩy nhau</text><text x="240" y="78" fill="#fb923c" font-size="15" font-weight="600" text-anchor="start">lực hạt nhân:</text><text x="240" y="98" fill="#fb923c" font-size="15" font-weight="600" text-anchor="start">mũi tên cam</text><text x="240" y="118" fill="#fb923c" font-size="15" font-weight="600" text-anchor="start">hút các nuclôn</text><text x="240" y="138" fill="#fb923c" font-size="15" font-weight="600" text-anchor="start">kề nhau</text><text x="240" y="168" fill="currentColor" font-size="15" font-weight="600" text-anchor="start">mạnh hơn lực đẩy</text><text x="240" y="188" fill="currentColor" font-size="15" font-weight="600" text-anchor="start">tầm 10⁻¹⁵ m</text><text x="14" y="240" fill="currentColor" font-size="15" font-weight="600" text-anchor="start">4 nuclôn = 2 prôtôn (p) + 2 nơtron (n)</text></svg></div><span class="nho hso">Hình 1</span></div>
+  <div class="nut"><button class="mo" data-mo="a1">Mở: dự đoán đầu giờ</button></div>
+  <div class="an" id="a1" hidden><p><b>C.</b> Nhỏ hơn một chút: phần khối lượng hụt ứng với năng lượng toả ra khi các nuclôn liên kết. → ô Dự đoán tr.14; tích Mục tiêu</p></div>
+</section>
+
+<section class="man" id="m6b">
+  <div class="top"><span class="so">7/7 · Kiểm tra lý thuyết</span><span>phút 30–45</span><span class="tap">nộp xong: xem điểm …/20 trên web</span></div>
+  <div class="qr"><svg viewBox="-4 -4 41 41" role="img" aria-label="Mã QR mở đề 1192" shape-rendering="crispEdges"><rect x="-4" y="-4" width="41" height="41" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM17 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM0 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM23 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM0 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM19 31h1v1h-1zM23 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM24 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1z" fill="#000"/></svg></div>
+  <p class="made">Mã đề <b>1192</b> · 20 câu · 15 phút</p>
+  <p class="nho" style="text-align:center">thachlab → Quét mã, hoặc gõ số đề 1192 · làm một mình, nộp xong mới cất máy</p>
+</section>
+
+<section class="man ve-nha" id="m6c">
+  <div class="top"><span class="so">Về nhà theo Tập, Bài 22 (mục II)</span><span class="tap">chụp lại màn này</span></div>
+  <ul>
+    <li><b>tr.14–21</b> Ghi chú 1–5 còn trống: tự nhớ rồi ghi, sau đó đối chiếu với bài học trên thachlab</li>
+    <li><b>Kiểm tra nhanh:</b> làm nốt câu chưa khoanh, sửa câu sai</li>
+    <li><b>Đề BTVN:</b> ghi đề được giao trên web</li>
+    <li><b>Bài tập mẫu:</b> làm các dạng được dặn</li>
+  </ul>
+</section>
+
+<!-- ===== Dự phòng (phím G): không có chỗ ghi riêng ở năm phần Ghi chú ===== -->
+
+<section class="man du-phong" id="m3c2">
+  <div class="top"><span class="so">Bấm máy</span><span>dư giờ</span><span class="tap">không in trong Tập</span></div>
+  <div class="giua">
+    <p class="hoi">Năng lượng nghỉ của một prôtôn:</p>
+    <div class="fx">$1{,}007276\ \text{u}\times931{,}5\ \text{MeV/u}=$ ? MeV</div>
+    <button class="mo" data-mo="p3c">Mở kết quả</button>
+    <div class="an" id="p3c" hidden><p><b class="o">$938{,}3$</b> MeV. "Mất" chỉ $0{,}001$ u là đã toả gần $1$ MeV, hơn hẳn một phản ứng hoá học.</p></div>
+  </div>
+</section>
+
+<section class="man du-phong" id="m4a">
+  <div class="top"><span class="so">Độ hụt khối</span><span>dư giờ, sau Ví dụ Ghi chú 3</span><span class="tap">không in trong Tập</span></div>
+  <div class="fig f2"><div class="h3d" style="position:relative;aspect-ratio:420/290"><img class="figure" src="/assets/bai-hoc-3d/nang-luong-lk-h2-hut-khoi.webp" alt="Bốn nuclôn rời có tổng khối lượng 4,031882 u kết hợp thành hạt nhân heli-4 khối lượng 4,001505 u, hụt 0,030377 u và toả 28,30 MeV" width="1200" height="829" loading="lazy" decoding="async" style="display:block;width:100%;max-width:none;height:auto;margin:0;padding:0;background:none;border-radius:0;box-shadow:none"><svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="inherit" style="position:absolute;inset:0;width:100%;height:100%"><text x="14" y="24" fill="currentColor" font-size="15" font-weight="600" text-anchor="start">Các hạt rời kết hợp lại: hụt khối, toả năng lượng</text><text x="46.0" y="78.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><text x="118.0" y="78.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><text x="46.0" y="132.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">n</text><text x="118.0" y="132.1" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">n</text><text x="310.5" y="89.6" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><text x="341.5" y="89.6" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">n</text><text x="310.5" y="120.6" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">n</text><text x="341.5" y="120.6" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">p</text><circle cx="326" cy="100" r="48" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="166" y1="100" x2="240.7" y2="100" stroke="#34d399" stroke-width="2.8"/><path d="M258.0,100.0 L234.2,106.0 L240.2,100.0 L234.2,94.0 Z" fill="#34d399"/><text x="211" y="86" fill="#34d399" font-size="16" font-weight="600" text-anchor="middle">kết hợp</text><text class="an-o" data-o="a4a" x="211" y="126" fill="#34d399" font-size="16" font-weight="600" text-anchor="middle">toả</text><text class="an-o" data-o="a4a" x="211" y="145" fill="#34d399" font-size="16" font-weight="600" text-anchor="middle">28,30 MeV</text><text x="82" y="186" fill="#38bdf8" font-size="16" font-weight="600" text-anchor="middle">4 nuclôn rời</text><text x="82" y="205" fill="#38bdf8" font-size="16" font-weight="600" text-anchor="middle">4,031882 u</text><text x="82" y="224" fill="currentColor" font-size="16" font-weight="600" text-anchor="middle">2 prôtôn + 2 nơtron</text><text x="326" y="186" fill="#34d399" font-size="16" font-weight="600" text-anchor="middle">hạt nhân heli-4</text><text x="326" y="205" fill="#34d399" font-size="16" font-weight="600" text-anchor="middle">4,001505 u</text><text x="326" y="224" fill="#fb923c" font-size="16" font-weight="600" text-anchor="middle">nhẹ hơn 0,030377 u</text><text x="14" y="256" fill="currentColor" font-size="15" font-weight="600" text-anchor="start">phần khối lượng hụt:</text><text class="an-o" data-o="a4a" x="14" y="278" fill="currentColor" font-size="15" font-weight="600" text-anchor="start">0,030377 u × 931,5 MeV/u = 28,30 MeV</text></svg></div><span class="nho hso">Hình 2</span></div>
+  <p class="hoi de-c">Phần hụt <b class="ts">$0{,}030377$ u</b> đi đâu khi các hạt kết hợp lại? <button class="mo" data-mo="a4a">Mở</button></p>
+</section>
+
+<section class="man du-phong" id="m5d">
+  <div class="top"><span class="so">Hoá học và hạt nhân</span><span>dư giờ</span><span class="tap">không in trong Tập</span></div>
+  <p class="kw">🔑 Hoá học vài eV, hạt nhân vài MeV</p>
+  <div class="hai">
+    <div class="fig f5" style="width:46%"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 304 166" role="img" aria-label="So sánh năng lượng hoá học và năng lượng hạt nhân, thang logarit"><line x1="24" y1="104" x2="24" y2="112" stroke="#1c2540" stroke-width="2.02"/><text x="24" y="134" fill="#1c2540" font-size="20.16" text-anchor="middle">1 eV</text><line x1="126" y1="104" x2="126" y2="112" stroke="#1c2540" stroke-width="2.02"/><text x="126" y="134" fill="#1c2540" font-size="20.16" text-anchor="middle">1 keV</text><line x1="228" y1="104" x2="228" y2="112" stroke="#1c2540" stroke-width="2.02"/><text x="228" y="134" fill="#1c2540" font-size="20.16" text-anchor="middle">1 MeV</text><line x1="24" y1="108" x2="290" y2="108" stroke="#1c2540" stroke-width="2.02"/><rect x="24" y="14" width="30.6" height="26" rx="4" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="62" y="34" fill="#1c2540" font-size="20.16" text-anchor="start">đốt 1 phân tử: 8 eV</text><rect x="24" y="56" width="253.3" height="26" rx="4" fill="#5b6478" stroke="#1c2540" stroke-width="2.02"/><text x="32" y="76" fill="#fff" font-size="20.16" text-anchor="start">He-4: 28,3 MeV</text><text x="152" y="162" fill="#1c2540" font-size="24.64" text-anchor="middle">mỗi vạch: gấp 1000 lần</text></svg></div>
+    <div class="ben">
+      <p>Đốt 1 phân tử: cỡ <b>8</b> eV.</p>
+      <p>Tạo 1 hạt nhân He-4: <b>28,3</b> MeV.</p>
+      <p>Hơn nhau cỡ 10<sup>6</sup> lần.</p>
+      <button class="mo" data-mo="b5">Mở: ba cái bẫy</button>
+      <div class="an" id="b5" hidden><div class="bay" style="font-size:.84em"><ul>
+        <li>"Khối lượng mất" → thành năng lượng</li>
+        <li>"$E_{lk}$ lớn là bền" → so $E_{lkr}$</li>
+        <li>"Càng lớn càng bền" → qua sắt: ngược</li>
+      </ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="man du-phong" id="m4c">
+  <div class="top"><span class="so">Bài tổng hợp</span><span>dư giờ · đề</span><span class="tap">Bài tập mẫu · Bài tổng hợp: heli-4</span></div>
+  <div class="giua">
+    <p>Hạt nhân <b class="ts">${}^{4}_{2}\mathrm{He}$</b>: <b class="ts">$m_X=4{,}001505$ u</b>, <b class="ts">$M=4$ g/mol</b>.</p>
+    <p><b class="ts">$m_p=1{,}007276$ u</b> · <b class="ts">$m_n=1{,}008665$ u</b></p>
+    <p><b class="ts">$1\ \text{u}=931{,}5\ \text{MeV}/c^2$</b> · oxi-16: <b class="ts">$E_{lkr}=7{,}98$ MeV</b>/nuclôn</p>
+    <p class="hoi">Hạt nhân này có mấy prôtôn, mấy nơtron?</p>
+  </div>
+</section>
+
+<section class="man du-phong" id="m4c2">
+  <div class="top"><span class="so">Bài tổng hợp</span><span>dư giờ · khoanh Đúng/Sai</span><span class="tap">Bài tập mẫu · Bài tổng hợp: heli-4</span></div>
+  <p>Heli-4: mỗi ý đúng hay sai?</p>
+  <table class="bang ds">
+    <tbody>
+      <tr><td>a)</td><td>Độ hụt khối của hạt nhân heli-4 xấp xỉ 0,0304 u.</td></tr>
+      <tr><td>b)</td><td>Năng lượng liên kết riêng của heli-4 xấp xỉ 28,3 MeV/nuclôn.</td></tr>
+      <tr><td>c)</td><td>Hạt nhân heli-4 bền vững hơn hạt nhân oxi-16.</td></tr>
+      <tr><td>d)</td><td>Tạo thành 1,0 g heli-4 từ các nuclôn rời toả ra khoảng $6{,}8\cdot10^{11}$ J.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="man du-phong" id="m4d">
+  <div class="top"><span class="so">Bài tổng hợp</span><span>dư giờ · giải</span><span class="tap">Bài tập mẫu · Bài tổng hợp: heli-4</span></div>
+  <div class="giua">
+    <div class="an nhap"><p><b>Làm mẫu a) Đúng.</b> $2m_p+2m_n=4{,}031882$ u<br>→ $\Delta m=4{,}031882-4{,}001505=0{,}030377$ u</p></div>
+    <button class="mo" data-mo="g4b">Mở b)</button>
+    <div class="an" id="g4b" hidden><p><b>Sai.</b> $E_{lk}=0{,}030377\ \text{u}\cdot931{,}5\ \text{MeV/u}=28{,}30$ MeV<br>$E_{lkr}=28{,}30\ \text{MeV}/4=7{,}07$ MeV/nuclôn</p></div>
+    <button class="mo" data-mo="g4c">Mở c)</button>
+    <div class="an" id="g4c" hidden><p><b>Sai.</b> $7{,}07<7{,}98$: heli-4 kém bền vững hơn oxi-16</p></div>
+    <button class="mo" data-mo="g4d">Mở d)</button>
+    <div class="an" id="g4d" hidden><p><b>Đúng.</b> $N=\frac{1}{4}\cdot6{,}02\cdot10^{23}=1{,}505\cdot10^{23}$<br>$W=N\cdot28{,}30\cdot1{,}6\cdot10^{-13}\approx6{,}8\cdot10^{11}$ J</p></div>
+  </div>
+</section>
+
+<script>(function(){
+  function toggle(btn){
+    var id=btn.getAttribute('data-mo'), box=document.getElementById(id), open=btn.getAttribute('aria-expanded')==='true';
+    if(box){ box.hidden=open; }
+    document.querySelectorAll('.an-o[data-o="'+id+'"]').forEach(function(s){ s.style.visibility=open?'hidden':'visible'; });
+    btn.setAttribute('aria-expanded', open?'false':'true');
+    btn.textContent = open ? btn.dataset.label : btn.dataset.label.replace(/^Mở:?\s*/, 'Ẩn ');
+    // mở đáp án của câu biểu quyết thì tô phương án đúng trong cùng màn
+    var sec=btn.closest('.man');
+    if(sec && (/^(a|r)/.test(id) || btn.hasAttribute('data-to'))){ sec.querySelectorAll('ol.opt li[data-dung]').forEach(function(li){ li.classList.toggle('dung', !open); }); }
+  }
+  document.querySelectorAll('[data-chep]').forEach(function(d){ var s=document.querySelector('#'+d.dataset.chep+' .fig svg'); if(s) d.appendChild(s.cloneNode(true)); });
+  document.querySelectorAll('button.mo').forEach(function(b){
+    b.dataset.label=b.textContent; b.setAttribute('aria-expanded','false');
+    var id=b.getAttribute('data-mo'); if(document.getElementById(id)) b.setAttribute('aria-controls',id);
+    b.addEventListener('click',function(){toggle(b)});
+  });
+  document.querySelectorAll('.an-o').forEach(function(s){ s.style.visibility='hidden'; });
+  // Dòng giáo viên (bước "2/6 · …", phút, ghi chú) và màn .du-phong chỉ hiện khi bấm G — tivi chỉ để mã trang/ô Tập.
+  document.querySelectorAll('.top>span:not(.tap)').forEach(function(x){ if(!x.classList.contains('so') || /^\s*\d+\s*\/\s*\d+\s*·/.test(x.textContent)) x.classList.add('gv-chi'); });
+  try{ if(localStorage.getItem('tren-lop-gv')==='1') document.body.classList.add('gv'); }catch(e){}
+  var tatCa=[].slice.call(document.querySelectorAll('.man'));
+  function ds(){ return tatCa.filter(function(s){ return s.getClientRects().length>0; }); }
+  var mans=tatCa;
+  function cur(){ mans=ds(); var y=window.scrollY+window.innerHeight*0.35, k=0; mans.forEach(function(s,i){ if(s.offsetTop<=y) k=i; }); return k; }
+  function go(d){ var k=Math.max(0,Math.min(ds().length-1,cur()+d)); mans[k].scrollIntoView({behavior:'smooth'}); }
+  function manHien(){ var k=cur(); return mans[k]; }
+  function doiGv(){ var c=manHien(); var on=document.body.classList.toggle('gv'); try{ localStorage.setItem('tren-lop-gv',on?'1':'0'); }catch(e){} canCo(); if(c && c.getClientRects().length) c.scrollIntoView(); }
+  // clip có điểm dừng: bắt đầu từ data-bat, tự dừng ở mỗi .buoc[data-dung] và ở data-het; Enter/Space/bấm video = phát tiếp
+  var vgs=[].slice.call(document.querySelectorAll('.vg')).map(function(g){
+    var v=g.querySelector('video'), sec=g.closest('.man'), bs=[].slice.call(g.querySelectorAll('.buoc'));
+    var bat=+g.dataset.bat, het=+g.dataset.het, raf=0, chay=false, o=-1;
+    var dung=bs.filter(function(b){return b.hasAttribute('data-dung')}).map(function(b){return +b.dataset.t}).concat([het]);
+    var qua=dung.map(function(){return false});
+    var moc=sec.querySelector('.moc'), nutTiep=sec.querySelector('[data-v="tiep"]');
+    dung.forEach(function(){ moc.appendChild(document.createElement('i')); });
+    var pdO=g.querySelector('.pd'), pds=v.dataset.phude?JSON.parse(v.dataset.phude):[];
+    function phuDe(){ if(!pdO) return; var t=v.currentTime, x=(!chay||v.paused)?null:pds.filter(function(p){return t>=p[0]&&t<p[1]})[0]; var c=x?x[2]:''; if(pdO.textContent!==c) pdO.textContent=c; }
+    function ve(){
+      phuDe();
+      var t=chay?v.currentTime:-1, hien=bs[0];
+      if(o>=0) t=dung[o];   // đang đứng ở điểm dừng: hiện đúng ô của điểm đó
+      bs.forEach(function(b){ if(+b.dataset.t<=t+0.001) hien=b; });
+      bs.forEach(function(b){ b.classList.toggle('hien', b===hien); });
+      [].forEach.call(moc.children,function(c,i){ c.classList.toggle('qua', qua[i]); });
+      nutTiep.textContent = qua[qua.length-1] ? '→ Sang màn sau' : (!chay ? '▶ Phát' : (v.paused ? '▶ Phát tiếp' : '❚❚ Tạm dừng'));
+    }
+    function lap(){
+      var t=v.currentTime;
+      for(var i=0;i<dung.length;i++){ if(!qua[i] && t>=dung[i]-0.02){ qua[i]=true; o=i; v.pause(); break; } }
+      ve(); if(!v.paused) raf=requestAnimationFrame(lap);
+    }
+    v.addEventListener('play',function(){ o=-1; cancelAnimationFrame(raf); raf=requestAnimationFrame(lap); ve(); });
+    v.addEventListener('pause',ve);
+    function tiep(){
+      // <body data-mo-truoc>: clip đang dừng mà bước hiện tại còn nút "Mở" chưa bấm → phím Tiếp mở đáp án trước (bài Lực ma sát)
+      var mo=document.body.hasAttribute('data-mo-truoc') && g.querySelector('.buoc.hien button.mo[aria-expanded="false"]');
+      if(v.paused && mo){ toggle(mo); ve(); return; }
+      if(qua[qua.length-1]){ go(1); return; }
+      if(!chay){ chay=true; v.currentTime=bat; }
+      if(v.paused) v.play(); else v.pause();
+    }
+    function lai(){
+      if(!chay) return;
+      var t=v.currentTime, tu=bat;
+      dung.forEach(function(d,i){ if(qua[i] && d<t-0.3) tu=d; });
+      dung.forEach(function(d,i){ if(d>tu+0.001) qua[i]=false; });
+      o=-1; v.currentTime=tu; v.play();
+    }
+    v.addEventListener('click',tiep);
+    nutTiep.addEventListener('click',tiep);
+    sec.querySelector('[data-v="lai"]').addEventListener('click',lai);
+    ve();
+    return {sec:sec, tiep:tiep};
+  });
+  document.addEventListener('keydown',function(e){
+    var t=e.target;
+    if(t.isContentEditable){ if(e.key==='Enter'||e.key==='Escape'){ e.preventDefault(); t.blur(); } return; }
+    if(t.closest && (t.closest('button')||t.closest('video')) && (e.key==='Enter'||e.key===' ')) return;
+    var vg=vgs.filter(function(x){return x.sec===manHien()})[0];
+    if(vg && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); vg.tiep(); return; }
+    if((e.key==='g'||e.key==='G') && !e.ctrlKey && !e.metaKey){ e.preventDefault(); doiGv(); return; }
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); go(1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(-1); }
+    else if(e.key==='Enter'){ var b=manHien().querySelector('button.mo[aria-expanded="false"]'); if(b){ e.preventDefault(); toggle(b); } }
+  });
+  // rời màn thì dừng clip đang chạy
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting) return; var r=en.target.getBoundingClientRect(); /* tín hiệu có thể đến trễ: đo lại chỗ đứng thật rồi mới dừng */ if(Math.min(r.bottom,innerHeight)-Math.max(r.top,0) <= r.height*.2) en.target.pause(); }); },{threshold:.2});
+    document.querySelectorAll('video').forEach(function(v){ io.observe(v); });
+  }
+  // Tự co chữ (22/12/2026): .hai/.vg/.ben canh giữa nên chữ dài tràn lên TRÊN, đè câu hỏi mà scrollHeight không báo; máy phóng chữ
+  // (iPad, cỡ chữ lớn) thì đè nặng. Đo từng màn khi mở hết đáp án (cỡ chữ không nhảy khi bấm Mở); thừa thì co cả màn cho vừa.
+  function thua(s){
+    var t=Math.max(s.scrollHeight-s.clientHeight, s.scrollWidth-s.clientWidth);
+    [].forEach.call(s.querySelectorAll('.hai,.vg,.ben,.giua,.buoc'),function(o){
+      if(!o.getClientRects().length) return; var b=o.getBoundingClientRect();
+      [].forEach.call(o.children,function(c){ if(!c.getClientRects().length) return; var r=c.getBoundingClientRect(); t=Math.max(t,b.top-r.top,r.bottom-b.bottom,r.right-b.right); });
+    });
+    return t;
+  }
+  function thuaMo(s){
+    var bs=[].slice.call(s.querySelectorAll('.vg .buoc')); if(!bs.length) return thua(s);
+    var hien=bs.filter(function(b){return b.classList.contains('hien')}), t=0;
+    bs.forEach(function(x){ bs.forEach(function(y){ y.classList.toggle('hien',y===x); }); t=Math.max(t,thua(s)); });
+    bs.forEach(function(y){ y.classList.toggle('hien',hien.indexOf(y)>=0); });
+    return t;
+  }
+  function canCo(){
+    tatCa.forEach(function(s){ s.style.fontSize=''; s.removeAttribute('data-co'); });
+    if(window.innerWidth<=760) return;
+    tatCa.forEach(function(s){
+      if(!s.getClientRects().length) return;
+      var an=[].filter.call(s.querySelectorAll('.an'),function(a){return a.hidden}); an.forEach(function(a){ a.hidden=false; });
+      if(thuaMo(s)>2){
+        var goc=parseFloat(getComputedStyle(s).fontSize), thap=.45, cao=1;
+        for(var i=0;i<7;i++){ var k=(thap+cao)/2; s.style.fontSize=goc*k+'px'; if(thuaMo(s)>2) cao=k; else thap=k; }
+        s.style.fontSize=goc*thap+'px'; s.setAttribute('data-co',thap.toFixed(2));
+      }
+      an.forEach(function(a){ a.hidden=true; });
+    });
+  }
+  window.trenLopCanCo=canCo; window.trenLopThua=thuaMo;
+  var hen=0; window.addEventListener('resize',function(){ clearTimeout(hen); hen=setTimeout(function(){ var c=manHien(); canCo(); if(c && window.innerWidth>760) c.scrollIntoView({behavior:'instant'}); },150); });
+  window.addEventListener('load',canCo);
+  document.addEventListener('DOMContentLoaded',function(){
+    if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+    canCo(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(canCo);
+  });
+})();
+</script>
+</body>
+</html>

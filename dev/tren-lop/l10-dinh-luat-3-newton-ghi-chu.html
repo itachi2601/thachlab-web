@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Định luật 3 Newton · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Định luật 3 Newton (L10 Bài 16) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Số trang, tên phần, tên hàng, số Câu theo Tập bản khung ghi 27–28/12/2026; từ BTVN trở đi gọi bằng tên (Đề BTVN, Bài tập mẫu).</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li>Mỗi nhóm (hoặc 1 bộ cho thầy + camera chiếu): <b>hai lực kế lò xo 5 N</b> đã chỉnh số 0, móc vào nhau được, đặt nằm ngang. Thử trước: kéo chậm tới 1, 2, 3, 4, 5 N, đọc hai số tới $\pm0{,}1$ N; thử một lần kéo giật.</li>
+  <li>Cuối tiết làm <b>đề 1237 "Kiểm tra nhanh — Bài 16. Định luật 3 Newton"</b> (19 câu, 15 phút) trên điện thoại: màn m6b có mã QR và số đề để gõ tay. Hỏi trước lớp có đủ điện thoại + mạng không; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net) và clip. Mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li><b>Chiếu tivi 50 inch:</b> mỗi màn một ý, chữ thường = 5,2% chiều cao màn. Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối.</li>
+  <li><b>Chữ gạch chân xanh</b> = đúng chữ để chép vào hàng cùng tên trong khung Ghi chú của Tập; góc phải màn ghi trang và số Ghi chú. Bản điền đủ: mục "Bảng ghi chép" cuối bài lý thuyết trên web.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp, <b>G</b> hiện số phút và màn dự phòng.</li>
+  <li><b>Clip thí nghiệm dựng lại</b> bỏ phần mở đầu, <b>tự dừng ở mỗi điểm dừng</b>: cột phải hiện số vừa đo và câu hỏi. Enter (hoặc Space, bấm vào clip, nút ▶) = phát tiếp; ↺ xem lại đoạn vừa chiếu; lần dừng cuối Enter sang màn sau. Trước giờ bấm ▶ rồi ↺ để máy tải sẵn.</li>
+  <li>Màn m5c (hai xe + lò xo + cảm biến lực) là clip chính. Clip hai lực kế (m3d) là màn dự phòng, chỉ chiếu khi thiếu lực kế hoặc bàn cuối không thấy kim.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+</ul>
+
+<h2>Thứ tự màn <small>28 màn chính · 6 màn dự phòng (phím G)</small></h2>
+<table>
+<thead><tr><th>Màn</th><th>Phần</th><th>Phút</th><th>Chỗ ghi trong Tập</th></tr></thead>
+<tbody>
+<tr><td>m0</td><td>Vật lí 10 · Bài 16</td><td>5 phần ghi chú · 15 cuối làm đề</td><td>Tập · tr.45</td></tr>
+<tr><td>m1a</td><td>1/7 · Dự đoán</td><td>0–2</td><td>tr.45 · Dự đoán</td></tr>
+<tr><td>m2a</td><td>2/7 · Hình</td><td>2–3</td><td>tr.45 · Ghi chú 1</td></tr>
+<tr><td>m2b1</td><td>2/7 · Ghi</td><td>3–4</td><td>tr.45 · Ghi chú 1</td></tr>
+<tr><td>m2b</td><td>2/7 · Công thức</td><td>4–5</td><td>tr.45 · Ghi chú 1</td></tr>
+<tr><td>m2v</td><td>2/7 · Ví dụ</td><td>5–6 · tự làm 30 giây</td><td>tr.45 · Ghi chú 1 · Ví dụ</td></tr>
+<tr><td>cau2</td><td>2/7 · Câu 2</td><td>6–7 · 30 giây</td><td>tr.46 · Câu 2</td></tr>
+<tr><td>m2d</td><td>3/7 · Ghi</td><td>7–9</td><td>tr.46 · Ghi chú 2</td></tr>
+<tr><td>m2e</td><td>3/7 · Ví dụ</td><td>9–10</td><td>tr.46 · Ghi chú 2 · Ví dụ</td></tr>
+<tr><td>m5a</td><td>3/7 · Câu 5</td><td>10–11 · 30 giây</td><td>tr.46 · Câu 5</td></tr>
+<tr><td>m4e</td><td>3/7 · Câu 6</td><td>11–12 · 30 giây</td><td>tr.46 · Câu 6</td></tr>
+<tr><td>m3a</td><td>4/7 · Cách làm</td><td>12–14 · đoán rồi làm thật</td><td>tr.47 · Ghi chú 3</td></tr>
+<tr><td>m3b</td><td>4/7 · Kết quả</td><td>14–16 · gõ số lớp đo</td><td>tr.47 · Ghi chú 3</td></tr>
+<tr><td>m3r</td><td>4/7 · Ghi</td><td>16–17</td><td>tr.47 · Ghi chú 3</td></tr>
+<tr><td>m3c</td><td>4/7 · Câu 3</td><td>17–18 · 30 giây</td><td>tr.47 · Câu 3</td></tr>
+<tr><td>m4a</td><td>5/7 · Ghi</td><td>18–20</td><td>tr.47 · Ghi chú 4</td></tr>
+<tr><td>m4b</td><td>5/7 · Ví dụ</td><td>20–21</td><td>tr.47 · Ghi chú 4 · Ví dụ</td></tr>
+<tr><td>m4c</td><td>5/7 · Câu 4</td><td>21–22 · 30 giây</td><td>tr.48 · Câu 4</td></tr>
+<tr><td>m5c</td><td>6/7 · Thí nghiệm dựng lại</td><td>22–24 · 2 điểm dừng</td><td>tr.48 · Ghi chú 5</td></tr>
+<tr><td>m5n</td><td>6/7 · Công thức</td><td>24–25</td><td>tr.48 · Ghi chú 5</td></tr>
+<tr><td>m5n2</td><td>6/7 · Ghi</td><td>24–25</td><td>tr.48 · Ghi chú 5</td></tr>
+<tr><td>m5v</td><td>6/7 · Ví dụ</td><td>25–26 · tự làm 1 phút</td><td>tr.48 · Ghi chú 5 · Ví dụ</td></tr>
+<tr><td>cau1</td><td>6/7 · Câu 1</td><td>26–27 · 30 giây</td><td>tr.49 · Câu 1</td></tr>
+<tr><td>m5g</td><td>6/7 · Câu 7</td><td>27–28 · 30 giây</td><td>tr.49 · Câu 7</td></tr>
+<tr><td>m5f</td><td>6/7 · Câu 8</td><td>28–29 · 30 giây</td><td>tr.49 · Câu 8</td></tr>
+<tr><td>m6san</td><td>7/7 · Quay lại bức tường</td><td>29–30</td><td>tr.45 · Dự đoán</td></tr>
+<tr><td>m6b</td><td>7/7 · Kiểm tra lý thuyết</td><td>30–45</td><td>làm trên điện thoại</td></tr>
+<tr><td>m6c</td><td>Về nhà theo Tập, Bài 16</td><td></td><td>chụp lại màn này</td></tr>
+</tbody>
+</table>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời và đúng mạch của Tập in</small></h2>
+<table>
+<thead><tr><th>Phần</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>2/7</td><td>cau2</td><td>Câu 2 (tr.46): <b>D</b></td></tr>
+<tr><td>3/7</td><td>m5a</td><td>Câu 5 (tr.46): <b>B</b></td></tr>
+<tr><td>3/7</td><td>m4e</td><td>Câu 6 (tr.46): <b>C</b></td></tr>
+<tr><td>4/7</td><td>m3c</td><td>Câu 3 (tr.47): <b>A</b></td></tr>
+<tr><td>5/7</td><td>m4c</td><td>Câu 4 (tr.48): <b>D</b></td></tr>
+<tr><td>6/7</td><td>cau1</td><td>Câu 1 (tr.49): <b>B</b></td></tr>
+<tr><td>6/7</td><td>m5g</td><td>Câu 7 (tr.49): <b>A</b></td></tr>
+<tr><td>6/7</td><td>m5f</td><td>Câu 8 (tr.49): <b>B</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Mỗi câu: biểu quyết xong, học sinh khoanh vào Tập rồi mới mở đáp án và tự sửa. Câu đứng ngay sau phần Ghi chú mà nó hỏi.</p>
+
+<h2>Màn dự phòng <small>bấm G mới hiện, nằm cuối tệp</small></h2>
+<table>
+<thead><tr><th>Màn</th><th>Nội dung</th><th>Khi nào</th><th>Tập</th></tr></thead>
+<tbody>
+<tr><td>m3d</td><td>Xem cận cảnh hai lực kế</td><td>thay thí nghiệm khi thiếu lực kế hoặc bàn cuối không thấy kim</td><td>tr.47 · Ghi chú 3</td></tr>
+<tr><td>m4d</td><td>Bẫy: phải có thứ bên ngoài để đẩy</td><td>dư giờ, sau Câu 6</td><td>không in trong Tập</td></tr>
+<tr><td>m5b</td><td>Bẫy: xe nặng đâm xe nhẹ</td><td>dư giờ, sau Ghi chú 5</td><td>không in trong Tập</td></tr>
+<tr><td>m5d</td><td>Bài toán mẫu</td><td>dư giờ · đề</td><td>không in trong Tập</td></tr>
+<tr><td>m5e</td><td>Bài toán mẫu</td><td>dư giờ · lời giải</td><td>không in trong Tập</td></tr>
+<tr><td>m6a</td><td>Trả bài</td><td>dư giờ, trước khi khép bài</td><td>tr.47–48 · Ghi chú 4, 5</td></tr>
+</tbody>
+</table>
+
+<h2>Mở bài · Dự đoán đẩy tường <small>phút 0–2 · tr.45 · Dự đoán</small></h2>
+<ul>
+  <li><span class="k">Gợi mở:</span> "Ai đi trượt patin, trượt băng rồi? Đứng sát tường, đẩy mạnh vào tường thì sao?"</li>
+  <li>Khoanh vào Tập, ghi dòng "Dự đoán:". Màn không có ô đáp án: ghi tỉ lệ biểu quyết lên góc bảng, cuối tiết quay lại (màn m6san).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A (tường không nhúc nhích thì không đẩy lại) — hỏi lại "nếu tường không đẩy gì thì cái gì làm người chuyển động?". Chọn B — làm cùng chiều lực mình đẩy. Chọn D — không có lực nào hướng sang bên.</div>
+
+<h2>Ghi chú 1 · Định luật 3 Newton <small>phút 2–7 · tr.45 → Câu 2 (tr.46)</small></h2>
+<ul>
+  <li>Màn m2a (hình của Tập): hỏi "cái gì đẩy người lao đi?" rồi mới mở. Chỉ hai mũi tên: một đặt lên thành, một đặt lên người.</li>
+  <li>Màn m2b1: nhấn <b>cùng giá</b> (nằm trên cùng một đường thẳng), mạnh hơn "cùng phương": hai lực song song thì cùng phương nhưng chưa chắc cùng giá.</li>
+  <li>Màn m2b: vế phải ẩn, hỏi lớp rồi Enter mở. Chữ cái đầu là vật tác dụng, chữ sau là vật nhận.</li>
+  <li>Màn m2v: học sinh nói đủ ba ý (vật nhận, hướng, độ lớn) rồi mới mở. Câu 2 hỏi vectơ đối nên phương án D chỉ ghi "cùng phương": đúng với vectơ, còn cặp lực – phản lực phải nói thêm "cùng giá".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> viết $\vec F_{AB}=\vec F_{BA}$ quên dấu trừ (đề 1237 câu 8, 19).</div>
+
+<h2>Ghi chú 2 · Đặc điểm của cặp lực – phản lực <small>phút 7–12 · tr.46 → Câu 5, 6</small></h2>
+<ul>
+  <li>Màn m2d: hỏi miệng "Trái Đất hút quả táo, quả táo có hút Trái Đất không? Mạnh hơn hay yếu hơn?" trước khi chép.</li>
+  <li>Màn m2e: ba trường hợp, mỗi trường hợp mở một ô; yêu cầu nói theo mẫu "… đẩy … ra sau, … đẩy … tới trước".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ phản lực "đến sau" lực; nghĩ vật nặng tác dụng lực lớn hơn. Câu 5 chọn A (muỗi nhẹ nên lực nhỏ). Câu 6 chọn A "không có gì để tựa vào" — quên búa cũng đẩy lại tay.</div>
+
+<h2>Ghi chú 3 · Hai lực kế kéo nhau <small>phút 12–18 · tr.47 → Câu 3</small></h2>
+<ul>
+  <li>Màn m3a: biểu quyết A/B/C trước, làm thật rồi mới bấm mở.</li>
+  <li>Màn m3b: bấm vào ô trống, gõ số lớp đọc được, Enter; lớp chép vào bảng của Tập. "Mở số liệu mẫu" chỉ dùng khi đo không kịp hoặc để đối chiếu (lần 3, 4 lệch 0,1 N). Kéo giật một lần, nhìn hai kim.</li>
+  <li>Màn m3r: ghi hai hàng Nhận xét, Rút ra. Số chênh của lớp đo có thể khác 0,1 N: ghi theo lớp đo, so với sai số đọc.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> màn m3a chọn A ("đầu được giữ yên thì 0 N") hoặc B ("bên kéo mạnh hơn"). Câu 3 chọn B: nếu lực kế 2 thật sự mạnh hơn thì phải lệch cùng chiều ở mọi lần. Chọn C: lực và phản lực xuất hiện cùng lúc.</div>
+
+<h2>Ghi chú 4 · Phân biệt với hai lực cân bằng <small>phút 18–22 · tr.47 → Câu 4 (tr.48)</small></h2>
+<ul>
+  <li>Màn m4a: đọc câu hỏi in đậm, cho tranh luận 30 giây rồi mới điền từng hàng của bảng. Chỉ được cộng các lực <b>cùng đặt lên một vật</b>.</li>
+  <li>Màn m4b (hình sách – bàn của Tập): hỏi "P đặt lên vật nào? N? N′?" rồi mới mở. P không phải phản lực của N.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 4 chọn A (bằng nhau, ngược chiều, nhưng cùng đặt lên đèn: cân bằng); chọn B (trọng lực là Trái Đất hút đèn, khác cặp vật). Đề 1237 câu 16 hỏi lại tình huống này.</div>
+
+<h2>Ghi chú 5 · Gia tốc của hai vật tương tác <small>phút 22–29 · tr.48 → Câu 1, 7, 8 (tr.49)</small></h2>
+<ul>
+  <li><span class="k">Clip hai xe (m5c):</span> ① hai xe 1 kg: 4 N và 4 N → biểu quyết A–C "xe 2 thành 3 kg, hai cảm biến chỉ…" (giơ tay, không ghi; đáp án B, clip chiếu ngay sau); ② lần cuối "$1\cdot4{,}0=3\cdot1{,}33\approx4$".</li>
+  <li>Màn m5n, m5n2: ghi công thức, rồi hàng Lưu ý.</li>
+  <li>Màn m5v: tự làm 1 phút. $a_A=75/30=2{,}5\ \text{m/s}^2$; $a_B=75/50=1{,}5\ \text{m/s}^2$; thử lại $30\cdot2{,}5=50\cdot1{,}5=75$ N.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> ví dụ: dùng $75/(30+50)$ cho cả hai bạn; quên bạn A cũng chịu 75 N. Câu 7 chọn C (lực bằng nhau → tốc độ bằng nhau). Câu 8 chọn C (lực bằng nhau thì gia tốc bằng nhau) hoặc D (nhân thay vì chia).</div>
+
+<h2>Khép bài và đề 1237 <small>phút 29–30 · đề 30–45</small></h2>
+<ul>
+  <li>Màn m6san: mở "người trượt thế nào", rồi "sao tường không nhúc nhích". Lớp lật về tr.45, ghi đáp án đúng cạnh dòng "Dự đoán:".</li>
+  <li>Chiếu mã QR, cả lớp làm đề 1237 trong 15 phút; điểm xem trên web. Sau đó đọc màn "Về nhà".</li>
+</ul>
+<div class="sai"><b>Đề 1237 so với phần học trên lớp:</b> câu 1, 2, 8, 12, 19 là Ghi chú 1–2; câu 15 (lực kế, sai số) Ghi chú 3; câu 3, 5, 6, 16 Ghi chú 2 và 4; câu 7, 9, 10, 11, 13, 18 Ghi chú 5; câu 14 (tốc độ khi buông tay) là Câu 7 của Tập; câu 17 (đi bộ, bơi, súng giật) là Ví dụ của Ghi chú 2, riêng súng giật chưa nói trên lớp.</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu tính số, số liệu khác mọi câu đã chữa · bỏ qua ma sát</small></h2>
+<ol>
+<li>Bạn A ($45$ kg) và bạn B ($75$ kg) đứng trên giày trượt, A đẩy B bằng lực $90$ N. Gia tốc của A và của B: A. $2$ và $1{,}2\ \text{m/s}^2$ · B. $1{,}2$ và $2\ \text{m/s}^2$ · C. $2$ và $2\ \text{m/s}^2$ · D. $0{,}75$ và $0{,}75\ \text{m/s}^2$</li>
+<li>Hai xe trên đường ray nhẵn, lò xo nén giữa hai xe rồi thả. Xe 1 nặng $0{,}5$ kg có gia tốc $6\ \text{m/s}^2$; xe 2 nặng $1{,}5$ kg có gia tốc: A. $18\ \text{m/s}^2$ · B. $2\ \text{m/s}^2$ · C. $6\ \text{m/s}^2$ · D. $0{,}33\ \text{m/s}^2$</li>
+<li>Người $50$ kg đi giày trượt đẩy tường bằng lực nằm ngang $75$ N. Lực tường tác dụng lên người và gia tốc của người: A. $75$ N; $1{,}5\ \text{m/s}^2$ · B. $0$ N; $0$ · C. $75$ N; $0$ · D. $37{,}5$ N; $0{,}75\ \text{m/s}^2$</li>
+<li>Ô tô $1200$ kg va vào xe máy $150$ kg; lực ô tô tác dụng lên xe máy là $6000$ N (coi là hợp lực lên mỗi xe). Gia tốc của xe máy: A. $5\ \text{m/s}^2$ · B. $40\ \text{m/s}^2$ · C. $320\ \text{m/s}^2$ · D. $0{,}025\ \text{m/s}^2$</li>
+<li>Bạn A ($40$ kg) và bạn B ($64$ kg) đứng yên trên giày trượt, đẩy nhau bằng lực $80$ N trong $0{,}5$ s rồi buông tay. Tốc độ của B khi buông tay: A. $1$ m/s · B. $0{,}625$ m/s · C. $1{,}25$ m/s · D. $0{,}385$ m/s</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A</td><td>Hai bạn cùng chịu $90$ N: $a_A=90/45=2$; $a_B=90/75=1{,}2\ \text{m/s}^2$</td><td>B: đảo hai bạn · C: tưởng lực bằng thì gia tốc bằng · D: chia cho tổng khối lượng</td></tr>
+<tr><td>2</td><td>B</td><td>$m_1a_1=m_2a_2$: $a_2=0{,}5\cdot6/1{,}5=2\ \text{m/s}^2$</td><td>A: nhân thay vì chia · C: gia tốc bằng nhau · D: quên nhân $a_1$</td></tr>
+<tr><td>3</td><td>A</td><td>Định luật III: tường đẩy người $75$ N; $a=75/50=1{,}5\ \text{m/s}^2$</td><td>B: tường không đẩy lại · C: tưởng phản lực triệt tiêu lực đẩy · D: chia đôi lực</td></tr>
+<tr><td>4</td><td>B</td><td>$a=6000/150=40\ \text{m/s}^2$ (ô tô: $6000/1200=5\ \text{m/s}^2$)</td><td>A: dùng khối lượng ô tô · C: nghĩ lực lên xe máy lớn hơn theo tỉ lệ khối lượng · D: lấy $m/F$</td></tr>
+<tr><td>5</td><td>B</td><td>$a_B=80/64=1{,}25\ \text{m/s}^2$; $v=at=1{,}25\cdot0{,}5=0{,}625$ m/s</td><td>A: tính cho bạn A · C: quên nhân $t$ · D: chia cho tổng khối lượng</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: bỏ biểu quyết ở Câu 1 và Câu 2 (học sinh tự khoanh ở nhà); màn m2e chỉ mở một trường hợp. Không cắt giờ làm đề 1237.</li>
+  <li>Dư: bấm G, chiếu m5b (xe tải – xe con), m4d (tên lửa), m5d–m5e (bài toán hai bạn 40 kg và 60 kg), m6a (trả bài 2 câu).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình (P, N, N′, lực kế 1/2) có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu ở màn m3a và Câu 4 (đèn treo); câu 3, 5, 16 của đề 1237.</li>
+  <li>Đề 1237: điểm trung bình lớp, câu sai nhiều nhất, số em chưa nộp kịp trong 15 phút.</li>
+  <li>Phần nào vượt mốc phút (đoán trước: Ghi chú 3 và Ghi chú 5); hàng nào chép không kịp.</li>
+</ul>
+</body>
+</html>

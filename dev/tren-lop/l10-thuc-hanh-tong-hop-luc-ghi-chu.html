@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thực hành tổng hợp lực · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Thực hành: Tổng hợp lực (L10 Bài 22) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Bản xếp lại theo khung Ghi chú 28/12/2026 chưa chạy lớp ảo.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX). Mở trước khi vào lớp để trình duyệt nhớ sẵn; không có mạng thì công thức hiện dạng ký hiệu đô-la thô.</li>
+  <li>Cuối tiết làm <b>đề 1243 "Kiểm tra lý thuyết — Bài 22"</b> (20 câu, 15 phút, mục id 298) trên điện thoại: màn "Kiểm tra lý thuyết" có mã QR và số đề để gõ tay ở trang Quét mã. Hỏi trước lớp có đủ điện thoại và mạng không; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này. Điểm xem trên web.</li>
+  <li><b>Chiếu tivi 50 inch:</b> 38 màn chính, thêm 6 màn dự phòng. Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối: màn nào không đọc được thì ghi lại để chỉnh.</li>
+  <li><b>Phím:</b> → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu; <b>G</b> hiện số phút, tên bước và các màn dự phòng ở cuối.</li>
+  <li><b>Dụng cụ (tuỳ chọn):</b> ba lực kế 5 N, vài đoạn dây, một vật nặng bày trên bàn thầy để lớp nhìn nút O đứng yên. Tiết này học trên số liệu mẫu, không đo thật; khi thực hành thật thì dùng thêm ba màn dự phòng "Dụng cụ", "Vẽ hình bình hành của nhóm", "Lệch cùng một phía".</li>
+  <li>Bản chiếu không có clip, không có PhET. Clip đổi góc giữa hai dây và clip ba lực kế có mã QR trong Tập, muốn chiếu thì mở từ bài web.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời, đúng thứ tự của Tập in</small></h2>
+<table>
+<thead><tr><th>Điểm dừng</th><th>Câu trong Tập</th><th>Phút</th><th>Đáp án</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>Câu 1 (tr.131)</td><td>8–8,5</td><td><b>C</b></td></tr>
+<tr><td>3</td><td>Câu 7 (tr.131)</td><td>8,5–9</td><td><b>B</b></td></tr>
+<tr><td>3</td><td>Câu 8 (tr.131)</td><td>9–9,5</td><td><b>C</b></td></tr>
+<tr><td>3</td><td>Câu 3 (tr.132)</td><td>9,5–10</td><td><b>A</b></td></tr>
+<tr><td>4</td><td>Câu 9 (tr.132)</td><td>16–16,5</td><td><b>B</b></td></tr>
+<tr><td>5</td><td>Câu 2 (tr.133)</td><td>21,5–22</td><td><b>B</b></td></tr>
+<tr><td>5</td><td>Câu 4 (tr.133)</td><td>22–22,5</td><td><b>D</b></td></tr>
+<tr><td>5</td><td>Câu 6 (tr.133)</td><td>22,5–23</td><td><b>D</b></td></tr>
+<tr><td>6</td><td>Câu 5 (tr.134)</td><td>27–27,5</td><td><b>A</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Mỗi Câu đứng ngay sau phần Ghi chú mà nó hỏi. Hết giờ thì bỏ qua, về nhà làm nốt.</p>
+
+<h2>Đi theo Tập <small>Ghi chú và Kiểm tra nhanh: tr.130–134</small></h2>
+<table>
+<thead><tr><th>Điểm dừng</th><th>Phút</th><th>Chỗ ghi trong Tập</th><th>Câu</th></tr></thead>
+<tbody>
+<tr><td>1 · Dự đoán khung ảnh</td><td>0–2</td><td>tr.130 · Dự đoán</td><td>–</td></tr>
+<tr><td>2 · Đổi góc giữa hai dây</td><td>2–4</td><td>tr.130 · Ghi chú 1</td><td>–</td></tr>
+<tr><td>3 · Lực kế 3 đo hợp lực</td><td>4–10</td><td>tr.130 · Ghi chú 2 → tr.131–132 · Câu 1, 7, 8, 3</td><td>1, 7, 8, 3</td></tr>
+<tr><td>4 · Thí nghiệm ba lực kế</td><td>10–16,5</td><td>tr.132 · Ghi chú 3 → tr.132 · Câu 9</td><td>9</td></tr>
+<tr><td>5 · Xử lí số liệu</td><td>16,5–23</td><td>tr.132 · Ghi chú 4 → tr.133 · Câu 2, 4, 6</td><td>2, 4, 6</td></tr>
+<tr><td>6 · Hai lực song song cùng chiều</td><td>23–27,5</td><td>tr.133 · Ghi chú 5 → tr.134 · Câu 5</td><td>5</td></tr>
+<tr><td>7 · Trả bài, khung ảnh, đề 1243</td><td>27,5–45, đề 30–45</td><td>tr.130, 132 · Ghi chú 2, 4 → tr.130 · Dự đoán</td><td>–</td></tr>
+</tbody>
+</table>
+<p class="nho">Tên phần, tên hàng trên màn "Ghi" chép y khung Ghi chú trong Tập; chữ gạch chân là chữ cho lớp chép. Hàng đã in sẵn (Cách làm của thí nghiệm, đề Ví dụ) chỉ đọc, không chép.</p>
+
+<h2>Điểm dừng 1 · Dự đoán khung ảnh <small>phút 0–2 · tr.130 · Dự đoán</small></h2>
+<ul>
+  <li>Hỏi "Ai có khung ảnh treo bằng hai dây ở nhà? Dây có bao giờ đứt không?"</li>
+  <li>Lớp viết chữ cái và một dòng lí do. Màn này không có đáp án: ghi tỉ lệ lên góc bảng, cuối giờ quay lại.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A (trọng lượng vẫn 2,0 N) hoặc D (chia đôi).</div>
+
+<h2>Điểm dừng 2 · Đổi góc giữa hai dây <small>phút 2–4 · tr.130 · Ghi chú 1</small></h2>
+<ul>
+  <li>Đọc Cách làm in sẵn, hỏi "tăng hay giảm?", rồi mở bảng số liệu mẫu. Chép ba số vào hàng Kết quả.</li>
+  <li>Ghi Rút ra. Bảng này đã gợi ra đáp án Dự đoán; không chữa Dự đoán lúc này, để lớp tự nối ở cuối tiết.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> cho rằng mỗi dây luôn gánh 1,0 N; ngay ở 30° đã là 1,04 N.</div>
+
+<h2>Điểm dừng 3 · Lực kế 3 đo hợp lực <small>phút 4–10 · tr.130 · Ghi chú 2 → tr.131–132 · Câu 1, 7, 8, 3</small></h2>
+<ul>
+  <li>Màn "Hình" (nghe, chưa ghi): chỉ lực kế 3 và góc $\alpha$ ở nút O.</li>
+  <li>Ý chính cả bài: nút O đứng yên nên $\vec F_3$ cân bằng với $\vec F$. $F_{\text{vẽ}}$ là lực <b>vẽ</b>, $F_3$ là lực <b>đo</b>. Ghi Hình, Lưu ý, Công thức.</li>
+  <li>Ví dụ: tự làm 30 giây, 13 N.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 1 chọn A (cộng thẳng); Câu 7 chọn C (dùng 60°, góc khi vẽ nối đuôi); Câu 8 chọn A (nghĩ $\vec F$ cùng chiều $\vec F_3$).</div>
+
+<h2>Điểm dừng 4 · Thí nghiệm ba lực kế <small>phút 10–16,5 · tr.132 · Ghi chú 3 → tr.132 · Câu 9</small></h2>
+<ul>
+  <li>Cách làm in sẵn: đọc ba bước, hỏi "Vì sao đợi O đứng yên?"</li>
+  <li>Màn "Đọc lực kế": kim chỉ 2,3 N, ba vạch sau số 2. Dặn nhìn thẳng mặt chỉ.</li>
+  <li>Vẽ hình bình hành lần 2: cạnh 4,0 cm, $F_{\text{vẽ}}\approx3{,}45$ N. Sau đó chép bảng ba lần, hai dãy đổi đường chéo của lần 1 và lần 3.</li>
+  <li>Lần 3: trừ 0,3 N ở lực kế 3 thì chỉ còn lệch 0,05 N. Ghi Nhận xét.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> lấy số đo lực làm số xentimét, quên chia 0,5; đọc mỗi độ chia là 0,5 N; Câu 9 chọn C.</div>
+
+<h2>Điểm dừng 5 · Xử lí số liệu <small>phút 16,5–23 · tr.132 · Ghi chú 4 → tr.133 · Câu 2, 4, 6</small></h2>
+<ul>
+  <li>Ghi $\delta$, $\Delta$. $F_{\text{vẽ}}$ dựng từ $F_1$, $F_2$ rồi so với $F_3$, nên cộng sai số của cả ba lực kế.</li>
+  <li>Biểu đồ ba lần đo: lần 3 vượt $\Delta$. Nhấn "một lần vượt chưa bác bỏ quy tắc".</li>
+  <li>Ví dụ: lớp tính hai cạnh, đường chéo trước, rồi mở. Sau đó bảng "Chỉnh số 0": hỏi từng tình huống rồi mới mở cột phải.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 4 chọn B (quy tắc sai) hoặc A (cộng hai số); Câu 6 chọn A (hai số lệch bù trừ); lẫn 0,1 N của một lực kế với $\Delta=0{,}3$ N.</div>
+
+<h2>Điểm dừng 6 · Hai lực song song cùng chiều <small>phút 23–27,5 · tr.133 · Ghi chú 5 → tr.134 · Câu 5</small></h2>
+<ul>
+  <li>Hình vẽ thanh AB: hỏi "Vật gần A hơn thì lực kế nào chỉ nhiều hơn?" rồi mở bảng.</li>
+  <li>Lớp cộng $F_A+F_B$ từng cột, tính hai tích. Chép Kết quả, ghi Rút ra, Công thức.</li>
+  <li>Ví dụ: $F_A=3{,}0$ N, $F_B=2{,}0$ N.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nhân ngược ($F_Ad_B$); Câu 5 chọn B (xa hơn thì đỡ nhiều hơn).</div>
+
+<h2>Điểm dừng 7 · Trả bài, khung ảnh, đề 1243 <small>phút 27,5–45 · tr.130, 132 · Ghi chú 2, 4 → tr.130 · Dự đoán</small></h2>
+<ul>
+  <li>Trả bài: che Tập, nói với bạn bên cạnh 1 phút, rồi mới mở.</li>
+  <li>"Quay lại khung ảnh": đáp án C, từ 1,15 N lên 2,00 N. Ghi đúng/sai cạnh dòng Dự đoán.</li>
+  <li>Chiếu mã QR, làm đề 1243 trong 15 phút. Trước khi hết giờ ghi mã Đề BTVN và hạn nộp lên bảng, chiếu màn "Về nhà".</li>
+</ul>
+<div class="sai"><b>Đề 1243:</b> chưa đối chiếu từng câu với phần học trên lớp.</div>
+
+<h2>Phiếu giấy dự phòng</h2>
+<ul><li>Mất mạng: in trang Tập tr.130–134 (không đáp án), đọc các câu A–D bằng miệng, đáp án đọc từ trang này.</li></ul>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: bỏ màn "Đọc lực kế", "Chỉnh số 0"; Câu 2, 8 giơ tay nhanh; Câu 9 về nhà. Không cắt giờ làm đề.</li>
+  <li>Dư (phím G, cuối bản chiếu): "Nhắc: ba góc đặc biệt", "Góc khi vẽ nối đuôi", "Làm nhanh: ba lần của nhóm khác", "Lệch cùng một phía".</li>
+</ul>
+
+<h2>Sau buổi dạy: ghi lại</h2>
+<ul>
+  <li>Tỉ lệ đúng lần đầu ở câu dự đoán, Câu 4, 6, 7.</li>
+  <li>Bàn cuối đọc được những màn nào; bảng ba lần đo có đọc được không.</li>
+  <li>Phần 5 (hai lực song song) có kịp không: phần này trước đây không có trên màn chiếu.</li>
+  <li>Đề 1243: điểm trung bình, câu sai nhiều nhất, số em chưa nộp kịp.</li>
+</ul>
+</body>
+</html>

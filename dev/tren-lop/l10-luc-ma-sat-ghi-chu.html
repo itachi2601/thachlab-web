@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lực ma sát · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Lực ma sát (L10 Bài 18) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Số trang, tên phần, tên hàng, số Câu theo Tập bản khung ghi 27–28/12/2026; từ BTVN trở đi gọi bằng tên (Đề BTVN, Bài tập mẫu).</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Dụng cụ (nếu có, làm thật trước clip):</b> hộp gỗ có móc, lực kế 5 N chia độ 0,1 N, hai bút chì tròn, một tấm ván dài khoảng 1 m + thước. Không có dụng cụ thì hai clip là đủ; tấm ván (Ghi chú 5) dùng số đo in sẵn trong Tập.</li>
+  <li>Cuối tiết làm <b>đề 1239 "Kiểm tra nhanh — Bài 18. Lực ma sát"</b> (20 câu, 15 phút) trên điện thoại: màn m6b có mã QR và số đề để gõ tay. Hỏi trước lớp có đủ điện thoại + mạng không; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net) và clip. Mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li><b>Chiếu tivi 50 inch:</b> mỗi màn một ý, chữ thường = 5,2% chiều cao màn. Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối.</li>
+  <li><b>Chữ gạch chân xanh</b> = đúng chữ để chép vào hàng cùng tên trong khung Ghi chú của Tập; góc phải màn ghi trang và số Ghi chú. Bản điền đủ: mục "Bảng ghi chép" cuối bài lý thuyết trên web.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp, <b>G</b> hiện số phút và màn dự phòng.</li>
+  <li><b>Clip thí nghiệm dựng lại</b> bỏ phần mở đầu, <b>tự dừng ở mỗi điểm dừng</b>: cột phải hiện số vừa đo và câu hỏi. Enter (hoặc Space, bấm vào clip, nút ▶) = phát tiếp; ↺ xem lại đoạn vừa chiếu; lần dừng cuối Enter sang màn sau. Trước giờ bấm ▶ rồi ↺ để máy tải sẵn.</li>
+  <li>Hai clip: trượt hay lăn (m3b, đầu Ghi chú 2), kéo hộp gỗ (m2b, đầu Ghi chú 3). Khi clip đang dừng mà còn nút "Mở" chưa bấm, Enter mở đáp án trước rồi mới phát tiếp.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+  <li>Các câu chiếu — in thẳng trên trang lý thuyết của Tập (số Câu theo Tập, khác số trong bài web cũ). Lúc biểu quyết học sinh khoanh ngay tại câu; mở đáp án thì tự sửa.</li>
+</ul>
+
+<h2>Thứ tự màn <small>33 màn chính · 5 màn dự phòng (phím G)</small></h2>
+<table>
+<thead><tr><th>Màn</th><th>Phần</th><th>Phút</th><th>Chỗ ghi trong Tập</th></tr></thead>
+<tbody>
+<tr><td>m0</td><td>Vật lí 10 · Bài 18</td><td>6 phần ghi chú · 15 cuối làm đề</td><td>Tập · tr.73</td></tr>
+<tr><td>m1a</td><td>1/8 · Dự đoán</td><td>0–2</td><td>tr.73 · Dự đoán</td></tr>
+<tr><td>m1b</td><td>1/8 · Dự đoán</td><td>0–2</td><td>tr.73 · Dự đoán</td></tr>
+<tr><td>m2a</td><td>2/8 · Ghi</td><td>2–3</td><td>tr.73 · Ghi chú 1</td></tr>
+<tr><td>m2f</td><td>2/8 · Công thức</td><td>3–4</td><td>tr.73 · Ghi chú 1</td></tr>
+<tr><td>m2v</td><td>2/8 · Ví dụ</td><td>4–5 · tự làm 30 giây</td><td>tr.73 · Ghi chú 1 · Ví dụ</td></tr>
+<tr><td>cau1</td><td>2/8 · Câu 1</td><td>5–6 · 30 giây</td><td>tr.74 · Câu 1</td></tr>
+<tr><td>m2e</td><td>2/8 · Câu 5</td><td>6–7 · 30 giây</td><td>tr.74 · Câu 5</td></tr>
+<tr><td>m5a</td><td>2/8 · Câu 7</td><td>7–8 · 30 giây</td><td>tr.74 · Câu 7</td></tr>
+<tr><td>m3b</td><td>3/8 · Thí nghiệm: trượt hay lăn?</td><td>8–10 · 3 điểm dừng</td><td>tr.74 · Ghi chú 2</td></tr>
+<tr><td>m3a</td><td>3/8 · Ghi</td><td>10–11</td><td>tr.74 · Ghi chú 2</td></tr>
+<tr><td>m3f</td><td>3/8 · Công thức</td><td>11–12</td><td>tr.74 · Ghi chú 2</td></tr>
+<tr><td>m3v</td><td>3/8 · Ví dụ</td><td>11–12 · tự làm 30 giây</td><td>tr.74 · Ghi chú 2 · Ví dụ</td></tr>
+<tr><td>cau2</td><td>3/8 · Câu 2</td><td>12–13 · 30 giây</td><td>tr.75 · Câu 2</td></tr>
+<tr><td>cau3</td><td>3/8 · Câu 3</td><td>13–14 · 30 giây</td><td>tr.75 · Câu 3</td></tr>
+<tr><td>m2b</td><td>4/8 · Thí nghiệm: kéo hộp gỗ</td><td>14–15 · 1 điểm dừng</td><td>tr.75 · Ghi chú 3</td></tr>
+<tr><td>m2c</td><td>4/8 · Đọc đồ thị</td><td>15–17 · hộp 0,60 kg</td><td>tr.75 · Ghi chú 3</td></tr>
+<tr><td>m3t</td><td>4/8 · Ghi</td><td>15–17</td><td>tr.75 · Ghi chú 3</td></tr>
+<tr><td>m3k</td><td>4/8 · Đo hệ số ma sát</td><td>17–19 · mỗi dãy một cột</td><td>tr.75 · Ghi chú 3</td></tr>
+<tr><td>m4a</td><td>5/8 · Hình</td><td>19–20</td><td>tr.76 · Ghi chú 4</td></tr>
+<tr><td>m4g</td><td>5/8 · Ghi</td><td>20–21</td><td>tr.76 · Ghi chú 4</td></tr>
+<tr><td>m4v</td><td>5/8 · Ví dụ</td><td>20–21 · tự làm</td><td>tr.76 · Ghi chú 4 · Ví dụ</td></tr>
+<tr><td>m4b</td><td>5/8 · Câu 4</td><td>21–22 · 30 giây</td><td>tr.76 · Câu 4</td></tr>
+<tr><td>cau6</td><td>5/8 · Câu 6</td><td>22–23 · 30 giây</td><td>tr.76 · Câu 6</td></tr>
+<tr><td>cau8</td><td>5/8 · Câu 8</td><td>23–24 · 30 giây</td><td>tr.76 · Câu 8</td></tr>
+<tr><td>m4c</td><td>6/8 · Cách làm</td><td>24–25 · ván dài 1,00 m</td><td>tr.77 · Ghi chú 5</td></tr>
+<tr><td>m5g</td><td>6/8 · Ghi</td><td>25–27 · bấm máy 30 giây</td><td>tr.77 · Ghi chú 5</td></tr>
+<tr><td>m6l</td><td>7/8 · Ghi</td><td>27–28</td><td>tr.77 · Ghi chú 6</td></tr>
+<tr><td>m6u</td><td>7/8 · Ghi</td><td>27–28</td><td>tr.77 · Ghi chú 6</td></tr>
+<tr><td>m6v</td><td>7/8 · Ví dụ</td><td>28–28,5 · lớp nêu trước</td><td>tr.77 · Ghi chú 6 · Ví dụ</td></tr>
+<tr><td>cau9m</td><td>7/8 · Câu 9</td><td>28,5–29 · 30 giây</td><td>tr.77 · Câu 9</td></tr>
+<tr><td>m6thung</td><td>8/8 · Quay lại thùng nước</td><td>29–30</td><td>tr.73 · Dự đoán</td></tr>
+<tr><td>m6b</td><td>8/8 · Kiểm tra lý thuyết</td><td>30–45</td><td>làm trên điện thoại</td></tr>
+<tr><td>m6c</td><td>Về nhà theo Tập, Bài 18</td><td></td><td>chụp lại màn này</td></tr>
+</tbody>
+</table>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời và đúng mạch của Tập in</small></h2>
+<table>
+<thead><tr><th>Phần</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>2/8</td><td>cau1</td><td>Câu 1 (tr.74): <b>A</b></td></tr>
+<tr><td>2/8</td><td>m2e</td><td>Câu 5 (tr.74): <b>A</b></td></tr>
+<tr><td>2/8</td><td>m5a</td><td>Câu 7 (tr.74): <b>D</b></td></tr>
+<tr><td>3/8</td><td>cau2</td><td>Câu 2 (tr.75): <b>D</b></td></tr>
+<tr><td>3/8</td><td>cau3</td><td>Câu 3 (tr.75): <b>C</b></td></tr>
+<tr><td>5/8</td><td>m4b</td><td>Câu 4 (tr.76): <b>D</b></td></tr>
+<tr><td>5/8</td><td>cau6</td><td>Câu 6 (tr.76): <b>C</b></td></tr>
+<tr><td>5/8</td><td>cau8</td><td>Câu 8 (tr.76): <b>A</b></td></tr>
+<tr><td>7/8</td><td>cau9m</td><td>Câu 9 (tr.77): <b>D</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Mỗi câu: biểu quyết xong, học sinh khoanh vào Tập rồi mới mở đáp án và tự sửa. Câu đứng ngay sau phần Ghi chú mà nó hỏi.</p>
+
+<h2>Màn dự phòng <small>bấm G mới hiện, nằm cuối tệp</small></h2>
+<table>
+<thead><tr><th>Màn</th><th>Nội dung</th><th>Khi nào</th><th>Tập</th></tr></thead>
+<tbody>
+<tr><td>m2d</td><td>Ví dụ thêm: hai bạn đẩy tủ</td><td>dư giờ, sau Ghi chú 1</td><td>không in trong Tập</td></tr>
+<tr><td>m3d</td><td>Bảng đo có cột nghỉ cực đại</td><td>dư giờ, sau Ghi chú 3</td><td>không in trong Tập</td></tr>
+<tr><td>m5b</td><td>Bài toán mẫu · đọc đề</td><td>dư giờ, sau Ghi chú 4</td><td>không in trong Tập</td></tr>
+<tr><td>m5c</td><td>Bài toán mẫu · giải</td><td>dư giờ</td><td>không in trong Tập</td></tr>
+<tr><td>m6a</td><td>Trả bài</td><td>dư giờ, trước khi khép bài</td><td>tr.73, 76 · Ghi chú 1, 4</td></tr>
+</tbody>
+</table>
+
+<h2>Mở bài · Dự đoán thùng nước <small>phút 0–2 · tr.73 · Dự đoán</small></h2>
+<ul>
+  <li><span class="k">Gợi mở:</span> "Ở nhà đã ai đẩy tủ, đẩy thùng nước chưa? Đẩy nhẹ không nhúc nhích, đẩy mạnh dần tới lúc nó bật ra."</li>
+  <li>Khoanh vào Tập, ghi dòng "Dự đoán:". Màn m1b không có ô đáp án: ghi tỉ lệ biểu quyết lên góc bảng, cuối tiết quay lại (màn m6thung).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A (chưa chuyển động thì không có ma sát) — hỏi lại "vậy lực 50 N đi đâu?". Chọn C (ma sát của sàn cố định) — nhầm với mức cực đại. Chọn D — hỏi "ma sát lớn hơn thì thùng lùi về phía An à?".</div>
+
+<h2>Ghi chú 1 · Ma sát nghỉ <small>phút 2–8 · tr.73 → Câu 1, 5, 7 (tr.74)</small></h2>
+<ul>
+  <li>Màn m2a, m2f: ghi khái niệm, đặc điểm, rồi hai công thức. Công thức thứ hai là giới hạn: ma sát nghỉ không có một giá trị cố định.</li>
+  <li>Màn m2v: bước đầu luôn là so với mức cực đại ($80\lt90$), rồi mới kết luận 80 N.</li>
+  <li>Câu 1 ôn lại cách tách lực ở phần Nhắc nhanh. Câu 7: hình bước đi chỉ hiện khi mở đáp án vì mũi tên trong hình là đáp án. Gợi mở: "đi trên sàn đổ dầu thì sao?".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 5 chọn B (200 N, lấy mức cực đại) hoặc C (80 N, lấy hiệu). Câu 7 chọn A ("ma sát luôn cản chuyển động").</div>
+
+<h2>Ghi chú 2 · Ma sát trượt <small>phút 8–14 · tr.74 → Câu 2, 3 (tr.75)</small></h2>
+<ul>
+  <li><span class="k">Clip trượt hay lăn (m3b):</span> ① hộp nằm 1,2 N → biểu quyết "dựng đứng, diện tích còn 1/3" (đáp án C); ② bảng ba số 1,2 N, mở đáp án; ③ biểu quyết "kê lên bút chì cho lăn" (đáp án D, dưới 0,1 N; dùng lại ở Ghi chú 6).</li>
+  <li>Màn m3a: ghi hai hàng. Màn m3f, m3v: công thức rồi ví dụ (30 N). $N$ là phản lực của mặt lên vật, bằng độ lớn với lực vật ép lên mặt.</li>
+  <li>Câu 3 hỏi lại đúng tình huống trong clip: học sinh tự khoanh, không cần biểu quyết lâu.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 3 chọn A hoặc B — hỏi "trong $F=\mu N$ có chữ nào là diện tích không?". Ghi đơn vị của $\mu$ là N.</div>
+
+<h2>Ghi chú 3 · Đồ thị lực ma sát. Đo hệ số ma sát trượt <small>phút 14–19 · tr.75</small></h2>
+<ul>
+  <li><span class="k">Clip kéo hộp gỗ (m2b):</span> hộp còn yên, lực kế khoảng 0,6 N → biểu quyết "lúc hộp bật đi số chỉ…" (đáp án C: 0,7 N tụt còn 0,6 N).</li>
+  <li><span class="k">Màn m2c (hình của Tập):</span> hỏi "đoạn OA hộp đang làm gì?" rồi mới mở. Hộp trong đồ thị nặng 0,60 kg nên số lớn hơn clip: cực đại 2,1 N, trượt 1,7 N, khớp cột $N=5{,}88$ N của bảng.</li>
+  <li>Màn m3k: chia dãy tính tỉ số ($0{,}6:1{,}96$; $1{,}2:3{,}92$; $1{,}7:5{,}88$; $2{,}4:7{,}84$), mở để so, trung bình khoảng 0,30. Phần này trong Tập không có câu Kiểm tra nhanh.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đọc đồ thị: tưởng đoạn BC "tăng" vì lực kéo vẫn tăng.</div>
+
+<h2>Ghi chú 4 · Phản lực N trong ba trường hợp <small>phút 19–24 · tr.76 → Câu 4, 6, 8</small></h2>
+<ul>
+  <li>Màn m4a: hỏi "kéo chếch lên thì N lớn hơn, bằng hay nhỏ hơn mg?", chỉ thành phần $F\sin\alpha$ trên hình. Màn m4g: mở bảng ba trường hợp; trường hợp mặt nghiêng vẽ nhanh trên bảng, tách P theo hai phương.</li>
+  <li>Màn m4v: $N=55$ N, ma sát $11$ N.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 4 chọn A (coi $N=mg$) hoặc C (dùng cos). Câu 6 chọn A (coi $N=mg$ trên dốc). Câu 8 chọn B (quên ma sát).</div>
+
+<h2>Ghi chú 5 · Tìm hệ số ma sát bằng cách nâng ván <small>phút 24–27 · tr.77</small></h2>
+<ul>
+  <li>Màn m4c: có ván thì nâng thật cho lớp xem lúc hộp bật đi. Lớp tự chia hai vế để ra $\tan\alpha$.</li>
+  <li>Màn m5g: $\sin\alpha=0{,}34$ → $\alpha\approx20^\circ$, $\tan\alpha\approx0{,}36$; $\sin\alpha=0{,}29$ → $\alpha\approx17^\circ$, $\tan\alpha\approx0{,}30$. Bấm từ $\sin^{-1}$ rồi tan, không làm tròn góc ở giữa. Phần này trong Tập không có câu Kiểm tra nhanh.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> coi luôn $\sin\alpha$ là $\mu$ (ra 0,34).</div>
+
+<h2>Ghi chú 6 · Ma sát lăn. Ma sát có lợi, có hại <small>phút 27–29 · tr.77</small></h2>
+<ul>
+  <li>Màn m6l: nhắc số trong clip (lăn dưới 0,1 N, trượt 1,2 N). Màn m6u (hàng Lưu ý) nối với Câu 7 (bước đi).</li>
+  <li>Màn m6v: lớp nêu ví dụ trước, mở bảng sau; ví dụ khác đúng thì ghi ví dụ của lớp.</li>
+  <li>Màn Câu 9 (30 giây, câu mới 28/12, chưa có trên web): ma sát nào có hại thì tìm cách giảm.</li>
+</ul>
+
+<h2>Khép bài và đề 1239 <small>phút 29–30 · đề 30–45</small></h2>
+<ul>
+  <li>Màn m6thung: mở "thùng nước" → B, rồi "vì sao A, C, D sai". Lớp lật về tr.73, ghi đáp án đúng cạnh dòng "Dự đoán:".</li>
+  <li>Chiếu mã QR, cả lớp làm đề 1239 trong 15 phút; điểm xem trên web. Sau đó đọc màn "Về nhà".</li>
+</ul>
+<div class="sai"><b>Đề 1239 so với phần học trên lớp:</b> chưa đối chiếu từng câu. Sau buổi dạy xem câu sai nhiều nhất rơi vào Ghi chú nào.</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu, số liệu khác mọi câu đã chữa</small></h2>
+<ol>
+<li>Tủ $60$ kg cần lực ngang ít nhất $250$ N mới dịch. Đẩy ngang $180$ N. Lực ma sát sàn tác dụng lên tủ: A. $0$ N · B. $180$ N · C. $250$ N · D. $70$ N</li>
+<li>Kéo ngang hộp $2{,}5$ kg trượt đều trên bàn, lực kế chỉ $7{,}5$ N; $g=10\ \text{m/s}^2$. Hệ số ma sát trượt: A. $0{,}30$ · B. $3{,}0$ · C. $0{,}75$ · D. $0{,}03$</li>
+<li>Kéo thùng $5{,}0$ kg trên sàn ngang bằng lực $30$ N chếch lên $30^\circ$; $g=9{,}8\ \text{m/s}^2$. Áp lực lên sàn: A. $49$ N · B. $34$ N · C. $23$ N · D. $64$ N</li>
+<li>Vật trượt xuống dốc nghiêng $30^\circ$, $\mu=0{,}25$, $g=9{,}8\ \text{m/s}^2$. Gia tốc: A. $4{,}9\ \text{m/s}^2$ · B. $2{,}78\ \text{m/s}^2$ · C. $2{,}45\ \text{m/s}^2$ · D. $7{,}0\ \text{m/s}^2$</li>
+<li>Xe đạp và người $70$ kg đang chạy $5{,}0$ m/s thì phanh khoá bánh, trượt $2{,}5$ m rồi dừng trên đường ngang; $g=10\ \text{m/s}^2$. Hệ số ma sát trượt: A. $0{,}50$ · B. $1{,}0$ · C. $0{,}20$ · D. $5{,}0$</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>B</td><td>Đứng yên: ma sát nghỉ cân bằng lực đẩy, $180$ N</td><td>A: chưa chạy thì không có ma sát · C: lấy mức cực đại · D: lấy hiệu $250-180$</td></tr>
+<tr><td>2</td><td>A</td><td>$N=25$ N; $\mu=7{,}5/25=0{,}30$</td><td>B: chia cho $m$ · C: chia cho $g$ · D: sai dấu phẩy</td></tr>
+<tr><td>3</td><td>B</td><td>$N=49-30\sin30^\circ=49-15=34$ N</td><td>A: quên $F\sin\alpha$ · C: dùng $F\cos30^\circ\approx26$ N · D: cộng thay vì trừ</td></tr>
+<tr><td>4</td><td>B</td><td>$a=9{,}8(0{,}5-0{,}25\cdot0{,}866)\approx2{,}78\ \text{m/s}^2$</td><td>A: quên ma sát · C: dùng $N=mg$ ($9{,}8(0{,}5-0{,}25)$) · D: ma sát cùng chiều trượt</td></tr>
+<tr><td>5</td><td>A</td><td>$a=-\dfrac{5^2}{2\cdot2{,}5}=-5\ \text{m/s}^2$; $\mu=\dfrac{|a|}{g}=0{,}50$</td><td>B: quên số 2 trong $2as$ · C: lấy $v/s$ chia $g$ · D: lấy $|a|$ làm $\mu$</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: Câu 1, 2, 8 để về nhà; Ghi chú 6 chỉ ghi hàng Khái niệm mới. Không cắt giờ làm đề 1239.</li>
+  <li>Dư: bấm G, chiếu m2d (hai bạn đẩy tủ), m3d (bảng đo có cột nghỉ cực đại), m5b–m5c (bài toán cầu trượt), m6a (trả bài 2 câu).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình (trục đồ thị, góc nghiêng, h, L) có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu ở Câu 5, Câu 7, Câu 4.</li>
+  <li>Đề 1239: điểm trung bình lớp, câu sai nhiều nhất, số bạn chưa nộp kịp trong 15 phút.</li>
+  <li>Phần nào vượt mốc phút (đoán trước: Ghi chú 3 và Ghi chú 4); hàng nào chép không kịp.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điện thế · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Điện thế (L11 Bài 20) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Tập in số trang của cả quyển: bài 20 = tr.57–70, học trên lớp tr.57–61 (Dự đoán, Ghi chú 1–5, Câu 1–8). Màn chiếu đi đúng thứ tự Tập, tên phần và tên hàng y Tập.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li>Mỗi bàn đầu (hoặc 1 bộ cho thầy + camera chiếu): pin AA 1,5 V <b>để hở</b>, đồng hồ vạn năng số đặt thang <b>20 V DC</b>, que đỏ cắm V, que đen cắm COM, 1 đoạn dây đồng 30 cm bóc vỏ hai đầu và một đoạn giữa, băng dính để quấn dây vào cực (+).</li>
+  <li>Thử trước ở nhà: lần 3 có thể nhảy 0,00 ↔ ±0,01 V — đó là nhiễu của đồng hồ, cứ ghi đúng số lớp thấy.</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net). Không có mạng thì công thức hiện dạng ký hiệu đô-la thô — mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li>Cuối tiết làm <b>đề 1215 "Kiểm tra nhanh — Bài 20. Điện thế"</b> (20 câu, 15 phút, mục Lý thuyết id 198) trên điện thoại: màn m15 có mã QR (cao 62% màn để quét từ xa) (đã giải mã lại, ra đúng <code>thachlab.id.vn/kiem-tra/lam/?id=1215&amp;item=198</code>) và số đề để gõ tay ở trang Quét mã. Hỏi trước lớp có đủ điện thoại + mạng không; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li><b>PhET "Điện tích và điện trường"</b> (cần mạng, bản tiếng Việt): mở sẵn <b>hai tab</b> trước giờ. Tab 1 để trống (màn m5). Tab 2 xếp sẵn hai hàng điện tích, mỗi hàng 8–10 điện tích, cách nhau 2 m: hàng $+1$ nC bên trái, hàng $-1$ nC bên phải. Bật "Lưới" và "Trị số", lấy công cụ "Mặt đẳng thế" ra giữa (màn dự phòng m7). Nút "Mở PhET" trên màn mở một tab mới trống, nên ở màn m7 chuyển sang tab 2 đã xếp sẵn; kéo tay 16–20 điện tích trong giờ mất khoảng 1 phút.</li>
+  <li><b>Chiếu tivi 50 inch :</b> 30 màn chính và 4 màn dự phòng (bấm G mới hiện), mỗi màn một ý, không quá 40 chữ. Trên tivi đầu màn chỉ có trang Tập, số Ghi chú, số Câu; <b>phím G</b> hiện thêm "bước · phút" và màn dự phòng. Cỡ chữ tính theo chiều cao màn: chữ thường = 5,2% chiều cao (khoảng 3,2 cm trên tivi 50"), nhãn trong hình khoảng 3,5% (khoảng 2,2 cm). Mở toàn màn hình (F11 hoặc ⌃⌘F) — thanh địa chỉ ăn mất chiều cao làm chữ nhỏ lại. Trước giờ ngồi thử ở bàn cuối: màn nào không đọc được thì ghi lại để chỉnh.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ cần ghi vào khung ghi của Tập. Đọc to tên hàng: "hàng Công thức, ghi…".</li>
+  <li><b>Hai clip thí nghiệm</b> (d2 khay nước muối ở phần 5; d1 vôn kế cận cảnh là màn dự phòng, bấm G mới thấy, dùng khi bàn cuối không thấy số; cần mạng): clip nằm bên trái cao hết màn, cột phải hiện chữ to. Clip mới gần vuông, có giọng đọc và phụ đề dưới hình (nhớ mở tiếng tivi). d1 chạy khoảng 38 giây (pin trước, dây đồng sau), d2 khoảng 30 giây (dời ngang ở x = 4 cm trước, rồi đổi $x$); mỗi clip <b>tự dừng 3 lần</b>: cột phải hiện số vừa đo + câu hỏi cho lớp đoán. <b>Enter</b> (hoặc Space, bấm vào clip, nút ▶) = phát tiếp; nút ↺ xem lại đoạn vừa chiếu; lần dừng cuối Enter sang màn sau. Trước giờ tới từng màn bấm ▶ rồi ↺ để máy tải sẵn. Rời màn thì clip tự dừng.</li>
+  <li>Cột "Lớp đo" ở màn m3 gõ chữ được: bấm vào ô, gõ số lớp đọc được, Enter. Chữ to để bàn cuối thấy — màn đồng hồ vạn năng thật quá nhỏ với bàn cuối.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu, <b>G</b> bật/tắt dòng giáo viên, dòng gợi ý phím và màn dự phòng (máy nhớ lựa chọn) (bút trình chiếu thường gửi PageDown/PageUp).</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời của Tập in</small></h2>
+<table>
+<thead><tr><th>Sau phần</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>Ghi chú 1</td><td>cau8m</td><td>Câu 8 (tr.58): <b>A</b></td></tr>
+<tr><td>Ghi chú 2</td><td>cau1, cau4</td><td>Câu 1 (tr.59): <b>A</b> · Câu 4 (tr.59): <b>D</b></td></tr>
+<tr><td>Ghi chú 3</td><td>cau2</td><td>Câu 2 (tr.60): <b>D</b></td></tr>
+<tr><td>Ghi chú 5</td><td>cau3, m9, cau6</td><td>Câu 3 (tr.61): <b>B</b> · Câu 5 (tr.61): <b>C</b> · Câu 6 (tr.61): <b>B</b></td></tr>
+<tr><td>tự làm</td><td>cau7</td><td>Câu 7 (tr.61): <b>A</b></td></tr>
+</tbody>
+</table>
+
+<h2>Trình tự <small>bản 28/12/2026, khớp Tập</small></h2>
+<table>
+<thead><tr><th>Phần của Tập</th><th>Màn</th><th>Phút</th><th>Trong Tập</th></tr></thead>
+<tbody>
+<tr><td>Câu hỏi mở: con chim</td><td>m2a, m2b</td><td>0–2</td><td>tr.57 · Dự đoán</td></tr>
+<tr><td>1. Công của lực điện (nhắc lại)</td><td>ht, g1, v1, cau8m</td><td>2–4</td><td>tr.57 · Ghi chú 1; Câu 8 (tr.58)</td></tr>
+<tr><td>2. Điện thế</td><td>g2, m5 (PhET), g2b, v2</td><td>4–9</td><td>tr.58 · Ghi chú 2</td></tr>
+<tr><td>Câu 1, Câu 4</td><td>cau1, cau4</td><td>9–11</td><td>tr.59</td></tr>
+<tr><td>3. Hiệu điện thế</td><td>g3, g3b, v3</td><td>11–14</td><td>tr.59 · Ghi chú 3</td></tr>
+<tr><td>Câu 2</td><td>cau2</td><td>14–15</td><td>tr.60</td></tr>
+<tr><td>4. Vôn kế đo hiệu điện thế</td><td>m3, g4</td><td>15–18</td><td>tr.60 · Ghi chú 4</td></tr>
+<tr><td>5. Liên hệ giữa cường độ điện trường và hiệu điện thế</td><td>d2 (clip), d3, m8, g5, v5</td><td>18–23</td><td>tr.60, 61 · Ghi chú 5</td></tr>
+<tr><td>Câu 3, 5, 6</td><td>cau3, m9, cau6</td><td>23–27</td><td>tr.61</td></tr>
+<tr><td>Tự làm: Câu 7</td><td>cau7</td><td>27–29</td><td>tr.61</td></tr>
+<tr><td>Khép bài: con chim</td><td>m13</td><td>29–30</td><td>tr.57 · Dự đoán</td></tr>
+<tr><td>Đề 1215, về nhà</td><td>m15, m16</td><td>30–45</td><td>điểm trên web</td></tr>
+</tbody>
+</table>
+<p class="nho">m0 là màn tên bài. Bài mẫu là Ví dụ của Ghi chú 3 và 5. Dự phòng: d1 (clip vôn kế), m7 (PhET đi dọc, đi ngang), m12 (hai bản 4 cm, 200 V), m14 (nhớ lại cả bài). Tiết dày: thiếu giờ thì xem mục cuối trang.</p>
+
+<h2>Câu hỏi mở <small>phút 0–2 · tr.57 · Dự đoán</small></h2>
+<ul>
+  <li><span class="k">Gợi mở:</span> "Người đứng đất chạm dây thì chết. Chim cũng chạm dây. Khác nhau ở đâu?" Khoanh vào Tập, viết dòng Dự đoán. Màn không có ô đáp án: ghi tỉ lệ biểu quyết lên góc bảng, cuối giờ quay lại.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A (chân chim cách điện): hỏi lại "thế sao chim chạm cả dây lẫn cột thì chết?". Chọn B: dây trần, chạm mặt dây vẫn có điện. Chọn D: 500 kV lớn hơn 220 V hơn hai nghìn lần.</div>
+
+<h2>Ghi chú 1 · Công của lực điện (nhắc lại) <small>phút 2–4 · tr.57</small></h2>
+<ul>
+  <li>Màn ht: hỏi miệng, so với trọng lực: trượt dốc thẳng hay lượn vòng, công như nhau. Màn g1 ghi hai công thức và dấu của $d$; làm kĩ dòng $d$ để phần 5 khỏi giảng lại.</li>
+  <li>Màn v1: $3{,}0\cdot10^{-7}$ J, thế năng giảm bấy nhiêu.</li>
+  <li>Màn Câu 8 (30 giây, câu mới 28/12, chưa có trên web): nhìn dấu của $q$ trước, đổi cm ra m sau.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> lấy $d$ là độ dài đường đi; quên đổi cm sang m.</div>
+
+<h2>Ghi chú 2 · Điện thế <small>phút 4–11 · tr.58</small></h2>
+<ul>
+  <li>Màn g2: "thế năng của một culông". Ví dụ bậc cầu thang: đặt quả bóng hay cái tủ lên, độ cao bậc vẫn vậy, nên $V$ là của điểm, không của điện tích.</li>
+  <li>Màn m5 (PhET tab 1): biểu quyết "dương hay âm?" rồi mới đặt $+1$ nC, kéo "Mặt đẳng thế" ra cách 1 m: khoảng $+9$ V. Đổi $-1$ nC: khoảng $-9$ V. Kéo ra xa: về $0$. Màn g2b ghi Lưu ý.</li>
+  <li>Màn v2: $80$ V; $-2{,}4\cdot10^{-7}$ J. Câu 1 và Câu 4 hỏi lại đúng ý "đổi $q$ thì $V$ giữ nguyên".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đặt electron vào thì nghĩ $V$ đổi dấu (Câu 1 chọn B, Câu 4 chọn A).</div>
+
+<h2>Ghi chú 3 · Hiệu điện thế <small>phút 11–15 · tr.59</small></h2>
+<ul>
+  <li>Màn g3b, dòng đổi mốc: "tầng 3 cao bao nhiêu thì tuỳ tính từ sân hay tầng hầm, nhưng tầng 3 cao hơn tầng 2 bao nhiêu thì không đổi".</li>
+  <li>Màn v3 (bài mẫu): $40$ V; $-6{,}4\cdot10^{-18}$ J $=-40$ eV. Nhấn: electron có $q=-e$, giữ đủ hai dấu. Câu 2: $+8{,}0\cdot10^{-18}$ J.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> quên $q$ của electron âm; đảo thứ tự $V_M-V_N$; cộng hai điện thế (Câu 2 chọn B, C).</div>
+
+<h2>Ghi chú 4 · Vôn kế đo hiệu điện thế <small>phút 15–18 · tr.60</small></h2>
+<ul>
+  <li>Pin 1,5 V, đồng hồ thang 20 V DC, dây đồng quấn vào cực (+). Làm lần 1, lớp đọc số, ghi bảng Kết quả trong Tập; gõ vào cột "Lớp đo" trên màn m3, rồi bấm "Mở minh hoạ lần 1–2".</li>
+  <li>Trước lần 2 hỏi miệng "đổi hai que thì số chỉ thế nào?". Trước lần 3 biểu quyết A–D, làm thật, ghi số, rồi mở.</li>
+  <li>Màn g4: ghi Rút ra. Dây nối cực (+) không có dòng nên mọi điểm cùng $V$, lần 3 ra 0.</li>
+  <li>Bàn cuối không thấy số hoặc thiếu dụng cụ: bấm G, chiếu clip d1, rồi tắt G, quay lại.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A (1,5 V) vì "dây nối với cực dương thì có 1,5 V"; chọn D vì nghĩ hiệu tăng theo khoảng cách.</div>
+
+<h2>Ghi chú 5 · Liên hệ giữa cường độ điện trường và hiệu điện thế <small>phút 18–27 · tr.60, 61</small></h2>
+<ul>
+  <li>Màn d2 (clip khay): đoán trước khi que đỏ dời song song lá đồng (đáp án C, gần như không đổi). Màn d3: hỏi "$x$ gấp đôi thì $V$…?", mở, ghi hàng Thấy được.</li>
+  <li>Màn m8, chưa hiện công thức: "Ghi chú 1 có công thức công nào?" → mở $qEd$; "Ghi chú 3?" → mở $qU_{MN}$; lớp tự ghép rồi mở. Màn g5 ghi Khái niệm mới, Công thức.</li>
+  <li>Màn v5 (bài mẫu): $3{,}0\cdot10^3$ V/m; $36$ V. Câu 3: $5{,}4$ V. Câu 6: $U=30-120=-90$ V, công dương.</li>
+  <li>Câu 5 (màn m9): chỉ góc $\alpha$ trên hình trước khi biểu quyết. Đáp án C ($25$ V). Sau khi mở hỏi: "MN phải nằm thế nào để $U=0$?" Đúng lần đầu dưới 50%: giảng lại hình chiếu rồi mới đi tiếp.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 5: A ($50$ V) nhân thẳng độ dài; B ($43{,}3$ V) dùng $\sin$. Câu 6: A quên dấu của electron, C lấy $30$ V làm hiệu điện thế.</div>
+
+<h2>Tự làm, khép bài, đề 1215 <small>phút 27–30 · đề 30–45</small></h2>
+<ul>
+  <li>Màn cau7 (Câu 7): làm một mình 2 phút. Mốc ở bản dương nên M có điện thế âm: $-90$ V; $U_{+-}$ vẫn $120$ V. Tỉ lệ đúng câu này là số đo chính của tiết.</li>
+  <li>Màn m13: Enter mở "C. hai chân cùng dây, $U\approx0$", hỏi "chim chạm cả dây lẫn cột thì sao?", rồi mở "người đứng đất". Lớp lật tr.57, dòng Dự đoán: ghi đáp án, đúng/sai; đánh dấu Mục tiêu.</li>
+  <li>Chiếu mã QR, cả lớp quét, làm đề 1215 trong 15 phút, xem điểm trên web. Đọc màn "Về nhà".</li>
+</ul>
+<div class="sai"><b>Đề 1215 so với phần học trên lớp:</b> câu 5, 6, 18 (thay điện tích tại một điểm) theo Ghi chú 2; câu 2 (J/C), 12 (đổi mốc), 11 (eV) theo Ghi chú 2, 3; câu 17 (khay nước muối) theo Câu 3. Câu 10 (con chim) và câu 16 (vôn kế ba lần chạm) hỏi lại đúng hai tình huống vừa chữa nên đo "nhớ lại", chưa đo "chuyển sang tình huống mới".</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu tính số, số liệu khác mọi câu đã chữa · lấy $e=1{,}6\cdot10^{-19}$ C</small></h2>
+<ol>
+<li>Đặt $q_1=4\ \mu\text{C}$ tại M thì thế năng $24\ \mu\text{J}$. Thay bằng $q_2=-2\ \mu\text{C}$ tại M. $V_M$ và thế năng của $q_2$: A. $-6$ V; $+12\ \mu$J · B. $6$ V; $12\ \mu$J · C. $6$ V; $-12\ \mu$J · D. $-12$ V; $24\ \mu$J</li>
+<li>Electron đi từ M ($V_M=5$ V) đến N ($V_N=80$ V). Công của lực điện: A. $+1{,}2\cdot10^{-17}$ J · B. $-1{,}2\cdot10^{-17}$ J · C. $+1{,}36\cdot10^{-17}$ J · D. $-1{,}36\cdot10^{-17}$ J</li>
+<li>Hai bản song song cách $5$ cm, nối nguồn $150$ V, mốc ở bản âm. Điện thế tại điểm cách bản âm $2$ cm: A. $90$ V · B. $6000$ V · C. $150$ V · D. $60$ V</li>
+<li>$E=500$ V/m; $MN=8$ cm hợp với đường sức góc $60^\circ$, N lệch theo chiều đường sức. $U_{MN}$: A. $40$ V · B. $20$ V · C. $34{,}6$ V · D. $-20$ V</li>
+<li>Hai bản ở câu 3 nhưng mốc ở bản dương. Điện thế tại điểm cách bản âm $2$ cm và $U_{+-}$: A. $60$ V; $150$ V · B. $90$ V; $-150$ V · C. $-90$ V; $150$ V · D. $-90$ V; $0$ V</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>C</td><td>$V_M=24/4=6$ V; $W_2=(-2)(6)=-12\ \mu$J</td><td>A: cho $V$ đổi dấu theo $q$ · B: quên dấu $q_2$ · D: giữ $W$, chia cho $q_2$</td></tr>
+<tr><td>2</td><td>A</td><td>$U_{MN}=5-80=-75$ V; $A=(-1{,}6\cdot10^{-19})(-75)=+1{,}2\cdot10^{-17}$ J</td><td>B: sai một dấu · C, D: cộng $5+80$</td></tr>
+<tr><td>3</td><td>D</td><td>$E=150/0{,}05=3000$ V/m; $V=3000\cdot0{,}02=60$ V</td><td>A: dùng 3 cm tới bản dương · B: không đổi cm ra m · C: lấy cả $U$</td></tr>
+<tr><td>4</td><td>B</td><td>$d=8\cos60^\circ=4$ cm; $U=500\cdot0{,}04=20$ V</td><td>A: nhân thẳng MN · C: dùng $\sin$ · D: sai dấu $d$</td></tr>
+<tr><td>5</td><td>C</td><td>Điểm cách bản dương 3 cm, thấp hơn $3000\cdot0{,}03=90$ V: $V=-90$ V; $U_{+-}=150$ V</td><td>A: giữ $V$ khi đổi mốc · B: đảo thứ tự hai bản · D: tưởng đổi mốc thì $U=0$</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: để Câu 4, Câu 6 về nhà; v1 hỏi miệng; bỏ PhET m5, đọc thẳng Lưu ý. Không cắt giờ làm đề 1215 — học sinh chưa xong thì làm nốt ở nhà trong ngày.</li>
+  <li>Dư: bấm G, chọn màn dự phòng m7 (PhET), m12 (hai bản 4 cm, 200 V) hoặc m14 (nhớ lại cả bài).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào (hỏi 2–3 em bàn cuối sau tiết); nhãn trong hình (12 V, M, N, α) có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu ở Câu 5 (MN xiên); <b>tỉ lệ đúng Câu 7 (tự làm)</b>; câu 9 và 20 của đề 1215. Ghi chú 2, 3 có chép kịp trong 11 phút không.</li>
+  <li>Đề 1215: điểm trung bình lớp, câu sai nhiều nhất, số em chưa nộp kịp trong 15 phút.</li>
+  <li>Phần nào vượt mốc phút; màn nào chữ nhỏ ở cuối lớp.</li>
+</ul>
+</body>
+</html>

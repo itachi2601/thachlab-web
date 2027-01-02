@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lực tương tác giữa hai điện tích · trên lớp</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js"></script>
+<style>/* Bản chiếu cho TIVI 50 inch: một cột, mỗi màn một ý, cỡ chữ tính theo chiều cao màn (vh)
+   nên lên 1080p hay 4K chữ vẫn chiếm cùng tỉ lệ. Chữ thường = 5,2% chiều cao màn (~3,2 cm trên tivi 50"). */
+/* Màu = token nền sáng của web (app/globals.css, docs/MAU-NEN-SANG.md): ink/muted/primary/ok/warn/danger.
+   Lệch có chủ ý: nền trắng (web #f5f7fa) và đường kẻ đậm hơn (web rgba .10) để rõ trên tivi xa 6–8 m. */
+:root{
+  --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:rgba(15,23,42,.2);
+  --accent:#1d4ed8; --ok:#047857; --ok-bg:#ecfdf5; --no:#b91c1c; --warn-bg:#fffbeb; --warn:#b45309;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}  /* iPad/iPhone không tự phóng chữ */
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:min(5.2vh,2.95vw);line-height:1.32}
+.man{height:100vh;scroll-snap-align:start;padding:2.5vh 4vw 2vh;display:flex;flex-direction:column;gap:1.6vh;border-bottom:4px solid var(--line);overflow:hidden}
+.top{display:flex;align-items:center;gap:.8em;font-size:.62em;color:var(--muted);font-weight:700}
+.top .so{color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+.top .tap{margin-left:auto}
+.tap{display:inline-block;font-weight:800;color:var(--warn);background:var(--warn-bg);border:3px solid #e8b04a;border-radius:999px;padding:.05em .7em;white-space:nowrap;font-size:1.15em}
+h1,h2{margin:0;line-height:1.15}
+h1{font-size:2.4em} h2{font-size:1.3em}
+p{margin:0}
+ul{margin:0;padding-left:1.1em} li{margin:.12em 0}
+/* ul.cap = ý mẹ (đậm) + ý con thụt vào, đầu dòng ◦ (không dùng gạch "–": dễ nhầm dấu âm trước kí hiệu/số, thầy chốt 19/12/2026): mỗi ý một dòng, phân cấp (thầy chốt 18/12/2026) */
+/* ul.sai = giải thích phương án sai, mỗi phương án một dòng (thầy chốt 18/12/2026) */
+ul.sai{list-style:none;padding-left:0} ul.sai li{margin:.05em 0}
+ul.cap>li{font-weight:700} ul.cap ul{font-weight:400;list-style:"◦  ";padding-left:1.3em}
+.giua{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6vh}
+.hoi{font-weight:800}
+/* Đề bài: lời chữ thường, chỉ thông số (.ts, de_bai.py gắn lúc build) và nhãn "Câu n." đậm (thầy chiếu thử tivi, 23/12/2026) */
+.hoi.de-c{font-weight:400} .hoi.de-c b,.ts{font-weight:800} .ts{white-space:nowrap} .ts .katex{font-weight:700}
+.ts .katex .mathnormal{font-weight:700}
+ol.opt{list-style:none;margin:0;padding:0;display:grid;gap:.7vh}
+ol.opt li{border:4px solid var(--line);border-radius:14px;padding:.12em .55em}
+ol.opt li b{display:inline-block;min-width:1.5em}
+ol.opt.hang{grid-template-columns:repeat(4,1fr);text-align:center}
+ol.opt.hang li b{min-width:0;margin-right:.3em}
+.lo .dung{border-color:var(--ok);background:var(--ok-bg)}
+button.mo,a.mo,button.vn{align-self:flex-start;display:inline-block;text-decoration:none;font:inherit;font-size:.68em;font-weight:800;color:#fff;background:var(--accent);
+  border:0;border-radius:999px;padding:.35em 1.1em;cursor:pointer;min-height:44px}
+button.mo[aria-expanded="true"]{background:#94a3b8}
+button.vn.phu{background:#64748b}
+.nut{display:flex;gap:.6em;flex-wrap:wrap}
+.an[hidden]{display:none}
+.an{border-left:10px solid var(--ok);background:var(--ok-bg);border-radius:0 14px 14px 0;padding:.25em .7em}
+.an.nhap{border-color:var(--warn);background:var(--warn-bg)}
+.nho{font-size:.7em;color:var(--muted)}
+.fig{display:flex;justify-content:center;min-height:0}
+.fig svg{height:100%;width:auto;max-width:100%;color:var(--ink)}
+/* chữ gạch chân xanh = đúng chữ của ô trống trong Tập (mục 19 góp ý) */
+.o{color:var(--accent);text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.14em}
+.hai{flex:1;min-height:0;display:flex;gap:3vw;align-items:center}
+.hai>.fig{flex:none;width:44%;height:100%;align-items:center}
+.hai>.ben{gap:1.6vh}
+ol.opt.hai-cot{grid-template-columns:1fr 1fr}
+.gian{flex:1;min-height:0} .gian svg{height:100%}
+.f4 svg{height:100%}
+/* Khung "phải nhớ" giống trang bài trên web (app/globals.css .tl-fx/.tl-keep, thầy chốt 21/10/2026): viền màu mực,
+   nền surface-2, huy hiệu tròn 📌 ở góc phải trên. Nét viền 4px thay 2px của web để rõ trên tivi.
+   .fx = công thức (tuỳ chọn .ten tên công thức, ul.dn bảng "trong đó" như .tl-fx-def) · .chot = Chốt mục (.nhan + 🎯 .chot-h)
+   .bay = bẫy ⚠️ (.tl-trap, màu warn) · .kw = dòng 🔑 từ khoá in đậm ngay dưới tiêu đề mục, chép đúng chữ của web. */
+.fx,.chot,.bay{position:relative;border:4px solid var(--ink);border-radius:16px;background:#eef1f6;padding:.12em .6em .1em;margin-top:.32em}
+.fx{padding-left:1em;padding-right:1em}  /* chừa chỗ huy hiệu 📌, công thức vẫn giữa khung */
+.fx::before,.chot::before,.bay::before{content:"📌";position:absolute;top:-.5em;right:.5em;width:1.24em;height:1.24em;display:grid;place-items:center;
+  border-radius:50%;background:#fff;border:4px solid var(--ink);font-size:.82em;line-height:1;transform:rotate(8deg)}
+.bay{border-color:var(--warn);background:#fff8ec} .bay::before{content:"⚠️";border-color:var(--warn)}
+.fx{font-size:1.45em;text-align:center}
+.fx .ten,.chot .nhan,.bay .nhan{font-size:.62em;font-weight:800;text-align:left;padding-right:2em}
+.fx ul.dn{list-style:none;font-size:.62em;margin:.3em 0 0;padding:.3em 0 0;border-top:3px dashed var(--line);display:grid;grid-template-columns:max-content 1fr;gap:.15em .5em;text-align:left}
+.fx ul.dn>li{display:contents} .fx ul.dn .ky{text-align:right;white-space:nowrap} .fx ul.dn .ky::after{content:" :"}
+.chot .chot-h{font-weight:700;margin:.15em 0 .3em}
+.kw{font-weight:800}
+/* Hình lấy từ trang bài (<!--HINHn-->, build.py): ảnh <img> cũng vừa khung như SVG; .hso = "Hình n" đúng số trên web */
+.fig img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.fig .h3d{height:100%;max-width:100%} .fig .h3d>img{height:100%!important;object-fit:contain}  /* ảnh 3D + lớp vectơ: cùng thu vừa khung nên không lệch nhau */
+.fig{position:relative} .hso{position:absolute;left:0;bottom:0;font-size:.55em;color:var(--muted);font-weight:700}
+table{border-collapse:collapse;width:100%}
+th,td{border:3px solid var(--line);padding:.12em .4em;text-align:left;vertical-align:middle}
+th{background:#eef2f7;font-size:.8em}
+td.trong{min-width:4.5em;font-weight:800;color:var(--accent);text-align:center;outline:none}
+td.trong:focus{background:#eef4ff}
+td.ns{color:var(--ok);font-weight:400;text-align:center}
+/* màn clip: video dọc 9:16 bên trái cao hết màn, cột phải chữ to (câu hỏi ở điểm dừng) — N8, V2, V12 */
+.vg{flex:1;min-height:0;display:flex;gap:3vw}
+.vg video{height:100%;aspect-ratio:9/16;flex:none;background:#000;border-radius:12px;cursor:pointer}
+.vg.ngang{gap:2.5vw}
+.vg.ngang video{height:auto;width:min(60vw,calc(78vh*16/9));aspect-ratio:16/9;align-self:center}
+/* clip gần vuông 1000×972: phụ đề một dòng NGAY DƯỚI hình, tối đa nửa màn để cột câu hỏi không bị ép (N8) */
+.vg.vuong{gap:2.5vw}
+.vk{flex:none;width:min(48vw,calc(70vh*1000/972));align-self:center;display:flex;flex-direction:column;gap:.8vh}
+.vk video{height:auto;width:100%;aspect-ratio:1000/972}
+.pd{margin:0;min-height:1.35em;font-size:.68em;line-height:1.35;font-weight:600;text-align:center}
+.ben{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.buoc{display:none;flex-direction:column;gap:2vh} .buoc.hien{display:flex}
+.nhin{font-weight:800;border-left:10px solid var(--accent);padding-left:.5em}
+.so-lon{font-size:1.45em;font-weight:800;color:var(--accent)}
+.bang td,.bang th{text-align:center}
+/* bảng bốn ý Đúng/Sai: câu dài → canh trái, chữ gần cỡ thân màn (N8, C2) */
+.bang.ds .katex{white-space:nowrap} .bang.ds td{text-align:left;font-size:.94em;padding:.12em .4em} .bang.ds td:first-child{font-weight:800;width:2em}
+.vnut{display:flex;align-items:center;gap:.6em}
+.moc{display:flex;gap:.35em;margin-left:.4em} .moc i{width:.5em;height:.5em;border-radius:50%;border:3px solid var(--accent)} .moc i.qua{background:var(--accent)}
+.qr svg{display:block;height:62vh;width:auto;margin:0 auto}
+.made{font-size:1.5em;text-align:center}
+.made b{color:var(--accent)}
+/* N1, N4: dòng giáo viên + màn dự phòng ẩn trên tivi, phím G bật (khung.js gắn .gv-chi) */
+.top .gv-chi,.man.du-phong{display:none}
+body.gv .top .gv-chi{display:inline} body.gv .man.du-phong{display:flex}
+.dk{display:none} body.gv .dk{display:block}  /* dòng gợi ý phím đè chữ đáy màn → chỉ hiện ở chế độ G */
+.man.du-phong .top .so::before{content:"Dự phòng · "}
+.dk{position:fixed;right:12px;bottom:10px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+@media (max-width:760px){
+  html{scroll-snap-type:none}
+  body{font-size:18px}
+  .man{height:auto;min-height:0;padding:18px 16px 22px;overflow:visible}
+  .fig,.gian{height:auto!important;flex:none} .hai{flex-direction:column} .hai>.fig{width:100%;height:auto} .fig svg{width:100%;height:auto}
+  .vg{flex-direction:column} .vg video{height:70vh;align-self:center} .vg.ngang video{height:auto;width:100%} .vk{width:100%} .vk video{height:auto}
+  ol.opt.hang{grid-template-columns:1fr 1fr}
+  .qr svg{height:auto;width:100%;max-width:320px}
+  .top{flex-wrap:wrap}
+  .dk{display:none}
+}
+@media print{html{scroll-snap-type:none}.man{height:auto;page-break-after:always}button.mo,a.mo,.dk,video,.vnut{display:none}.buoc{display:flex}.an[hidden]{display:block}.top .gv-chi{display:inline}.man.du-phong{display:flex}}
+
+/* riêng bài (chuyen-khung.py tách từ CSS cũ) */
+.f1{height:58vh}
+.f2{height:50vh}
+.f3{height:54vh}
+.f4{height:54vh}
+.f5{height:54vh}
+.f6{height:54vh}
+.fig svg text{font-size:16px}
+.f6 svg text{font-size:18px}
+.f1 svg text{font-size:16px}
+@media (max-width:760px){.f1,.f2,.f3,.f4,.f5,.f6,.gian{height:auto;flex:none}}
+.gh{display:grid;grid-template-columns:6.2em 1fr;gap:.7em .7em;margin:0;align-items:baseline}
+.gh dt{font-size:.8em;font-weight:800;color:var(--accent)} .gh dd{margin:0;line-height:1.45}
+.gh .fx{margin-top:0;line-height:1.5;font-size:1.15em} .gh .fx .katex{white-space:nowrap} .fx{padding-bottom:.35em} .kq td,.kq th{padding:.2em .4em} .kq th{font-size:.8em}
+.ben .gh{grid-template-columns:1fr;gap:.15em} .ben .gh dd{margin-bottom:.5em}
+@media (max-width:760px){.gh{grid-template-columns:1fr;gap:.2em}.gh dd{margin-bottom:.6em;min-width:0}.gh .fx{font-size:1em;overflow-x:auto}.kq{display:block;overflow-x:auto}}
+.de{border:4px solid var(--line);border-radius:14px;padding:.2em .6em}
+.gh ul{margin:0}
+.kq{border-collapse:collapse} .kq td,.kq th{border:2px solid var(--line);text-align:left}
+</style>
+
+
+<!-- Nguồn: theory.html bài 35 (Lực tương tác giữa hai điện tích) + Tập bài 16 (tr.1–14: Dự đoán, Ghi chú 1–6, Câu 1–7 theo khung-tap.json); tên phần, tên hàng của màn ghi lấy ở bang-ghi.json;
+     dấu TAP:ten = hình hinh-l11-bai16.mjs của Tập (build_tren_lop.py).
+     Clip tn-l11-coulomb-01 (clips/coulomb1_vuong.py): bắt 11,7, dừng 16,1 · 22,1 · hết 28,3; clip tn-l11-coulomb-02 (clips/coulomb2_vuong.py): bắt 0,4, dừng 17,6 · 31,4 · hết 38,0. -->
+
+<!-- ================= Mở bài ================= -->
+
+<section class="man" id="m0" data-buoc="0">
+  <div class="top"><span class="so">Vật lí 11 · Bài 16</span><span>30 phút học · 15 phút đề</span><span class="tap">Tập bài 16 · tr.1</span></div>
+  <div class="giua">
+    <h1>Lực tương tác giữa hai điện tích</h1>
+    <p class="hoi">Hôm nay trả lời được:</p>
+    <ul>
+      <li>Điện từ đâu ra khi tay chạm kệ sắt?</li>
+      <li>Lực giữa hai điện tích: $F=k\dfrac{|q_1q_2|}{\varepsilon r^2}$</li>
+      <li>Tổng hợp lực điện; điện tích đứng yên ở đâu?</li>
+    </ul>
+    <p class="nho">Đoán trước, giơ tay, rồi mới mở đáp án.</p>
+  </div>
+  <p class="nho">Mô phỏng: PhET Interactive Simulations, ĐH Colorado Boulder (CC BY 4.0) · Phím → ← sang màn · Enter mở ô kế tiếp</p>
+</section>
+
+<section class="man" id="m1" data-buoc="2">
+  <div class="top"><span class="so">2/11 · Câu hỏi mở</span><span>phút 0–2 · khoanh, đáp án cuối tiết</span><span class="tap">tr.1 · Dự đoán</span></div>
+  <p class="hoi">Đẩy xe qua sàn nhựa ở siêu thị, chạm tay vào kệ sắt: tách! Cú giật nhẹ ấy đến từ đâu?</p>
+  <div class="hai">
+    <div class="fig f1"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 300 196" role="img" aria-label="Người chạm tay vào kệ sắt ở siêu thị"><line x1="8" y1="186" x2="292" y2="186" stroke="#1c2540" stroke-width="2.02"/><line x1="16" y1="186" x2="8" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="34" y1="186" x2="26" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="52" y1="186" x2="44" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="70" y1="186" x2="62" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="88" y1="186" x2="80" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="106" y1="186" x2="98" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="124" y1="186" x2="116" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="142" y1="186" x2="134" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="160" y1="186" x2="152" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="178" y1="186" x2="170" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="196" y1="186" x2="188" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="214" y1="186" x2="206" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="232" y1="186" x2="224" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="250" y1="186" x2="242" y2="194" stroke="#5b6478" stroke-width="1.8"/><line x1="268" y1="186" x2="260" y2="194" stroke="#5b6478" stroke-width="1.8"/><rect x="206" y="34" width="70" height="152" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><line x1="206" y1="76" x2="276" y2="76" stroke="#1c2540" stroke-width="2.02"/><line x1="206" y1="118" x2="276" y2="118" stroke="#1c2540" stroke-width="2.02"/><line x1="206" y1="156" x2="276" y2="156" stroke="#1c2540" stroke-width="2.02"/><text x="241" y="26" fill="#1c2540" font-size="22.4" text-anchor="middle">kệ sắt</text><circle cx="70" cy="44" r="14" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><line x1="70" y1="58" x2="70" y2="130" stroke="#1c2540" stroke-width="2.02"/><line x1="70" y1="130" x2="54" y2="180" stroke="#1c2540" stroke-width="2.02"/><line x1="70" y1="130" x2="86" y2="180" stroke="#1c2540" stroke-width="2.02"/><line x1="70" y1="80" x2="182" y2="96" stroke="#1c2540" stroke-width="2.02"/><line x1="70" y1="80" x2="40" y2="112" stroke="#1c2540" stroke-width="2.02"/><rect x="40" y="178" width="22" height="8" fill="#1c2540"/><rect x="78" y="178" width="22" height="8" fill="#1c2540"/><path d="M184,96 L191,86 L196,104 L205,92" fill="none" stroke="#b3261e" stroke-width="2.3"/><text x="176" y="74" fill="#b3261e" font-size="22.4" text-anchor="middle">tách!</text></svg></div>
+    <div class="ben">
+      <ol class="opt">
+        <li><b>A.</b> Có sẵn trong sàn nhà, truyền qua đế giày vào người</li>
+        <li><b>B.</b> Đế giày, quần áo cọ xát làm electron dời từ vật này sang vật kia</li>
+        <li><b>C.</b> Cơ thể tự sinh ra điện tích mới mỗi khi bước đi</li>
+      </ol>
+      <p class="nho">Khoanh vào Tập, viết "Vì sao?". Đáp án: cuối tiết.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1. Nhiễm điện và thuyết electron ================= -->
+
+<section class="man" id="ht" data-buoc="3">
+  <div class="top"><span class="so">3/11 · Hiện tượng</span><span>phút 2</span><span class="tap">tr.1 · Ghi chú 1</span></div>
+  <h2>1. Nhiễm điện và thuyết electron</h2>
+  <div class="giua">
+    <p class="hoi">Nhận ra một vật đã nhiễm điện bằng dấu hiệu nào?</p>
+    <button class="mo" data-mo="ht0">Mở</button>
+    <div class="an" id="ht0" hidden><p>Vật nhiễm điện hút vật nhẹ, hút hoặc đẩy vật nhiễm điện khác, có thể phóng tia lửa.</p></div>
+    <p class="nho">Vì sao vật đang trung hoà lại thành nhiễm điện?</p>
+  </div>
+</section>
+
+<section class="man" id="g1" data-buoc="4">
+  <div class="top"><span class="so">4/11 · Ghi</span><span>phút 2–3</span><span class="tap">tr.1 · Ghi chú 1</span></div>
+  <h2>1. Nhiễm điện và thuyết electron</h2>
+  <div class="giua"><dl class="gh">
+      <dt>Khái niệm mới</dt><dd><p><b class="o">Thừa electron</b>: nhiễm điện <b class="o">âm</b></p><p><b class="o">Thiếu electron</b>: nhiễm điện <b class="o">dương</b></p><p>Điện tích là bội của điện tích nguyên tố:</p><div class="fx">$|q|=$ <b class="o">$n|e|$</b></div><p><b class="ts">$|e|=1{,}6\cdot10^{-19}$ C</b></p></dd>
+    </dl></div>
+</section>
+
+<section class="man" id="g1b" data-buoc="5">
+  <div class="top"><span class="so">5/11 · Ghi</span><span>phút 3–3,5</span><span class="tap">tr.1 · Ghi chú 1</span></div>
+  <h2>1. Nhiễm điện và thuyết electron</h2>
+  <div class="giua">
+    <p><b>Đặc điểm</b></p>
+    <table class="kq">
+      <tr><th>Cách nhiễm điện</th><th>Kết quả</th><th>Electron</th></tr>
+      <tr><td><b>Cọ xát</b></td><td>hai vật <b class="o">trái dấu</b></td><td><b class="o">sang vật kia</b></td></tr>
+      <tr><td><b>Tiếp xúc</b></td><td><b class="o">cùng dấu</b> vật đã nhiễm điện</td><td>qua <b class="o">chỗ chạm</b></td></tr>
+      <tr><td><b>Hưởng ứng</b></td><td>đầu gần <b class="o">trái dấu</b>, đầu xa <b class="o">cùng dấu</b></td><td>chỉ <b class="o">dời chỗ trong vật</b></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="man" id="v1" data-buoc="4">
+  <div class="top"><span class="so">4/11 · Ví dụ</span><span>phút 3,5–4,5 · tự làm 45 giây</span><span class="tap">tr.1 · Ghi chú 1 · Ví dụ</span></div>
+  <h2>1. Nhiễm điện và thuyết electron</h2>
+  <div class="giua">
+      <div class="de"><p>Một vật nhiễm điện <b class="ts">$-4{,}8$ nC</b>; <b class="ts">$|e|=1{,}6\cdot10^{-19}$ C</b>. Vật thừa hay thiếu bao nhiêu electron?</p></div>
+      <button class="mo" data-mo="v10">Mở lời giải</button>
+      <div class="an" id="v10" hidden><p>$q\lt0$ nên vật <b class="o">thừa</b> electron.</p></div>
+      <button class="mo" data-mo="v11">Mở tiếp</button>
+      <div class="an" id="v11" hidden><p>$n=\dfrac{|q|}{|e|}=\dfrac{4{,}8\cdot10^{-9}\ \text{C}}{1{,}6\cdot10^{-19}\ \text{C}}=$ <b class="o">$3{,}0\cdot10^{10}$</b> electron</p></div>
+      </div>
+</section>
+
+<section class="man" id="cau8m" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 8</span><span>phút 4,5–5 · 30 giây</span><span class="tap">tr.2 · Câu 8</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 8.</b> Đưa thanh nhiễm điện âm lại gần, không chạm, đầu M của thanh kim loại MN trung hoà. Khi đó</p>
+    <ol class="opt lo hai-cot">
+      <li data-dung><b>A.</b> M dương, N âm.</li>
+      <li><b>B.</b> M âm, N dương.</li>
+      <li><b>C.</b> M và N đều dương.</li>
+      <li><b>D.</b> M và N đều âm.</li>
+    </ol>
+    <button class="mo" data-mo="acau8m">Mở đáp án</button>
+    <div class="an" id="acau8m" hidden><p><b>A.</b> Hưởng ứng: electron bị đẩy từ M sang N; đầu gần trái dấu, đầu xa cùng dấu với thanh nhiễm điện.</p><ul class="nho sai"><li><b>B:</b> nhầm chiều electron bị đẩy</li><li><b>C, D:</b> thanh trung hoà, tổng điện tích bằng 0</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= 2. Thước nhựa, giấy vụn, lon nhôm ================= -->
+
+<section class="man" id="m3a" data-buoc="6">
+  <div class="top"><span class="so">6/11 · Thí nghiệm</span><span>phút 5–6 · giơ tay, chưa mở đáp án</span><span class="tap">tr.2 · Ghi chú 2</span></div>
+  <h2>2. Thước nhựa, giấy vụn, lon nhôm</h2>
+  <div class="hai">
+    <div class="fig f2 rong"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 300 160" role="img" aria-label="Thước nhựa đã cọ tóc đưa gần lon nhôm"><line x1="8" y1="150" x2="292" y2="150" stroke="#1c2540" stroke-width="2.02"/><line x1="16" y1="150" x2="8" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="34" y1="150" x2="26" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="52" y1="150" x2="44" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="70" y1="150" x2="62" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="88" y1="150" x2="80" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="106" y1="150" x2="98" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="124" y1="150" x2="116" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="142" y1="150" x2="134" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="160" y1="150" x2="152" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="178" y1="150" x2="170" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="196" y1="150" x2="188" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="214" y1="150" x2="206" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="232" y1="150" x2="224" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="250" y1="150" x2="242" y2="158" stroke="#5b6478" stroke-width="1.8"/><line x1="268" y1="150" x2="260" y2="158" stroke="#5b6478" stroke-width="1.8"/><rect x="58" y="22" width="26" height="104" rx="3" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="71" y="53" fill="#1c2540" font-size="26.88" text-anchor="middle">−</text><text x="71" y="81" fill="#1c2540" font-size="26.88" text-anchor="middle">−</text><text x="71" y="109" fill="#1c2540" font-size="26.88" text-anchor="middle">−</text><text x="71" y="16" fill="#1c2540" font-size="22.4" text-anchor="middle">thước nhựa</text><circle cx="210" cy="110" r="38" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><circle cx="210" cy="110" r="26" fill="none" stroke="#5b6478" stroke-width="1.8"/><text x="210" y="117" fill="#1c2540" font-size="22.4" text-anchor="middle">lon</text></svg></div>
+    <div class="ben">
+      <p class="hoi">Thước nhựa đã cọ tóc hút giấy vụn. Đưa thước lại gần lon nhôm rỗng, <b>không chạm</b>. Lon sẽ thế nào?</p>
+      <ol class="opt">
+        <li><b>A.</b> Đứng yên tại chỗ</li>
+        <li><b>B.</b> Lăn về phía thước</li>
+        <li><b>C.</b> Lăn ra xa thước</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m3b" data-buoc="6">
+  <div class="top"><span class="so">6/11 · Clip thước nhựa</span><span>phút 6–7 · 3 điểm dừng</span><span class="tap">tr.2 · Ghi chú 2</span></div>
+  <div class="vg vuong" data-bat="11.7" data-het="28.3">
+    <div class="vk"><video data-phude="[[0.4, 5.74, &quot;Thước đã cọ vào tóc khô.&quot;], [5.74, 11.2, &quot;Lại gần, không chạm.&quot;], [11.6, 14.79, &quot;Thử với giấy vụn trước.&quot;], [16.6, 21.0, &quot;Đến lượt lon nhôm.&quot;], [22.8, 24.72, &quot;Thước chưa cọ.&quot;], [29.41, 32.3, &quot;Nhìn đầu lon.&quot;], [35.57, 36.74, &quot;Thước tới gần.&quot;], [38.99, 40.75, &quot;Phía gần thiếu electron.&quot;], [46.67, 49.22, &quot;Phía nào gần thước hơn?&quot;], [54.39, 61.39, &quot;Đưa thước ra thật xa.&quot;], [63.89, 68.49, &quot;Nhấc thước ra xa.&quot;], [68.49, 71.23, &quot;Electron trở về chỗ cũ.&quot;]]" src="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l11-coulomb-01-20261225.mp4" poster="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l11-coulomb-01-20261225.webp" preload="metadata" playsinline title="Thước nhựa đã cọ tóc, giấy vụn và lon nhôm"></video><p class="pd"></p></div>
+    <div class="ben">
+      <div class="buoc" data-t="-1"><p class="nhin">Nhìn vào: giấy vụn và lon nhôm khi thước đã cọ lại gần.</p><p class="nho">Ghi vào hàng Kết quả.</p></div>
+      <div class="buoc" data-t="11.7"><p class="hoi">Đưa thước lại gần giấy vụn.</p></div>
+      <div class="buoc" data-t="16.1" data-dung><p class="so-lon">Giấy vụn bay lên bám thước</p><p class="hoi">Giấy trung hoà mà vẫn bị hút.</p></div>
+      <div class="buoc" data-t="16.2"><p class="hoi">Rồi lại gần lon, không chạm.</p></div>
+      <div class="buoc" data-t="22.1" data-dung><p class="so-lon">Lon lăn về phía thước</p><p class="hoi">Đối chiếu với câu giơ tay lúc nãy: đáp án <b>B</b>. Lon không chạm thước.</p><p class="hoi">Thay bằng thước chưa cọ, lon…?</p></div>
+      <div class="buoc" data-t="22.2"><p class="hoi">Thước chưa cọ lại gần lon.</p></div>
+      <div class="buoc" data-t="28.3"><p class="so-lon">Thước chưa cọ: lon đứng yên</p><p class="hoi">Lon lăn là do thước đã nhiễm điện.</p></div>
+    </div>
+  </div>
+  <div class="vnut"><button class="vn" data-v="tiep">▶ Phát</button><button class="vn phu" data-v="lai">↺ Xem lại đoạn</button><span class="moc"></span></div>
+</section>
+
+<section class="man" id="g2" data-buoc="6">
+  <div class="top"><span class="so">6/11 · Ghi</span><span>phút 7</span><span class="tap">tr.2 · Ghi chú 2</span></div>
+  <h2>2. Thước nhựa, giấy vụn, lon nhôm</h2>
+  <div class="giua"><dl class="gh">
+      <dt>Mục đích</dt><dd>Xem thước nhựa đã cọ xát tác dụng lực thế nào lên giấy vụn và lon nhôm</dd>
+      <dt>Cách làm</dt><dd>Cọ thước nhựa vào tóc khô, lại gần giấy vụn, rồi lon nhôm (không chạm).</dd>
+      <dt>Kết quả</dt><dd>Giấy vụn <b class="o">bị hút</b>. Lon nhôm <b class="o">lăn lại gần</b> thước dù chưa chạm.</dd>
+    </dl></div>
+</section>
+
+<section class="man" id="m3c" data-buoc="6">
+  <div class="top"><span class="so">6/11 · Ghi</span><span>phút 8</span><span class="tap">tr.2 · Ghi chú 2</span></div>
+  <h2>2. Thước nhựa, giấy vụn, lon nhôm</h2>
+  <div class="hai">
+    <div class="fig f2 rong" data-chep="m3a"></div>
+    <div class="ben"><dl class="gh">
+      <dt>Giải thích</dt><dd><p>Thước nhiễm điện do <b class="o">cọ xát</b></p><p>Lon nhiễm điện do <b class="o">hưởng ứng</b></p><p>Đầu gần <b class="o">trái dấu</b> thước, bị hút <b class="o">mạnh hơn</b> đầu xa bị đẩy</p></dd>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ================= 3. Bảo toàn điện tích ================= -->
+
+<section class="man" id="m2d" data-buoc="4">
+  <div class="top"><span class="so">4/11 · Ghi</span><span>phút 8–8,5</span><span class="tap">tr.2 · Ghi chú 3</span></div>
+  <h2>3. Bảo toàn điện tích</h2>
+  <div class="giua"><dl class="gh">
+      <dt>Khái niệm mới</dt><dd><p><b class="o">Hệ cô lập</b>: không trao đổi điện tích với bên ngoài</p><p>Tổng đại số điện tích <b class="o">không đổi</b></p><p>Cộng <b class="o">giữ nguyên dấu</b></p></dd>
+    </dl></div>
+</section>
+
+<section class="man" id="g3b" data-buoc="4">
+  <div class="top"><span class="so">4/11 · Ghi</span><span>phút 8,5–9</span><span class="tap">tr.2 · Ghi chú 3</span></div>
+  <h2>3. Bảo toàn điện tích</h2>
+  <div class="giua"><dl class="gh">
+      <dt>Công thức</dt><dd><div class="fx">$q^{\prime}=$ <b class="o">$\dfrac{q_1+q_2+\dots+q_n}{n}$</b></div><p>$q^{\prime}$: điện tích mỗi quả sau khi tách (C)</p><p>$q_i$: trước khi chạm, kể cả dấu (C)</p><p>$n$: số quả cầu giống hệt nhau</p></dd>
+    </dl></div>
+</section>
+
+<section class="man" id="v3" data-buoc="4">
+  <div class="top"><span class="so">4/11 · Ví dụ</span><span>phút 9–9,5 · tự làm 30 giây</span><span class="tap">tr.2 · Ghi chú 3 · Ví dụ</span></div>
+  <h2>3. Bảo toàn điện tích</h2>
+  <div class="giua">
+      <div class="de"><p>Ba quả cầu kim loại giống hệt nhau mang <b class="ts">$+8$ nC</b>, <b class="ts">$-5$ nC</b>, <b class="ts">$+3$ nC</b>. Cho cả ba chạm nhau rồi tách ra. Tính điện tích mỗi quả.</p></div>
+      <button class="mo" data-mo="v30">Mở lời giải</button>
+      <div class="an" id="v30" hidden><p>$q^{\prime}=\dfrac{8\ \text{nC}+(-5\ \text{nC})+3\ \text{nC}}{3}=$ <b class="o">$+2$ nC</b></p></div>
+      </div>
+</section>
+
+<section class="man" id="cau9m" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 9</span><span>phút 9,5–10 · 30 giây</span><span class="tap">tr.3 · Câu 9</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 9.</b> Hai quả cầu kim loại giống hệt nhau mang <b class="ts">$+10$ nC</b> và <b class="ts">$-4$ nC</b>. Cho chạm nhau rồi tách ra, mỗi quả mang</p>
+    <ol class="opt lo hai-cot">
+      <li><b>A.</b> $+7$ nC.</li>
+      <li><b>B.</b> $+6$ nC.</li>
+      <li data-dung><b>C.</b> $+3$ nC.</li>
+      <li><b>D.</b> $-3$ nC.</li>
+    </ol>
+    <button class="mo" data-mo="acau9m">Mở đáp án</button>
+    <div class="an" id="acau9m" hidden><p><b>C.</b> $q^{\prime}=\dfrac{10\ \text{nC}+(-4\ \text{nC})}{2}=+3$ nC.</p><ul class="nho sai"><li><b>A:</b> cộng độ lớn, bỏ dấu</li><li><b>B:</b> quên chia 2</li><li><b>D:</b> sai dấu của tổng</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= 4. Định luật Coulomb ================= -->
+
+<section class="man" id="m4a" data-buoc="4">
+  <div class="top"><span class="so">4/11 · Ghi</span><span>phút 10–11</span><span class="tap">tr.3 · Ghi chú 4</span></div>
+  <h2>4. Định luật Coulomb</h2>
+  <div class="hai">
+    <div class="fig f3 rong"><img src="/assets/openstax/l11-luc-coulomb/hinh-luc-hai-dien-tich.webp" alt="Hai cặp điện tích điểm: (a) hai điện tích cùng dấu, hai lực đẩy ra xa nhau; (b) hai điện tích trái dấu, hai lực hút lại gần nhau" width="1000" height="196"><span class="nho hso">Hình 1</span></div>
+    <div class="ben"><dl class="gh">
+      <dt>Khái niệm mới</dt><dd>Lực tĩnh điện: giữa hai <b class="o">điện tích điểm đứng yên</b></dd>
+      <dt>Đặc điểm</dt><dd><p>Điểm đặt: tại <b class="o">điện tích chịu lực</b></p><p>Phương: <b class="o">đường nối</b> hai điện tích</p><p>Chiều: cùng dấu <b class="o">đẩy</b>, trái dấu <b class="o">hút</b></p><p>Độ lớn tỉ lệ thuận $|q_1q_2|$, tỉ lệ nghịch <b class="o">bình phương khoảng cách</b></p></dd>
+    </dl></div>
+  </div>
+</section>
+
+<section class="man" id="g4b" data-buoc="4">
+  <div class="top"><span class="so">4/11 · Ghi</span><span>phút 11–12</span><span class="tap">tr.3 · Ghi chú 4</span></div>
+  <h2>4. Định luật Coulomb</h2>
+  <div class="giua"><dl class="gh">
+      <dt>Công thức</dt><dd><div class="fx">$F=$ <b class="o">$k\dfrac{|q_1q_2|}{\varepsilon r^2}$</b></div><p>$F$ (N) · $q_1$, $q_2$ (C) · $r$ (m)</p><p><b class="ts">$k=9\cdot10^9\ \mathrm{N{\cdot}m^2/C^2}$</b></p><p>$\varepsilon$: hằng số <b class="o">điện môi</b>, không có đơn vị; chân không $\varepsilon=1$, không khí $\varepsilon\approx1$</p></dd>
+    </dl></div>
+</section>
+
+<section class="man" id="m5a" data-buoc="6">
+  <div class="top"><span class="so">6/11 · Clip cân điện tử</span><span>phút 12–14 · 3 điểm dừng</span><span class="tap">tr.3 · Ghi chú 4</span></div>
+  <div class="vg vuong" data-bat="0.4" data-het="37.63">
+    <div class="vk"><video data-phude="[[0.4, 11.13, &quot;Số liệu mô phỏng, cân đọc tới 0,01 g.&quot;], [17.85, 24.58, &quot;Nâng B lên gấp đôi khoảng cách.&quot;], [24.58, 31.58, &quot;Đo thêm ba khoảng cách.&quot;], [31.58, 37.64, &quot;Cặp 3 cm và 6 cm.&quot;], [38.04, 43.1, &quot;Số cân theo khoảng cách.&quot;], [43.1, 52.3, &quot;Giảm theo r hay theo r²?&quot;], [52.3, 60.61, &quot;Đổi số cân ra lực.&quot;], [61.01, 71.51, &quot;Giữ r, điện tích mỗi quả gấp đôi.&quot;]]" src="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l11-coulomb-02-20270102.mp4" poster="https://jgvbdbpvjdntdgzthumv.supabase.co/storage/v1/object/public/lesson-clips/clip/tn-l11-coulomb-02-20270102.webp" preload="metadata" playsinline title="Cân điện tử đo lực đẩy giữa hai quả cầu"></video><p class="pd"></p></div>
+    <div class="ben">
+      <div class="buoc" data-t="-1"><p class="nhin">Nhìn vào: số cân (g) khi đổi khoảng cách $r$ giữa hai quả cầu.</p><p class="nho">Số liệu mô phỏng. $F=$ số cân (kg) $\cdot g$, $g=9{,}8$ m/s² · g → kg: $\times10^{-3}$ · cm → m: $\times10^{-2}$.</p></div>
+      <div class="buoc" data-t="0.4"><p class="hoi">Cân đã trừ bì, hạ B xuống phía trên A.</p></div>
+      <div class="buoc" data-t="17.29" data-dung><p class="so-lon">$r=2$ cm: $0{,}92$ g</p><p class="hoi de-c"><b class="ts">$F\approx9{,}0\cdot10^{-3}$ N</b>.</p><p class="hoi de-c">Nâng B lên <b class="ts">$r=4$ cm</b>, số cân…?</p></div>
+      <div class="buoc" data-t="17.39"><p class="hoi de-c">Nâng B lên, đọc số cân ở <b class="ts">$r=3;\ 4;\ 5;\ 6$ cm</b>.</p></div>
+      <div class="buoc" data-t="31.09" data-dung><p class="so-lon">$0{,}41;\ 0{,}23;\ 0{,}15;\ 0{,}10$ g</p><p class="hoi de-c">$r$ từ <b class="ts">2 cm</b> lên <b class="ts">4 cm</b>: số cân giảm mấy lần?</p></div>
+      <div class="buoc" data-t="31.19"><p class="hoi de-c">So cặp <b class="ts">3 cm</b> và <b class="ts">6 cm</b>.</p></div>
+      <div class="buoc" data-t="37.63"><p class="so-lon">$F$ tỉ lệ nghịch với $r^2$</p><p class="hoi">Tích $Fr^2$ gần như không đổi: $r$ gấp đôi, lực còn một phần tư.</p></div>
+    </div>
+  </div>
+  <div class="vnut"><button class="vn" data-v="tiep">▶ Phát</button><button class="vn phu" data-v="lai">↺ Xem lại đoạn</button><span class="moc"></span></div>
+</section>
+
+<section class="man" id="g4c" data-buoc="6">
+  <div class="top"><span class="so">6/11 · Ghi</span><span>phút 14</span><span class="tap">tr.3 · Ghi chú 4</span></div>
+  <h2>4. Định luật Coulomb</h2>
+  <div class="giua"><dl class="gh">
+      <dt>Nhận xét</dt><dd><p>$r$ từ <b class="ts">2 cm</b> lên <b class="ts">4 cm</b>: <b class="ts">0,92 g</b> còn <b class="ts">0,23 g</b></p><p>$r$ gấp 2 thì $F$ <b class="o">giảm 4 lần</b>: $F$ <b class="o">tỉ lệ nghịch với $r^2$</b></p></dd>
+    </dl></div>
+</section>
+
+<section class="man" id="g4d" data-buoc="4">
+  <div class="top"><span class="so">4/11 · Ghi</span><span>phút 14</span><span class="tap">tr.3 · Ghi chú 4</span></div>
+  <h2>4. Định luật Coulomb</h2>
+  <div class="giua"><dl class="gh">
+      <dt>Lưu ý</dt><dd><p>Đổi nC, $\mu$C ra <b class="o">C</b>, cm ra <b class="o">m</b> rồi mới <b class="o">bình phương $r$</b></p><p>Chỉ đúng cho điện tích điểm <b class="o">đứng yên</b></p></dd>
+    </dl></div>
+</section>
+
+<section class="man" id="v4" data-buoc="8">
+  <div class="top"><span class="so">8/11 · Bài mẫu</span><span>phút 14–16 · tự làm 60 giây</span><span class="tap">tr.3 · Ghi chú 4 · Ví dụ</span></div>
+  <h2>4. Định luật Coulomb</h2>
+  <div class="giua">
+      <div class="de"><p>Hai điện tích điểm <b class="ts">$+4$ nC</b> và <b class="ts">$-5$ nC</b> đặt cách nhau <b class="ts">3 cm</b> trong không khí; <b class="ts">$k=9\cdot10^9\ \mathrm{N{\cdot}m^2/C^2}$</b>. Tính lực tương tác. Nhúng cả hai vào chất lỏng có <b class="ts">$\varepsilon=2{,}5$</b>, giữ nguyên khoảng cách thì lực bằng bao nhiêu?</p></div>
+      <button class="mo" data-mo="v40">Mở lời giải</button>
+      <div class="an" id="v40" hidden><p>$F=9\cdot10^9\ \dfrac{\mathrm{N{\cdot}m}^2}{\text{C}^2}\cdot\dfrac{4\cdot10^{-9}\ \text{C}\cdot5\cdot10^{-9}\ \text{C}}{(0{,}03\ \text{m})^2}=$ <b class="o">$2{,}0\cdot10^{-4}$ N</b>, là lực <b class="o">hút</b></p></div>
+      <button class="mo" data-mo="v41">Mở tiếp</button>
+      <div class="an" id="v41" hidden><p>Trong chất lỏng: $F^{\prime}=\dfrac{F}{\varepsilon}=\dfrac{2{,}0\cdot10^{-4}\ \text{N}}{2{,}5}=$ <b class="o">$8{,}0\cdot10^{-5}$ N</b></p></div>
+      </div>
+</section>
+
+<section class="man" id="m4c" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 1</span><span>phút 16 · 30 giây</span><span class="tap">tr.4 · Câu 1</span></div>
+  <div class="giua">
+    <p class="hoi de-c"><b>Câu 1.</b> Hai điện tích trong không khí hút nhau lực <b class="ts">8 N</b>. Đặt vào dầu <b class="ts">$\varepsilon=2$</b> và giảm khoảng cách còn một nửa, lực là bao nhiêu?</p>
+    <ol class="opt lo hang">
+          <li data-dung><b>A.</b> 16 N</li>
+          <li><b>B.</b> 32 N</li>
+          <li><b>C.</b> 4 N</li>
+          <li><b>D.</b> 8 N</li>
+        </ol>
+    <button class="mo" data-mo="a4c">Mở đáp án</button>
+    <div class="an" id="a4c" hidden>
+      <p><b>A.</b> Khoảng cách còn một nửa: nhân $2^2=4$; dầu $\varepsilon=2$: chia $2$. $F=8\ \text{N}\cdot\dfrac{4}{2}=16$ N</p>
+      <ul class="nho sai"><li><b>B:</b> quên chia $\varepsilon$</li><li><b>C:</b> quên khoảng cách đã giảm</li><li><b>D:</b> tưởng $F$ tỉ lệ nghịch $r$</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="c4" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 4</span><span>phút 17 · 30 giây</span><span class="tap">tr.4 · Câu 4</span></div>
+  <div class="giua">
+    <div class="de"><p>Câu 4. Hai điện tích <b class="ts">$q_1=q_2=2\ \mu\mathrm C$</b> đặt cách nhau <b class="ts">$3$ cm</b> trong không khí. Lực tương tác là</p></div>
+    <ol class="opt lo hai-cot"><li><b>A.</b> $4\cdot10^{-3}\ \mathrm N$</li><li><b>B.</b> $1{,}2\ \mathrm N$</li><li><b>C.</b> $4\cdot10^{7}\ \mathrm N$</li><li data-dung><b>D.</b> $40\ \mathrm N$</li></ol>
+    <button class="mo" data-mo="a_c4">Mở đáp án</button>
+    <div class="an" id="a_c4" hidden><p><b>D.</b> $F=9\cdot10^9\ \dfrac{\mathrm{N{\cdot}m}^2}{\text{C}^2}\cdot\dfrac{(2\cdot10^{-6}\ \text{C})^2}{(0{,}03\ \text{m})^2}=40$ N</p><ul class="nho sai"><li><b>A:</b> quên đổi cm ra m</li><li><b>B:</b> quên bình phương $r$</li></ul></div>
+  </div>
+</section>
+
+<section class="man" id="c5" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 5</span><span>phút 17–18 · 30 giây</span><span class="tap">tr.4 · Câu 5</span></div>
+  <div class="giua">
+    <div class="de"><p>Câu 5. Hai quả cầu giống hệt mang <b class="ts">$+6\ \mu\mathrm C$</b> và <b class="ts">$-2\ \mu\mathrm C$</b>, cho chạm nhau rồi đặt lại đúng khoảng cách cũ. So với lúc đầu,</p></div>
+    <ol class="opt lo hai-cot"><li><b>A.</b> vẫn hút, lực giảm 3 lần.</li><li data-dung><b>B.</b> đẩy nhau, lực giảm 3 lần.</li><li><b>C.</b> đẩy nhau, lực tăng $\tfrac43$ lần.</li><li><b>D.</b> hết tương tác (trung hoà).</li></ol>
+    <button class="mo" data-mo="a_c5">Mở đáp án</button>
+    <div class="an" id="a_c5" hidden><p><b>B.</b> Mỗi quả $\dfrac{6\ \mu\text{C}-2\ \mu\text{C}}{2}=+2\ \mu$C: cùng dấu nên đẩy. Tích độ lớn từ $6\cdot2=12$ còn $2\cdot2=4$: giảm 3 lần.</p><ul class="nho sai"><li><b>C:</b> cộng độ lớn rồi chia đôi, mỗi quả $4\ \mu$C</li></ul></div>
+  </div>
+</section>
+
+<section class="man" id="c6" data-buoc="7">
+  <div class="top"><span class="so">7/11 · Câu 6</span><span>phút 18–19 · 30 giây</span><span class="tap">tr.4 · Câu 6</span></div>
+  <div class="giua">
+    <div class="de"><p>Câu 6. <b class="ts">$q_1=4\ \mu\mathrm C$</b>, <b class="ts">$q_2=1\ \mu\mathrm C$</b> đặt gần nhau. So sánh lực $q_1$ tác dụng lên $q_2$ và lực $q_2$ tác dụng lên $q_1$:</p></div>
+    <ol class="opt lo hai-cot"><li data-dung><b>A.</b> Hai lực bằng nhau.</li><li><b>B.</b> Lực lên $q_2$ gấp 4 lần.</li><li><b>C.</b> Lực lên $q_1$ gấp 4 lần.</li><li><b>D.</b> Lực lên $q_2$ gấp 2 lần.</li></ol>
+    <button class="mo" data-mo="a_c6">Mở đáp án</button>
+    <div class="an" id="a_c6" hidden><p><b>A.</b> Cặp lực – phản lực, độ lớn cùng bằng $k\dfrac{|q_1q_2|}{r^2}$.</p><ul class="nho sai"><li><b>B, C:</b> tưởng điện tích lớn hơn thì tác dụng lực lớn hơn</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= 5. Tổng hợp lực điện ================= -->
+
+<section class="man" id="m5c" data-buoc="5">
+  <div class="top"><span class="so">5/11 · Ghi</span><span>phút 19–20</span><span class="tap">tr.4 · Ghi chú 5</span></div>
+  <h2>5. Tổng hợp lực điện</h2>
+  <div class="hai">
+    <div class="fig f5 rong"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 300 226" role="img" aria-label="Ba điện tích ở ba đỉnh tam giác vuông tại C"><line x1="150" y1="100" x2="150" y2="190" stroke="#1c2540" stroke-width="2.02"/><line x1="150" y1="190" x2="270" y2="190" stroke="#1c2540" stroke-width="2.02"/><line x1="150" y1="100" x2="270" y2="190" stroke="#5b6478" stroke-width="2" stroke-dasharray="6 4"/><path d="M164,190 L164,176 L150,176" fill="none" stroke="#1c2540" stroke-width="2"/><line x1="150" y1="126" x2="86" y2="126" stroke="#5b6478" stroke-width="1.8" stroke-dasharray="4 4"/><line x1="86" y1="190" x2="86" y2="126" stroke="#5b6478" stroke-width="1.8" stroke-dasharray="4 4"/><line x1="150.0" y1="190.0" x2="150.0" y2="141.7" stroke="#b3261e" stroke-width="2.02"/><path d="M150.0,126.0 L156.0,148.4 L150.0,142.8 L144.0,148.4 Z" fill="#b3261e"/><text x="140" y="150" fill="#b3261e" font-size="22.4" text-anchor="end"><tspan font-style="italic">F</tspan><tspan font-size="16.8" dy="5">1</tspan><tspan dy="-5"> </tspan></text><path class="vt" d="M121.39,132.08 H135.07 M131.26,129.87 L135.07,132.08 L131.26,134.29" fill="none" stroke="#b3261e" stroke-width="1.23"/><path d="M123.0,132.4 H134.6 M129.8,129.4 L134.6,132.4 L129.8,135.4" fill="none" stroke="#b3261e" stroke-width="1.6"/><line x1="150.0" y1="190.0" x2="101.7" y2="190.0" stroke="#1f5fa8" stroke-width="2.02"/><path d="M86.0,190.0 L108.4,184.0 L102.8,190.0 L108.4,196.0 Z" fill="#1f5fa8"/><text x="86" y="214" fill="#1f5fa8" font-size="22.4" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan font-size="16.8" dy="5">2</tspan><tspan dy="-5"> </tspan></text><path class="vt" d="M77.81,196.08 H91.5 M87.69,193.87 L91.5,196.08 L87.69,198.29" fill="none" stroke="#1f5fa8" stroke-width="1.23"/><path d="M76.5,196.4 H88.1 M83.3,193.4 L88.1,196.4 L83.3,199.4" fill="none" stroke="#1f5fa8" stroke-width="1.6"/><line x1="150.0" y1="190.0" x2="97.1" y2="137.1" stroke="#1c2540" stroke-width="2.02"/><path d="M86.0,126.0 L106.1,137.6 L97.9,137.9 L97.6,146.1 Z" fill="#1c2540"/><text x="80" y="118" fill="#1c2540" font-size="22.4" text-anchor="end"><tspan font-style="italic">F</tspan></text><path class="vt" d="M68.55,100.08 H82.24 M78.43,97.87 L82.24,100.08 L78.43,102.29" fill="none" stroke="#1c2540" stroke-width="1.23"/><path d="M69.4,100.4 H81.0 M76.2,97.4 L81.0,100.4 L76.2,103.4" fill="none" stroke="#1c2540" stroke-width="1.6"/><circle cx="150" cy="100" r="15" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="150" y="107" fill="#1c2540" font-size="24.64" text-anchor="middle">−</text><text x="172" y="107" fill="#1c2540" font-size="22.4" text-anchor="start">A</text><circle cx="270" cy="190" r="15" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="270" y="197" fill="#1c2540" font-size="24.64" text-anchor="middle">+</text><text x="266" y="168" fill="#1c2540" font-size="22.4" text-anchor="end">B</text><circle cx="150" cy="190" r="15" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="150" y="197" fill="#1c2540" font-size="24.64" text-anchor="middle">+</text><text x="130" y="216" fill="#1c2540" font-size="22.4" text-anchor="end">C</text><text x="168" y="169" fill="#1c2540" font-size="22.4" text-anchor="start">3 cm</text><text x="210" y="220" fill="#1c2540" font-size="22.4" text-anchor="middle">4 cm</text></svg></div>
+    <div class="ben"><dl class="gh">
+      <dt>Khái niệm mới</dt><dd><p>Hợp lực lên $q_0$ là <b class="o">tổng vectơ</b>:</p><p style="white-space:nowrap">$\vec F=$ <b class="o">$\vec F_1+\vec F_2+\dots$</b></p><p>Vẽ từng lực <b class="o">đúng chiều hút, đẩy</b> trước khi cộng</p></dd>
+    </dl></div>
+  </div>
+</section>
+
+<section class="man" id="m5e" data-buoc="5">
+  <div class="top"><span class="so">5/11 · Ghi</span><span>phút 20–21</span><span class="tap">tr.4 · Ghi chú 5</span></div>
+  <h2>5. Tổng hợp lực điện</h2>
+  <div class="giua">
+    <p><b>Công thức</b></p>
+    <table class="kq">
+      <tr><th>Hai lực</th><th>Độ lớn hợp lực</th></tr>
+      <tr><td>Cùng chiều</td><td><b class="o">$F=F_1+F_2$</b></td></tr>
+      <tr><td>Ngược chiều</td><td><b class="o">$F=|F_1-F_2|$</b></td></tr>
+      <tr><td>Vuông góc</td><td><b class="o">$F=\sqrt{F_1^2+F_2^2}$</b></td></tr>
+      <tr><td>$F_1=F_2$, góc $\alpha$</td><td><b class="o">$F=2F_1\cos\dfrac{\alpha}{2}$</b></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="man" id="v5" data-buoc="8">
+  <div class="top"><span class="so">8/11 · Bài mẫu</span><span>phút 21–22 · tự vẽ hai lực trước</span><span class="tap">tr.5 · Ghi chú 5 · Ví dụ</span></div>
+  <h2>5. Tổng hợp lực điện</h2>
+  <div class="giua">
+      <div class="de"><p>Trong không khí, <b class="ts">$q_1=+3$ nC</b> tại A, <b class="ts">$q_2=+4$ nC</b> tại B, <b class="ts">$q_0=+10$ nC</b> tại C; <b class="ts">$CA=CB=3$ cm</b>, CA vuông góc CB; <b class="ts">$k=9\cdot10^9\ \mathrm{N{\cdot}m^2/C^2}$</b>. Tính hợp lực tác dụng lên $q_0$.</p></div>
+      <button class="mo" data-mo="v50">Mở lời giải</button>
+      <div class="an" id="v50" hidden><p>$F_1=9\cdot10^9\ \dfrac{\mathrm{N{\cdot}m}^2}{\text{C}^2}\cdot\dfrac{3\cdot10^{-9}\ \text{C}\cdot10\cdot10^{-9}\ \text{C}}{(0{,}03\ \text{m})^2}=$ <b class="o">$3\cdot10^{-4}$ N</b>, đẩy ra xa A</p></div>
+      <button class="mo" data-mo="v51">Mở tiếp</button>
+      <div class="an" id="v51" hidden><p>$F_2=9\cdot10^9\ \dfrac{\mathrm{N{\cdot}m}^2}{\text{C}^2}\cdot\dfrac{4\cdot10^{-9}\ \text{C}\cdot10\cdot10^{-9}\ \text{C}}{(0{,}03\ \text{m})^2}=$ <b class="o">$4\cdot10^{-4}$ N</b>, đẩy ra xa B</p></div>
+      </div>
+</section>
+
+<section class="man" id="v5b" data-buoc="8">
+  <div class="top"><span class="so">8/11 · Bài mẫu</span><span>phút 22–23 · vẽ hợp lực</span><span class="tap">tr.5 · Ghi chú 5 · Ví dụ</span></div>
+  <h2>5. Tổng hợp lực điện</h2>
+  <div class="giua">
+      <div class="de"><p><b class="ts">$F_1=3\cdot10^{-4}$ N</b> đẩy ra xa A, <b class="ts">$F_2=4\cdot10^{-4}$ N</b> đẩy ra xa B, CA vuông góc CB. Hợp lực lên $q_0$ bằng bao nhiêu?</p></div>
+      <button class="mo" data-mo="v5b0">Mở lời giải</button>
+      <div class="an" id="v5b0" hidden><p>Vuông góc: $F=\sqrt{3^2+4^2}\cdot10^{-4}\ \text{N}=$ <b class="o">$5\cdot10^{-4}$ N</b>, lệch khoảng $37^\circ$ so với $\vec F_2$</p></div>
+      </div>
+</section>
+
+<section class="man" id="cau2" data-buoc="7">
+    <div class="top"><span class="so">7/11 · Câu 2</span><span>phút 23–24 · 45 giây</span><span class="tap">tr.5 · Câu 2</span></div>
+      <div class="giua">
+        <p class="hoi de-c"><b>Câu 2.</b> Tam giác đều cạnh <b class="ts">$3\ \mathrm{cm}$</b>: <b class="ts">$q_1=+3$ nC</b> ở A, <b class="ts">$q_2=-3$ nC</b> ở B, <b class="ts">$q_0=+2$ nC</b> ở C; mỗi lực lên $q_0$ bằng <b class="ts">$6\cdot10^{-5}\ \mathrm N$</b>. Hợp lực lên $q_0$ là</p>
+        <ol class="opt lo hai-cot">
+          <li><b>A.</b> $1{,}04\cdot10^{-4}\ \mathrm N$</li>
+          <li data-dung><b>B.</b> $6\cdot10^{-5}\ \mathrm N$</li>
+          <li><b>C.</b> $0\ \mathrm N$</li>
+          <li><b>D.</b> $1{,}2\cdot10^{-4}\ \mathrm N$</li>
+        </ol>
+        <button class="mo" data-mo="acau2">Mở đáp án</button>
+        <div class="an" id="acau2" hidden><p><b>B.</b> Một đẩy, một hút: $\alpha=120^\circ$, hai lực bằng nhau nên $F=F_1=6\cdot10^{-5}$ N.</p><ul class="nho sai"><li><b>A:</b> dùng góc $60^\circ$</li><li><b>C, D:</b> coi hai lực cùng phương</li></ul></div>
+      </div>
+    </section>
+
+<!-- ================= 6. Cân bằng của điện tích chịu hai lực điện ================= -->
+
+<section class="man" id="m6a" data-buoc="5">
+  <div class="top"><span class="so">5/11 · Ghi</span><span>phút 24</span><span class="tap">tr.5 · Ghi chú 6</span></div>
+  <h2>6. Cân bằng của điện tích chịu hai lực điện</h2>
+  <div class="hai">
+    <div class="fig f6 rong"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 320 146" role="img" aria-label="Ba điện tích trên một đường thẳng"><line x1="8" y1="70" x2="312" y2="70" stroke="#5b6478" stroke-width="2"/><circle cx="50" cy="70" r="15" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="50" y="77" fill="#1c2540" font-size="24.64" text-anchor="middle">+</text><text x="50" y="40" fill="#1c2540" font-size="22.4" text-anchor="middle">A</text><circle cx="250" cy="70" r="15" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="250" y="77" fill="#1c2540" font-size="24.64" text-anchor="middle">+</text><text x="250" y="40" fill="#1c2540" font-size="22.4" text-anchor="middle">B</text><circle cx="184" cy="70" r="14" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="184" y="77" fill="#1c2540" font-size="24.64" text-anchor="middle">+</text><text x="184" y="40" fill="#1c2540" font-size="22.4" text-anchor="middle">C</text><line x1="198.0" y1="70.0" x2="216.6" y2="70.0" stroke="#b3261e" stroke-width="2.02"/><path d="M230.0,70.0 L210.8,75.2 L215.6,70.0 L210.8,64.8 Z" fill="#b3261e"/><line x1="170.0" y1="70.0" x2="151.4" y2="70.0" stroke="#1f5fa8" stroke-width="2.02"/><path d="M138.0,70.0 L157.2,64.8 L152.4,70.0 L157.2,75.2 Z" fill="#1f5fa8"/><text x="218" y="100" fill="#b3261e" font-size="22.4" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan font-size="16.8" dy="5">1</tspan><tspan dy="-5"> </tspan></text><path class="vt" d="M209.81,82.08 H223.5 M219.69,79.87 L223.5,82.08 L219.69,84.29" fill="none" stroke="#b3261e" stroke-width="1.23"/><path d="M208.5,82.4 H220.1 M215.3,79.4 L220.1,82.4 L215.3,85.4" fill="none" stroke="#b3261e" stroke-width="1.6"/><text x="150" y="100" fill="#1f5fa8" font-size="22.4" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan font-size="16.8" dy="5">2</tspan><tspan dy="-5"> </tspan></text><path class="vt" d="M141.81,82.08 H155.5 M151.69,79.87 L155.5,82.08 L151.69,84.29" fill="none" stroke="#1f5fa8" stroke-width="1.23"/><path d="M140.5,82.4 H152.1 M147.3,79.4 L152.1,82.4 L147.3,85.4" fill="none" stroke="#1f5fa8" stroke-width="1.6"/><line x1="50" y1="134" x2="184" y2="134" stroke="#5b6478" stroke-width="2"/><line x1="50" y1="128" x2="50" y2="140" stroke="#5b6478" stroke-width="2"/><line x1="184" y1="128" x2="184" y2="140" stroke="#5b6478" stroke-width="2"/><text x="117" y="121" fill="#1c2540" font-size="22.4" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan font-size="16.8" dy="5">1</tspan><tspan dy="-5"> </tspan></text><line x1="184" y1="134" x2="250" y2="134" stroke="#5b6478" stroke-width="2"/><line x1="184" y1="128" x2="184" y2="140" stroke="#5b6478" stroke-width="2"/><line x1="250" y1="128" x2="250" y2="140" stroke="#5b6478" stroke-width="2"/><text x="217" y="121" fill="#1c2540" font-size="22.4" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan font-size="16.8" dy="5">2</tspan><tspan dy="-5"> </tspan></text></svg></div>
+    <div class="ben"><dl class="gh">
+      <dt>Đặc điểm</dt><dd><p>Hai lực <b class="o">cùng phương, ngược chiều, bằng độ lớn</b></p><p>C trên đường thẳng AB, gần điện tích <b class="o">nhỏ hơn</b></p><p>Cùng dấu: C <b class="o">ở giữa</b>:<br>${r_1+r_2=AB}$</p><p>Trái dấu: C <b class="o">ngoài đoạn AB</b>:<br>${|r_1-r_2|=AB}$</p></dd>
+    </dl></div>
+  </div>
+</section>
+
+<section class="man" id="g6b" data-buoc="5">
+  <div class="top"><span class="so">5/11 · Ghi</span><span>phút 25</span><span class="tap">tr.5 · Ghi chú 6</span></div>
+  <h2>6. Cân bằng của điện tích chịu hai lực điện</h2>
+  <div class="giua"><dl class="gh">
+      <dt>Công thức</dt><dd><div class="fx">$\dfrac{r_1}{r_2}=$ <b class="o">$\sqrt{\dfrac{|q_1|}{|q_2|}}$</b></div><p>$r_1=CA$, $r_2=CB$ (cùng đơn vị)</p><p>Vị trí C <b class="o">không phụ thuộc</b> dấu và độ lớn của $q_0$</p></dd>
+    </dl></div>
+</section>
+
+<section class="man" id="vd6" data-buoc="8">
+  <div class="top"><span class="so">8/11 · Bài mẫu</span><span>phút 25–27 · tự làm 60 giây</span><span class="tap">tr.6 · Ghi chú 6 · Ví dụ</span></div>
+  <h2>6. Cân bằng của điện tích chịu hai lực điện</h2>
+  <div class="giua">
+      <div class="de"><p>Trong không khí, cố định <b class="ts">$q_1=+3$ nC</b> tại A và <b class="ts">$q_2=+12$ nC</b> tại B, <b class="ts">$AB=15$ cm</b>. Tìm vị trí C để $q_0$ đặt tại đó nằm cân bằng.</p></div>
+      <button class="mo" data-mo="vd60">Mở lời giải</button>
+      <div class="an" id="vd60" hidden><p>Cùng dấu nên C <b class="o">ở giữa</b> A và B: $r_1+r_2=15$ cm</p></div>
+      <button class="mo" data-mo="vd61">Mở tiếp</button>
+      <div class="an" id="vd61" hidden><p>$\dfrac{r_1}{r_2}=\sqrt{\dfrac{3}{12}}=\dfrac12$, nên $r_2=2r_1$</p></div>
+      <button class="mo" data-mo="vd62">Mở tiếp</button>
+      <div class="an" id="vd62" hidden><p>$3r_1=15$ cm: <b class="o">$r_1=5$ cm, $r_2=10$ cm</b>. C cách A 5 cm, cách B 10 cm.</p></div>
+      </div>
+</section>
+
+<section class="man" id="m6b" data-buoc="7">
+    <div class="top"><span class="so">7/11 · Câu 3</span><span>phút 27 · 30 giây</span><span class="tap">tr.6 · Câu 3</span></div>
+      <div class="giua">
+        <p class="hoi de-c"><b>Câu 3.</b> Cho <b class="ts">$AB=8$ cm</b>, <b class="ts">$q_1=+9\ \mu\mathrm C$</b> tại A, <b class="ts">$q_2=+1\ \mu\mathrm C$</b> tại B. Đặt $q_0$ ở đâu để nó cân bằng?</p>
+        <ol class="opt lo hai-cot">
+          <li><b>A.</b> CA = 2 cm, CB = 6 cm</li>
+          <li><b>B.</b> Trung điểm AB</li>
+          <li data-dung><b>C.</b> CA = 6 cm, CB = 2 cm</li>
+          <li><b>D.</b> Ngoài AB, phía B, CB = 4 cm</li>
+        </ol>
+        <button class="mo" data-mo="v6">Mở đáp án</button>
+        <div class="an" id="v6" hidden><p><b>C.</b> Cùng dấu nên C ở giữa AB: $\dfrac{CA}{CB}=\sqrt9=3$, $CA+CB=8$ cm.</p><ul class="nho sai"><li><b>A:</b> ngược: C phải gần điện tích nhỏ</li><li><b>B:</b> chỉ đúng khi $q_1=q_2$</li><li><b>D:</b> chỉ đúng khi trái dấu</li></ul></div>
+      </div>
+    </section>
+
+<!-- ================= Tự làm, khép bài, đề 15 phút, về nhà ================= -->
+
+<section class="man" id="c7" data-buoc="9">
+  <div class="top"><span class="so">9/11 · Tự làm</span><span>phút 27–29 · làm một mình</span><span class="tap">tr.6 · Câu 7</span></div>
+  <div class="giua">
+    <div class="de"><p>Câu 7. Hai quả cầu giống nhau, mỗi quả <b class="ts">0,4 g</b>, treo chung điểm bằng hai dây dài bằng nhau, tích điện bằng nhau; cân bằng thì hai dây hợp góc <b class="ts">$90^\circ$</b>, hai quả cách nhau <b class="ts">$6$ cm</b>; <b class="ts">$g=10\ \mathrm{m/s^2}$</b>. Độ lớn điện tích mỗi quả là</p></div>
+    <ol class="opt lo hang"><li><b>A.</b> 80 nC</li><li><b>B.</b> 20 nC</li><li data-dung><b>C.</b> 40 nC</li><li><b>D.</b> 10 nC</li></ol>
+    <button class="mo" data-mo="a_c7">Mở đáp án</button>
+    <div class="an" id="a_c7" hidden><p><b>C.</b> Mỗi dây lệch $45^\circ$: $F=P=0{,}4\cdot10^{-3}\ \text{kg}\cdot10\ \text{m/s}^2=4\cdot10^{-3}$ N.</p><p>$|q|=r\sqrt{\dfrac{F}{k}}=0{,}06\ \text{m}\sqrt{\dfrac{4\cdot10^{-3}\ \text{N}}{9\cdot10^9\ \mathrm{N{\cdot}m}^2/\text{C}^2}}=4\cdot10^{-8}$ C $=40$ nC</p></div>
+  </div>
+</section>
+
+<section class="man" id="m6ct" data-buoc="10">
+  <div class="top"><span class="so">10/11 · Quay lại siêu thị</span><span>phút 29–30</span><span class="tap">tr.1 · Dự đoán</span></div>
+  <div class="hai">
+    <div class="fig f1" data-chep="m1"></div>
+    <div class="ben">
+      <p class="nhin">Cọ xát: electron sang vật kia, hai vật nhiễm điện trái dấu. Vậy cú giật đến từ đâu?</p>
+      <button class="mo" data-mo="a6">Mở: đáp án</button>
+      <div class="an" id="a6" hidden><p><b>B.</b> Đế giày, quần áo cọ xát làm electron dời từ vật này sang vật kia: ta nhiễm điện, chạm kệ sắt thì electron phóng qua.</p>
+        <ul class="nho sai"><li><b>A:</b> sàn không chứa điện sẵn</li><li><b>C:</b> điện tích không tự sinh ra, chỉ dời chỗ (bảo toàn)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="m6e" data-buoc="11">
+  <div class="top"><span class="so">11/11 · Kiểm tra lý thuyết</span><span>phút 30–45</span><span class="tap">xem điểm đề 1211 trên web</span></div>
+  <div class="qr"><svg viewBox="-4 -4 41 41" role="img" aria-label="Mã QR mở đề 1211" shape-rendering="crispEdges"><rect x="-4" y="-4" width="41" height="41" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM23 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM1 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM0 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM0 19h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM8 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1z" fill="#000"/></svg></div>
+  <p class="made">Mã đề <b>1211</b> · 20 câu · 15 phút</p>
+  <p class="nho" style="text-align:center">thachlab → Quét mã, hoặc gõ số đề 1211 · làm một mình, nộp xong mới cất máy</p>
+</section>
+
+<section class="man ve-nha" id="m6f" data-buoc="11">
+  <div class="top"><span class="so">Về nhà theo Tập bài 16</span><span class="tap">chụp lại màn này</span></div>
+  <ul>
+    <li><b>tr.1–5</b> Ghi chú 1–6 còn trống: tự nhớ rồi ghi, sau đó đối chiếu với bài học trên thachlab</li>
+    <li><b>Kiểm tra nhanh:</b> làm nốt câu chưa khoanh, sửa câu sai</li>
+    <li><b>Đề BTVN:</b> ghi đề được giao trên web</li>
+    <li><b>Bài tập mẫu:</b> làm các dạng được dặn</li>
+  </ul>
+</section>
+
+<!-- ================= Dự phòng (bấm G mới hiện) ================= -->
+
+<section class="man du-phong" id="m2b">
+  <div class="top"><span class="so">Thanh thuỷ tinh cọ lụa</span><span>dư giờ, sau Ghi chú 1</span><span class="tap">không in trong Tập</span></div>
+  <div class="giua">
+    <p class="hoi de-c">Thanh thuỷ tinh cọ lụa tích điện <b class="ts">$+13$ nC</b>. Bao nhiêu electron đã rời thanh? Lụa nhiễm điện gì?</p>
+    <button class="mo" data-mo="v2">Mở: lời giải</button>
+    <div class="an" id="v2" hidden>
+      <p>$N=\dfrac{13\cdot10^{-9}\ \text{C}}{1{,}6\cdot10^{-19}\ \text{C}}\approx8{,}1\cdot10^{10}$ electron</p>
+      <p>Electron rời thanh, sang lụa: lụa nhiễm điện <b>âm</b>, cũng $13$ nC.</p>
+    </div>
+  </div>
+</section>
+
+<section class="man du-phong" id="m2e">
+  <div class="top"><span class="so">Bẫy: cộng có dấu</span><span>dư giờ, sau Ghi chú 3</span><span class="tap">không in trong Tập</span></div>
+  <div class="giua">
+    <div class="bay"><p class="nhan">Bẫy: chạm rồi tách, cộng có dấu</p><p class="hoi">$-5$ nC chạm $+1$ nC (hai quả giống hệt) rồi tách: mỗi quả?</p></div>
+    <ol class="opt lo hang">
+      <li data-dung><b>A.</b>$-2$ nC</li>
+      <li><b>B.</b>$-3$ nC</li>
+      <li><b>C.</b>$-4$ nC</li>
+      <li><b>D.</b>$-6$ nC</li>
+    </ol>
+    <button class="mo" data-mo="a2d">Mở đáp án</button>
+    <div class="an" id="a2d" hidden>
+      <p><b>A.</b> Cộng có dấu: $-5\ \text{nC}+1\ \text{nC}=-4$ nC, chia đều cho hai quả: $-2$ nC mỗi quả.</p>
+      <ul class="nho sai"><li><b>B:</b> cộng độ lớn rồi chia đôi</li><li><b>C:</b> lấy tổng, quên chia đôi</li><li><b>D:</b> cộng độ lớn</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="man du-phong" id="m4b">
+  <div class="top"><span class="so">Điện môi</span><span>dư giờ, sau Ghi chú 4</span><span class="tap">không in trong Tập</span></div>
+  <div class="giua">
+    <p>$\varepsilon$: hằng số <b class="o">điện môi</b>, $\varepsilon\ge$ <b class="o">1</b>.</p>
+    <p>Trong điện môi lực <b class="o">giảm</b> $\varepsilon$ lần.</p>
+    <p class="nho">Chân không $\varepsilon=1$, không khí $\varepsilon\approx1$. Dầu, thuỷ tinh, nước nguyên chất: điện môi làm yếu lực nên <b>chia</b> cho $\varepsilon$.</p>
+  </div>
+</section>
+
+<section class="man du-phong" id="m4d">
+  <div class="top"><span class="so">PhET Định luật Coulomb</span><span>dư giờ, sau Ghi chú 4</span><span class="tap">không in trong Tập</span></div>
+  <div class="giua">
+    <p class="hoi">Kéo một điện tích ra xa gấp đôi. Lực thay đổi thế nào? Đổi dấu một điện tích thì sao?</p>
+    <div class="nut">
+      <a class="mo" href="https://phet.colorado.edu/sims/html/coulombs-law/latest/coulombs-law_all.html?locale=vi" target="_blank" rel="noopener">Mở PhET</a>
+      <button class="mo" data-mo="p4">Mở: kết quả</button>
+    </div>
+    <div class="an" id="p4" hidden><p>Khoảng cách gấp đôi: lực còn $\dfrac14$. Đổi dấu: lực đổi từ đẩy sang hút (hoặc ngược lại), độ lớn không đổi.</p></div>
+  </div>
+</section>
+
+<section class="man du-phong" id="m5b">
+  <div class="top"><span class="so">Tích Fr² từ số cân</span><span>dư giờ, sau clip cân</span><span class="tap">không in trong Tập</span></div>
+  <div class="hai">
+    <div class="fig f4"><svg data-thi="1" font-weight="400" font-family="'Times New Roman',Tinos,'Liberation Serif',serif" viewBox="0 0 270 206" role="img" aria-label="Cân điện tử đo lực đẩy giữa hai quả cầu"><rect x="40" y="166" width="190" height="34" rx="5" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="56" y="190" fill="#1c2540" font-size="22.4" text-anchor="start">cân</text><rect x="122" y="170" width="102" height="26" rx="3" fill="#fff" stroke="#1c2540" stroke-width="2"/><text x="214" y="190" fill="#1c2540" font-size="22.4" text-anchor="end">0,92 g</text><line x1="110" y1="166" x2="110" y2="130" stroke="#5b6478" stroke-width="6"/><circle cx="110" cy="114" r="15" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="110" y="121" fill="#1c2540" font-size="24.64" text-anchor="middle">+</text><text x="132" y="120" fill="#1c2540" font-size="22.4" text-anchor="start">A</text><line x1="110" y1="6" x2="110" y2="32" stroke="#5b6478" stroke-width="6"/><circle cx="110" cy="48" r="15" fill="#fff" stroke="#1c2540" stroke-width="2.02"/><text x="110" y="55" fill="#1c2540" font-size="24.64" text-anchor="middle">+</text><text x="132" y="54" fill="#1c2540" font-size="22.4" text-anchor="start">B</text><line x1="172" y1="48" x2="172" y2="114" stroke="#5b6478" stroke-width="2"/><line x1="164" y1="48" x2="180" y2="48" stroke="#5b6478" stroke-width="2"/><line x1="164" y1="114" x2="180" y2="114" stroke="#5b6478" stroke-width="2"/><text x="184" y="88" fill="#1c2540" font-size="22.4" text-anchor="start"><tspan font-style="italic">r</tspan></text><line x1="76.0" y1="104.0" x2="76.0" y2="134.3" stroke="#b3261e" stroke-width="2.02"/><path d="M76.0,150.0 L70.0,127.6 L76.0,133.2 L82.0,127.6 Z" fill="#b3261e"/><text x="63" y="140" fill="#b3261e" font-size="22.4" text-anchor="end"><tspan font-style="italic">F</tspan></text><path class="vt" d="M51.55,122.08 H65.24 M61.43,119.87 L65.24,122.08 L61.43,124.29" fill="none" stroke="#b3261e" stroke-width="1.23"/><path d="M57.4,122.4 H69.0 M64.2,119.4 L69.0,122.4 L64.2,125.4" fill="none" stroke="#b3261e" stroke-width="1.6"/></svg></div>
+    <div class="ben">
+      <p>Tích $Fr^2$ <b class="o">không đổi</b> nên $F$ tỉ lệ nghịch với <b class="o">$r^2$</b>.</p>
+      <p class="nho">Hai cột cuối lệch nhất do số cân làm tròn $0{,}01$ g.</p>
+    </div>
+  </div>
+</section>
+
+<section class="man du-phong" id="m5f">
+  <div class="top"><span class="so">Góc giữa hai lực</span><span>dư giờ, sau Ghi chú 5</span><span class="tap">không in trong Tập</span></div>
+  <div class="giua">
+    <p>$\alpha$: góc giữa $\vec F_1,\vec F_2$ vẽ chung gốc tại $q_0$ (C).</p>
+    <ul class="cap">
+      <li>Cùng hút: lực nằm dọc CA, CB
+        <ul><li>$\alpha=$ <b class="o">$\widehat{ACB}$</b> (cùng đẩy cũng vậy)</li></ul>
+      </li>
+      <li>Một hút, một đẩy: một lực quay ngược
+        <ul><li>$\alpha=$ <b class="o" style="white-space:nowrap">$180^\circ-\widehat{ACB}$</b></li></ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="man du-phong" id="m5d">
+  <div class="top"><span class="so">Hai lực vuông góc</span><span>dư giờ, sau Ghi chú 5</span><span class="tap">không in trong Tập</span></div>
+  <div class="giua">
+    <p class="hoi de-c">Hai lực vuông góc, mỗi lực <b class="ts">$3$ N</b>. Hợp lực bao nhiêu?</p>
+    <ol class="opt lo hang">
+      <li><b>A.</b>$6$ N</li>
+      <li data-dung><b>B.</b>$4{,}2$ N</li>
+      <li><b>C.</b>$0$ N</li>
+      <li><b>D.</b>$3$ N</li>
+    </ol>
+    <button class="mo" data-mo="a5d">Mở đáp án</button>
+    <div class="an" id="a5d" hidden>
+      <p><b>B.</b> $\sqrt{(3\ \text{N})^2+(3\ \text{N})^2}=3\sqrt2\approx4{,}2$ N</p>
+      <ul class="nho sai"><li><b>A:</b> cộng thẳng (cùng chiều)</li><li><b>C:</b> trừ (ngược chiều)</li><li><b>D:</b> lấy một lực</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="man du-phong" id="m6g">
+  <div class="top"><span class="so">Suy ra tỉ số khoảng cách</span><span>dư giờ, sau Ghi chú 6</span><span class="tap">không in trong Tập</span></div>
+  <div class="giua">
+    <p>Cân bằng: $\dfrac{k|q_1|q_0}{r_1^2}=\dfrac{k|q_2|q_0}{r_2^2}$ ⇒ $\dfrac{r_1^2}{r_2^2}=\dfrac{|q_1|}{|q_2|}$ ⇒ <b class="o">$\dfrac{r_1}{r_2}=\sqrt{\dfrac{|q_1|}{|q_2|}}$</b></p>
+    <p>C gần điện tích có độ lớn <b class="o">nhỏ hơn</b>.</p>
+    <p>Kết quả <b class="o">không</b> phụ thuộc dấu và độ lớn của $q_0$: $q_0$ bị khử ở hai vế.</p>
+  </div>
+</section>
+
+<section class="man du-phong" id="m6d">
+  <div class="top"><span class="so">Trả bài</span><span>dư giờ, viết 1,5 phút rồi mới mở</span><span class="tap">không in trong Tập</span></div>
+  <div class="giua">
+        <p class="hoi">Định luật Coulomb: phát biểu, công thức, đơn vị.</p>
+    <button class="mo" data-mo="t4">Mở</button>
+    <div class="an" id="t4" hidden><p>Lực giữa hai điện tích điểm: phương đường nối, tỉ lệ thuận $|q_1q_2|$, tỉ lệ nghịch $\varepsilon r^2$ · $F=k\dfrac{|q_1q_2|}{\varepsilon r^2}$ · $F$ (N), $q$ (C), $r$ (m).</p></div>
+    <p class="hoi">Đặt $q_0$ ở đâu để cân bằng giữa $q_1$, $q_2$?</p>
+    <button class="mo" data-mo="t6">Mở</button>
+    <div class="an" id="t6" hidden><ul><li>Cùng dấu: ở giữa</li><li>Trái dấu: ở ngoài</li><li>Gần điện tích nhỏ hơn</li></ul></div>
+  </div>
+</section>
+
+<script>(function(){
+  function toggle(btn){
+    var id=btn.getAttribute('data-mo'), box=document.getElementById(id), open=btn.getAttribute('aria-expanded')==='true';
+    if(box){ box.hidden=open; }
+    document.querySelectorAll('.an-o[data-o="'+id+'"]').forEach(function(s){ s.style.visibility=open?'hidden':'visible'; });
+    btn.setAttribute('aria-expanded', open?'false':'true');
+    btn.textContent = open ? btn.dataset.label : btn.dataset.label.replace(/^Mở:?\s*/, 'Ẩn ');
+    // mở đáp án của câu biểu quyết thì tô phương án đúng trong cùng màn
+    var sec=btn.closest('.man');
+    if(sec && (/^(a|r)/.test(id) || btn.hasAttribute('data-to'))){ sec.querySelectorAll('ol.opt li[data-dung]').forEach(function(li){ li.classList.toggle('dung', !open); }); }
+  }
+  document.querySelectorAll('[data-chep]').forEach(function(d){ var s=document.querySelector('#'+d.dataset.chep+' .fig svg'); if(s) d.appendChild(s.cloneNode(true)); });
+  document.querySelectorAll('button.mo').forEach(function(b){
+    b.dataset.label=b.textContent; b.setAttribute('aria-expanded','false');
+    var id=b.getAttribute('data-mo'); if(document.getElementById(id)) b.setAttribute('aria-controls',id);
+    b.addEventListener('click',function(){toggle(b)});
+  });
+  document.querySelectorAll('.an-o').forEach(function(s){ s.style.visibility='hidden'; });
+  // Dòng giáo viên (bước "2/6 · …", phút, ghi chú) và màn .du-phong chỉ hiện khi bấm G — tivi chỉ để mã trang/ô Tập.
+  document.querySelectorAll('.top>span:not(.tap)').forEach(function(x){ if(!x.classList.contains('so') || /^\s*\d+\s*\/\s*\d+\s*·/.test(x.textContent)) x.classList.add('gv-chi'); });
+  try{ if(localStorage.getItem('tren-lop-gv')==='1') document.body.classList.add('gv'); }catch(e){}
+  var tatCa=[].slice.call(document.querySelectorAll('.man'));
+  function ds(){ return tatCa.filter(function(s){ return s.getClientRects().length>0; }); }
+  var mans=tatCa;
+  function cur(){ mans=ds(); var y=window.scrollY+window.innerHeight*0.35, k=0; mans.forEach(function(s,i){ if(s.offsetTop<=y) k=i; }); return k; }
+  function go(d){ var k=Math.max(0,Math.min(ds().length-1,cur()+d)); mans[k].scrollIntoView({behavior:'smooth'}); }
+  function manHien(){ var k=cur(); return mans[k]; }
+  function doiGv(){ var c=manHien(); var on=document.body.classList.toggle('gv'); try{ localStorage.setItem('tren-lop-gv',on?'1':'0'); }catch(e){} canCo(); if(c && c.getClientRects().length) c.scrollIntoView(); }
+  // clip có điểm dừng: bắt đầu từ data-bat, tự dừng ở mỗi .buoc[data-dung] và ở data-het; Enter/Space/bấm video = phát tiếp
+  var vgs=[].slice.call(document.querySelectorAll('.vg')).map(function(g){
+    var v=g.querySelector('video'), sec=g.closest('.man'), bs=[].slice.call(g.querySelectorAll('.buoc'));
+    var bat=+g.dataset.bat, het=+g.dataset.het, raf=0, chay=false, o=-1;
+    var dung=bs.filter(function(b){return b.hasAttribute('data-dung')}).map(function(b){return +b.dataset.t}).concat([het]);
+    var qua=dung.map(function(){return false});
+    var moc=sec.querySelector('.moc'), nutTiep=sec.querySelector('[data-v="tiep"]');
+    dung.forEach(function(){ moc.appendChild(document.createElement('i')); });
+    var pdO=g.querySelector('.pd'), pds=v.dataset.phude?JSON.parse(v.dataset.phude):[];
+    function phuDe(){ if(!pdO) return; var t=v.currentTime, x=(!chay||v.paused)?null:pds.filter(function(p){return t>=p[0]&&t<p[1]})[0]; var c=x?x[2]:''; if(pdO.textContent!==c) pdO.textContent=c; }
+    function ve(){
+      phuDe();
+      var t=chay?v.currentTime:-1, hien=bs[0];
+      if(o>=0) t=dung[o];   // đang đứng ở điểm dừng: hiện đúng ô của điểm đó
+      bs.forEach(function(b){ if(+b.dataset.t<=t+0.001) hien=b; });
+      bs.forEach(function(b){ b.classList.toggle('hien', b===hien); });
+      [].forEach.call(moc.children,function(c,i){ c.classList.toggle('qua', qua[i]); });
+      nutTiep.textContent = qua[qua.length-1] ? '→ Sang màn sau' : (!chay ? '▶ Phát' : (v.paused ? '▶ Phát tiếp' : '❚❚ Tạm dừng'));
+    }
+    function lap(){
+      var t=v.currentTime;
+      for(var i=0;i<dung.length;i++){ if(!qua[i] && t>=dung[i]-0.02){ qua[i]=true; o=i; v.pause(); break; } }
+      ve(); if(!v.paused) raf=requestAnimationFrame(lap);
+    }
+    v.addEventListener('play',function(){ o=-1; cancelAnimationFrame(raf); raf=requestAnimationFrame(lap); ve(); });
+    v.addEventListener('pause',ve);
+    function tiep(){
+      // <body data-mo-truoc>: clip đang dừng mà bước hiện tại còn nút "Mở" chưa bấm → phím Tiếp mở đáp án trước (bài Lực ma sát)
+      var mo=document.body.hasAttribute('data-mo-truoc') && g.querySelector('.buoc.hien button.mo[aria-expanded="false"]');
+      if(v.paused && mo){ toggle(mo); ve(); return; }
+      if(qua[qua.length-1]){ go(1); return; }
+      if(!chay){ chay=true; v.currentTime=bat; }
+      if(v.paused) v.play(); else v.pause();
+    }
+    function lai(){
+      if(!chay) return;
+      var t=v.currentTime, tu=bat;
+      dung.forEach(function(d,i){ if(qua[i] && d<t-0.3) tu=d; });
+      dung.forEach(function(d,i){ if(d>tu+0.001) qua[i]=false; });
+      o=-1; v.currentTime=tu; v.play();
+    }
+    v.addEventListener('click',tiep);
+    nutTiep.addEventListener('click',tiep);
+    sec.querySelector('[data-v="lai"]').addEventListener('click',lai);
+    ve();
+    return {sec:sec, tiep:tiep};
+  });
+  document.addEventListener('keydown',function(e){
+    var t=e.target;
+    if(t.isContentEditable){ if(e.key==='Enter'||e.key==='Escape'){ e.preventDefault(); t.blur(); } return; }
+    if(t.closest && (t.closest('button')||t.closest('video')) && (e.key==='Enter'||e.key===' ')) return;
+    var vg=vgs.filter(function(x){return x.sec===manHien()})[0];
+    if(vg && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); vg.tiep(); return; }
+    if((e.key==='g'||e.key==='G') && !e.ctrlKey && !e.metaKey){ e.preventDefault(); doiGv(); return; }
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); go(1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(-1); }
+    else if(e.key==='Enter'){ var b=manHien().querySelector('button.mo[aria-expanded="false"]'); if(b){ e.preventDefault(); toggle(b); } }
+  });
+  // rời màn thì dừng clip đang chạy
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting) return; var r=en.target.getBoundingClientRect(); /* tín hiệu có thể đến trễ: đo lại chỗ đứng thật rồi mới dừng */ if(Math.min(r.bottom,innerHeight)-Math.max(r.top,0) <= r.height*.2) en.target.pause(); }); },{threshold:.2});
+    document.querySelectorAll('video').forEach(function(v){ io.observe(v); });
+  }
+  // Tự co chữ (22/12/2026): .hai/.vg/.ben canh giữa nên chữ dài tràn lên TRÊN, đè câu hỏi mà scrollHeight không báo; máy phóng chữ
+  // (iPad, cỡ chữ lớn) thì đè nặng. Đo từng màn khi mở hết đáp án (cỡ chữ không nhảy khi bấm Mở); thừa thì co cả màn cho vừa.
+  function thua(s){
+    var t=Math.max(s.scrollHeight-s.clientHeight, s.scrollWidth-s.clientWidth);
+    [].forEach.call(s.querySelectorAll('.hai,.vg,.ben,.giua,.buoc'),function(o){
+      if(!o.getClientRects().length) return; var b=o.getBoundingClientRect();
+      [].forEach.call(o.children,function(c){ if(!c.getClientRects().length) return; var r=c.getBoundingClientRect(); t=Math.max(t,b.top-r.top,r.bottom-b.bottom,r.right-b.right); });
+    });
+    return t;
+  }
+  function thuaMo(s){
+    var bs=[].slice.call(s.querySelectorAll('.vg .buoc')); if(!bs.length) return thua(s);
+    var hien=bs.filter(function(b){return b.classList.contains('hien')}), t=0;
+    bs.forEach(function(x){ bs.forEach(function(y){ y.classList.toggle('hien',y===x); }); t=Math.max(t,thua(s)); });
+    bs.forEach(function(y){ y.classList.toggle('hien',hien.indexOf(y)>=0); });
+    return t;
+  }
+  function canCo(){
+    tatCa.forEach(function(s){ s.style.fontSize=''; s.removeAttribute('data-co'); });
+    if(window.innerWidth<=760) return;
+    tatCa.forEach(function(s){
+      if(!s.getClientRects().length) return;
+      var an=[].filter.call(s.querySelectorAll('.an'),function(a){return a.hidden}); an.forEach(function(a){ a.hidden=false; });
+      if(thuaMo(s)>2){
+        var goc=parseFloat(getComputedStyle(s).fontSize), thap=.45, cao=1;
+        for(var i=0;i<7;i++){ var k=(thap+cao)/2; s.style.fontSize=goc*k+'px'; if(thuaMo(s)>2) cao=k; else thap=k; }
+        s.style.fontSize=goc*thap+'px'; s.setAttribute('data-co',thap.toFixed(2));
+      }
+      an.forEach(function(a){ a.hidden=true; });
+    });
+  }
+  window.trenLopCanCo=canCo; window.trenLopThua=thuaMo;
+  var hen=0; window.addEventListener('resize',function(){ clearTimeout(hen); hen=setTimeout(function(){ var c=manHien(); canCo(); if(c && window.innerWidth>760) c.scrollIntoView({behavior:'instant'}); },150); });
+  window.addEventListener('load',canCo);
+  document.addEventListener('DOMContentLoaded',function(){
+    if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+    canCo(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(canCo);
+  });
+})();
+</script>
+</body>
+</html>

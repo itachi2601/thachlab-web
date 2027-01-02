@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiện tượng phóng xạ · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Hiện tượng phóng xạ (L12 · Tập: Bài 23) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Màn chiếu đi đúng khung ghi của Tập in: Dự đoán và <b>sáu phần Ghi chú, tr.43–47</b>; tên phần, tên hàng, thứ tự Câu y như Tập. Từ sau tr.47 gọi bằng tên: Đề BTVN, Bài tập mẫu. Đọc to "Tập, trang 43" để học sinh lật đúng.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net). Mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li>Cuối tiết làm <b>đề 1194 "Kiểm tra nhanh — Bài 23. Hiện tượng phóng xạ"</b> (20 câu: 14 câu A–D + 6 câu Đúng/Sai, 15 phút, mục Lý thuyết id 160) trên điện thoại: màn m6e có mã QR (<code>thachlab.id.vn/kiem-tra/lam/?id=1194&amp;item=160</code>) và số đề để gõ tay ở trang Quét mã. Hỏi trước lớp có đủ điện thoại + mạng không; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li><b>Hai clip tự dựng</b> (cần mạng): màn m2b "Đếm xung năm lần liền" và màn m4a "Đếm xung mỗi 5 phút", mỗi clip dừng 3 lần. Enter / bấm video = phát tiếp, ↺ xem lại đoạn. Trước giờ tới từng màn bấm ▶ rồi ↺ để máy tải sẵn.</li>
+  <li><b>Chiếu tivi 50 inch:</b> 33 màn chính, 12 màn dự phòng (bấm G mới hiện). Chữ thường = 5,2% chiều cao màn. Mở toàn màn hình (F11 hoặc ⌃⌘F), ngồi thử ở bàn cuối.</li>
+  <li><b>Chữ xanh</b> (gạch chân) trên màn "Ghi" = chữ cần chép vào hàng cùng tên trong Tập, trùng với Bảng ghi chép cuối bài trên web. Góc phải màn ghi trang · Ghi chú hoặc Câu.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp (ở màn clip: phát tiếp).</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+  <li><b>Kiểm tra nhanh in thẳng trên trang lý thuyết</b>. Màn chiếu dùng đúng số Câu của Tập (bảng "Thứ tự chiếu các Câu"). Mỗi câu: biểu quyết xong, học sinh khoanh vào Tập rồi mới mở đáp án và tự sửa.</li>
+  <li>Hai câu dừng trong clip (đếm năm lần, phút 10 còn bao nhiêu) chỉ biểu quyết miệng, không ghi bảng.</li>
+</ul>
+
+<h2>Đi theo Tập, Bài 23 <small>tr.43 → tr.47</small></h2>
+<table>
+<thead><tr><th>Phút</th><th>Phần trong Tập</th><th>Màn</th><th>Câu · đáp án</th></tr></thead>
+<tbody>
+<tr><td>0–2</td><td>tr.43 · Dự đoán</td><td>m1</td><td>đáp án C, mở ở phút 29</td></tr>
+<tr><td>2–6</td><td>tr.43 · Ghi chú 1. Hiện tượng phóng xạ</td><td>m2b (clip) → m2a, m2a2 (ghi) → m2d</td><td>Câu 1 (tr.43): <b>C</b></td></tr>
+<tr><td>6–13</td><td>tr.44 · Ghi chú 2. Các loại tia phóng xạ, phương trình phân rã</td><td>m3a (hình) → m3t, m3t2, m3d, m3d2 (ghi) → m3v (Ví dụ) → m3c, m3g</td><td>Câu 2 (tr.44): <b>B</b><br>Câu 6 (tr.44): <b>C</b></td></tr>
+<tr><td>13–18</td><td>tr.44 · Ghi chú 3. Chu kì bán rã</td><td>m4a (clip) → m4k, m4t (ghi) → m4d</td><td>Câu 3 (tr.45): <b>C</b></td></tr>
+<tr><td>18–24</td><td>tr.45 · Ghi chú 4. Định luật phóng xạ</td><td>m4h (hình) → m4f, m4c, m4r (ghi) → m4v (Ví dụ) → m5e</td><td>Câu 4 (tr.46): <b>D</b></td></tr>
+<tr><td>24–27</td><td>tr.46 · Ghi chú 5. Độ phóng xạ</td><td>m5a (ghi) → m5v (Ví dụ) → cau5</td><td>Câu 5 (tr.47): <b>D</b></td></tr>
+<tr><td>27–29</td><td>tr.47 · Ghi chú 6. Ứng dụng của phóng xạ</td><td>m7a, m7b (ghi) → cau7</td><td>Câu 7 (tr.47): <b>A</b></td></tr>
+<tr><td>29–30</td><td>tr.43 · Dự đoán</td><td>m6d</td><td></td></tr>
+<tr><td>30–45</td><td>Đề 1194 trên web</td><td>m6e, rồi m6f (về nhà)</td><td></td></tr>
+</tbody>
+</table>
+<p class="nho">Tập xếp Câu 6 ngay sau Câu 2 (cùng hỏi về tia và phương trình), nên chiếu theo thứ tự 1, 2, 6, 3, 4, 5, 7.</p>
+
+<h2>Dự đoán nitơ lỏng <small>phút 0–2 · tr.43 · Dự đoán</small></h2>
+<ul>
+  <li>Đọc câu trên màn (y chữ Tập), khoanh vào Tập, ghi một dòng. Màn không có ô đáp án. Ghi tỉ lệ biểu quyết lên góc bảng, hẹn cuối giờ quay lại (màn m6d).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A (lạnh làm phản ứng chậm lại) vì quen phản ứng hoá học. Hỏi "nhiệt độ tác động tới phần nào của nguyên tử: lớp vỏ hay hạt nhân?", chưa chốt.</div>
+
+<h2>Ghi chú 1 · Hiện tượng phóng xạ <small>phút 2–6 · tr.43</small></h2>
+<ul>
+  <li>Màn m2b clip (chỉ xem, Tập không có chỗ ghi số liệu này): dừng 1 sau lần đếm đầu (512), biểu quyết A/B/C (C); dừng 2 khi đủ năm số, bấm máy trung bình 506; dừng 3 khi phông còn 23, hỏi "Nguồn cho 506 xung/phút, đúng hay sai?" (sai, quên trừ phông: 483). Ý cần rút: số đếm từng phút khác nhau vì phóng xạ <b>ngẫu nhiên</b>. Thiếu giờ thì bỏ dừng 2.</li>
+  <li>Màn m2a, m2a2: chép hàng Khái niệm mới, Đặc điểm. Màn m2d: Câu 1, khoanh ngay trên câu.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ năm số khác nhau là "máy hỏng"; quên trừ phông nền; tưởng hạt nhân nóng hoặc ở mặt ngoài phân rã trước (Câu 1 A, B).</div>
+
+<h2>Ghi chú 2 · Các loại tia phóng xạ, phương trình phân rã <small>phút 6–13 · tr.44</small></h2>
+<ul>
+  <li>Màn m3a: nhìn hình, lớp nói tia nào mang điện gì, rồi mới mở.</li>
+  <li>Màn m3t, m3t2: điền bảng bốn hàng ba cột của Tập, mỗi ô vài chữ. Đọc to cột "Vật chắn được": giấy – nhôm – chì là thứ tự đâm xuyên, đề 1194 có hỏi.</li>
+  <li>Màn m3d, m3d2: bốn phương trình. Quy tắc đọc: "trên khớp số khối, dưới khớp điện tích". Hạt $\nu$, $\bar{\nu}$ chỉ cần viết đúng chỗ.</li>
+  <li>Màn m3v: Ví dụ Ra-226 → Rn-222, lớp tự làm 45 giây. Màn m3c: Câu 2. Màn m3g: Câu 6 (U-238 → $A=234$, $Z=90$).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nhầm $\beta^+$ lệch về bản dương; với $\alpha$ trừ $A$ mà cộng $Z$; nghĩ phát $\gamma$ làm giảm số khối.</div>
+
+<h2>Ghi chú 3 · Chu kì bán rã <small>phút 13–18 · tr.44, Câu 3 ở tr.45</small></h2>
+<ul>
+  <li>Màn m4a clip: dừng 1 "phút 10 còn khoảng?", biểu quyết A–D (B, 200); dừng 2 khi bảng đủ 5 mốc, lớp chia số trước cho số sau (≈ 2); dừng 3 "Số đếm giảm vì mỗi hạt nhân phân rã chậm dần?", rồi bấm → sang màn ghi, <b>không</b> phát cảnh cuối "cùng một xác suất rã" vì đó là đáp án Câu 3.</li>
+  <li>Màn m4k: Cách làm in sẵn; chép năm số vào hàng Kết quả, một dòng Nhận xét. Số liệu là số minh hoạ.</li>
+  <li>Màn m4t: định nghĩa $T$; nhấn "$T$ không đổi theo lượng chất": chia đôi mẫu thì $T$ giữ nguyên (đề 1194 có hỏi tình huống này; hình ở màn dự phòng m6b).</li>
+  <li>Màn m4d: Câu 3 hỏi phát biểu <u>sai</u>.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ số đếm giảm đều (phút 10 về 0); nghĩ mỗi hạt nhân phân rã chậm dần.</div>
+
+<h2>Ghi chú 4 · Định luật phóng xạ <small>phút 18–24 · tr.45, Câu 4 ở tr.46</small></h2>
+<ul>
+  <li>Màn m4h: đọc các dấu "?" trên đồ thị (1/2, 1/4, 1/8) trước khi viết công thức.</li>
+  <li>Màn m4f, m4c: hàng Công thức. $T$ và $t$ cùng đơn vị; muốn $\lambda$ ra $\mathrm{s}^{-1}$ thì đổi $T$ ra giây. Nói thêm: $m_t$, $H_t$ cũng viết được với $e^{-\lambda t}$.</li>
+  <li>Màn m4r: hàng Đã phân rã. Hỏi miệng 50%, 75%, 87,5% trước khi chép.</li>
+  <li>Màn m4v: Ví dụ 40 mg, 6 giờ, 24 giờ (còn 2,5 mg, đã phân rã 37,5 mg). Màn m5e: Câu 4 (I-131, 16 ngày, còn 25%).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> lẫn "còn lại" với "đã phân rã" (sau $2T$ đã rã 75%); viết $\Delta N=N_0\,2^{-t/T}$; ghi đơn vị của $\lambda$ là "s".</div>
+
+<h2>Ghi chú 5 · Độ phóng xạ <small>phút 24–27 · tr.46, Câu 5 ở tr.47</small></h2>
+<ul>
+  <li>Màn m5a: Khái niệm mới, Công thức ($\lambda$ tính bằng $\mathrm{s}^{-1}$, $N$: số hạt nhân đang có). Nói miệng: $H$ cho biết mạnh hay yếu, không cho biết mức nguy hiểm; Ci rất lớn nên đổi Bq ra Ci thì con số nhỏ đi.</li>
+  <li>Màn m5v: Ví dụ ($\lambda=1{,}00\cdot10^{-5}\ \mathrm{s}^{-1}$, $H=3{,}0\cdot10^{7}$ Bq). Màn cau5: Câu 5 (0,2 Ci = $7{,}4\cdot10^{9}$ Bq).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> không đổi $T$ ra giây khi tính $\lambda$; đổi Ci ra Bq bằng cách chia.</div>
+
+<h2>Ghi chú 6 · Ứng dụng của phóng xạ <small>phút 27–29 · tr.47</small></h2>
+<ul>
+  <li>Màn m7a, m7b: mỗi ngành một ví dụ, chép nhanh. Ba cách an toàn chỉ nêu tên, bài sau học kĩ. Màn cau7: Câu 7 (sau 10 chu kì còn chưa tới 0,1%).</li>
+</ul>
+
+<h2>Khép bài, đề 1194 <small>phút 29–30 · đề 30–45</small></h2>
+<ul>
+  <li>Màn m6d: mở đáp án C, lật dòng Dự đoán tr.43 sửa lại, đánh dấu Mục tiêu.</li>
+  <li>Màn m6e: cả lớp quét mã, làm 15 phút, xem điểm trên web. Màn m6f: về nhà, chụp lại.</li>
+</ul>
+<div class="sai"><b>Đề 1194 so với phần học trên lớp:</b>
+<ul>
+  <li>Hỏi lại đúng tình huống đã chữa: câu 2 và 15a (làm lạnh, đun nóng), câu 15 (đếm xung, clip m2b), câu 18 (U-238 = Câu 6).</li>
+  <li>Chuyển sang tình huống mới: câu 17d ($H_t=H_0e^{-\lambda t}$), câu 19c (cùng $N$, $T$ gấp đôi thì $H$ giảm một nửa), câu 7 (chia đôi mẫu) và câu 20 (Na-24) nếu không chiếu màn dự phòng m6b, m5c–m5d.</li>
+</ul></div>
+
+<h2>Màn dự phòng (bấm G) <small>không có chỗ ghi riêng trong khung Ghi chú</small></h2>
+<ul>
+  <li>m2c: số liệu năm lần đếm, độ lệch cỡ ±20 (≈ √506 ≈ 22). m3b: Hình 2 ba chùm tia. m3e: Hình 4 dịch chuyển ô.</li>
+  <li>m3f: PhET "Phân rã beta", màn "Một nguyên tử", Carbon-14, tốc độ Chậm (con là N-14; hạt rất nhẹ thứ ba là phản nơtrinô). m4e: PhET "Phân rã alpha", màn "Nhiều nguyên tử", Polonium-211, 10 hạt rồi 1 000 hạt.</li>
+  <li>m4b: Hình 3. m5b: câu thêm đổi Bq ra Ci (D). m5c, m5d: bài tổng hợp natri 24 trong Bài tập mẫu (a Đúng, b Đúng, c Sai, d Đúng). m6a, m6b: ba cái bẫy, chia đôi mẫu. m6c: trả bài Ghi chú 2, 3.</li>
+</ul>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu, số liệu khác mọi câu đã chữa · $1\ \mathrm{Ci}=3{,}7\cdot10^{10}$ Bq · 1 năm = 365 ngày</small></h2>
+<ol>
+<li>Hạt nhân ${}^{210}_{84}\mathrm{Po}$ phóng xạ $\alpha$. Hạt nhân con là: A. ${}^{206}_{82}\mathrm{Pb}$ · B. ${}^{210}_{85}\mathrm{At}$ · C. ${}^{206}_{86}\mathrm{Rn}$ · D. ${}^{210}_{82}\mathrm{Pb}$</li>
+<li>Hạt nhân ${}^{60}_{27}\mathrm{Co}$ phóng xạ $\beta^-$. Hạt nhân con là: A. ${}^{60}_{28}\mathrm{Ni}$ · B. ${}^{60}_{26}\mathrm{Fe}$ · C. ${}^{56}_{25}\mathrm{Mn}$ · D. ${}^{61}_{27}\mathrm{Co}$</li>
+<li>Một chất có $T=6$ giờ. Sau 24 giờ, số hạt nhân còn lại bằng bao nhiêu phần số ban đầu? A. $1/4$ · B. $1/16$ · C. $1/8$ · D. $1/24$</li>
+<li>Cs-137 có $T=30$ năm. Hằng số phóng xạ: A. $7{,}3\cdot10^{-10}\ \mathrm{s}^{-1}$ · B. $2{,}3\cdot10^{-2}\ \mathrm{s}^{-1}$ · C. $1{,}4\cdot10^{9}\ \mathrm{s}^{-1}$ · D. $2{,}7\cdot10^{-7}\ \mathrm{s}^{-1}$</li>
+<li>Một nguồn có độ phóng xạ $7{,}4\cdot10^{9}$ Bq, bằng: A. $0{,}2$ Ci · B. $2$ Ci · C. $2{,}7\cdot10^{20}$ Ci · D. $5$ Ci</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A</td><td>$A=210-4=206$, $Z=84-2=82$ (chì)</td><td>B: kiểu $\beta^-$ · C: cộng $Z$ · D: quên trừ $A$</td></tr>
+<tr><td>2</td><td>A</td><td>$A$ giữ 60, $Z=27+1=28$ (niken)</td><td>B: kiểu $\beta^+$ · C: kiểu $\alpha$ · D: cộng vào $A$</td></tr>
+<tr><td>3</td><td>B</td><td>$n=24/6=4$ → $1/2^4=1/16$</td><td>A: lấy $1/n$ · C: 3 chu kì · D: chia $1/t$</td></tr>
+<tr><td>4</td><td>A</td><td>$T=30\cdot365\cdot86\,400\approx9{,}46\cdot10^{8}$ s → $\lambda=0{,}693/T\approx7{,}3\cdot10^{-10}\ \mathrm{s}^{-1}$</td><td>B: không đổi ra giây · C: lấy $T/0{,}693$ · D: coi 30 ngày</td></tr>
+<tr><td>5</td><td>A</td><td>$7{,}4\cdot10^{9}:3{,}7\cdot10^{10}=0{,}2$ Ci</td><td>B: sai số mũ · C: nhân thay vì chia · D: chia ngược</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: ở clip m2b bỏ dừng 2; Ví dụ Ghi chú 4 cho về nhà; Ghi chú 6 chỉ chiếu, chép ở nhà. Không cắt giờ làm đề 1194.</li>
+  <li>Dư: ưu tiên m6b (chia đôi mẫu), rồi m5c–m5d (natri 24), rồi một PhET.</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; bảng bốn tia (m3t, m3t2) có kịp chép không.</li>
+  <li>Tỉ lệ đúng lần đầu câu Dự đoán (tr.43), so với câu 2 đề 1194; tỉ lệ chọn A "gần 0" ở dừng 1 clip m4a.</li>
+  <li>Đề 1194: điểm trung bình lớp, câu sai nhiều nhất (dự kiến 16c, 17b, 19c, 20a), số người chưa nộp kịp trong 15 phút.</li>
+  <li>Ghi chú 2 có vượt 7 phút không; hai clip có vượt 2 phút không.</li>
+</ul>
+</body>
+</html>

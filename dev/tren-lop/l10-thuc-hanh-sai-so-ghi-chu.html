@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thực hành tính sai số · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Thực hành tính sai số (L10 Bài 3) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Bản thử, chưa đăng lên web.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Đồ làm thật (màn dự phòng, không bắt buộc):</b> 1 thước kẻ vạch 1 mm cho mỗi bàn, 1 cục tẩy, 1 tấm bìa cứng (A4 cắt nửa). Màn "Bẫy 2 · đo tại lớp": mỗi bàn tự đo tấm bìa và cục tẩy một lần, ghi $(250{,}0\pm0{,}5)$ mm và $(12{,}0\pm0{,}5)$ mm. Thiếu thước thì dùng clip "Thước kẻ, hai vật đo".</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net) và hai clip. Mở trước giờ để trình duyệt nhớ sẵn; không có mạng thì công thức hiện dạng ký hiệu đô-la thô.</li>
+  <li>Cuối tiết làm <b>đề 1224 "Kiểm tra nhanh — Bài 3. Thực hành tính sai số trong phép đo"</b> (20 câu, 15 phút, mục Lý thuyết id 87) trên điện thoại: màn cuối "Kiểm tra lý thuyết" có mã QR (đã giải mã lại, ra đúng <code>thachlab.id.vn/kiem-tra/lam/?id=1224&amp;item=87</code>) và số đề để gõ tay ở trang Quét mã. Hỏi trước lớp có đủ điện thoại + mạng không; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li><b>Chiếu tivi 50 inch:</b> mỗi màn một ý. Mở toàn màn hình (F11 hoặc ⌃⌘F) — thanh địa chỉ ăn mất chiều cao làm chữ nhỏ lại. Trước giờ ngồi thử ở bàn cuối.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ để ghi vào dòng Ghi chú trong Tập; góc phải màn ghi trang và số Ghi chú. Đọc to: "chữ gạch chân là chữ ghi vào dòng Ghi chú…". Phần nào hiện chữ xanh sau nút "Mở" thì lớp tự làm trước (1 phút), rồi mới mở để so.</li>
+  <li><b>Hai clip thí nghiệm</b> (cần mạng): <b>Enter</b> (hoặc Space, bấm vào clip, nút ▶) = phát tiếp; ↺ xem lại đoạn vừa chiếu; lần dừng cuối Enter sang màn sau. Trước giờ tới từng màn bấm ▶ rồi ↺ để máy tải sẵn.
+    <ul>
+      <li>Clip con lắc (Ghi chú 3): <b>biểu quyết "5 số đo lệch nhau cỡ bao nhiêu?" khi clip CHƯA chạy</b> (đáp án C hiện dần trên khung clip từ lần đo thứ hai). Dừng 2 lần: ① sau 5 lần đo, hiện đáp án + "số nào đại diện?"; ② sau khi lấy trung bình, lớp tính rồi ghi hàng $\Delta t_i$ vào Ví dụ của Ghi chú 3.</li>
+      <li>Clip thước, tấm bìa và cục tẩy (dự phòng): <b>mặc định bỏ qua</b>, chỉ chiếu khi không làm thật được hoặc bàn cuối không thấy vạch. Biểu quyết "$\Delta A$ của hai phép đo so nhau thế nào?" trước khi bấm ▶ (đáp án "bằng nhau" hiện ở 30,0 s). Clip đọc cả hai đầu vật nên ghi $\pm1$ mm; Tập cho vạch 0 trùng đầu vật nên ghi $\pm0{,}5$ mm. Màn có dòng nhắc, thầy nói rõ rồi cho làm Câu 6 theo số của Tập.</li>
+    </ul></li>
+  <li>PhET Con lắc (màn dự phòng "Thử với PhET") <b>mặc định bỏ qua</b>: chỉ dùng khi dư giờ. Nút mở tab mới, lớp đoán trước, rồi mới bấm "Mở: kết quả".</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+  <li>Bảy câu "Câu 1–7" trên màn là biểu quyết trên lớp, in thẳng trên trang Ghi chú trên lớp của Tập (trang ghi ở bảng dưới): học sinh khoanh ngay tại câu, mở đáp án thì tự sửa. Điểm đề 1224 (20 câu) xem trên web.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời, đúng mạch của Tập in; bản 28/12/2026</small></h2>
+<table>
+<thead><tr><th>Sau phần</th><th>Phút</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>Ghi chú 1</td><td>5–6</td><td>Câu 1 (tr.28): <b>C</b></td></tr>
+<tr><td>Ghi chú 2</td><td>10–11</td><td>Câu 5 (tr.29): <b>A</b></td></tr>
+<tr><td>Ghi chú 3</td><td>16–17</td><td>Câu 2 (tr.30): <b>A</b></td></tr>
+<tr><td>Ghi chú 4</td><td>19–20</td><td>Câu 6 (tr.30): <b>D</b></td></tr>
+<tr><td>Ghi chú 5</td><td>23–24</td><td>Câu 3 (tr.31): <b>D</b></td></tr>
+<tr><td>Ghi chú 6</td><td>27–28</td><td>Câu 4 (tr.32): <b>C</b></td></tr>
+<tr><td>Ghi chú 6</td><td>28–29</td><td>Câu 7 (tr.32): <b>B</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Mỗi câu đứng ngay sau phần Ghi chú mà nó hỏi. Trên màn: 29 màn chính, 12 màn dự phòng, 1 màn về nhà.</p>
+
+<h2>Đi theo Tập bài 3</h2>
+<table>
+<thead><tr><th>Phần</th><th>Phút</th><th>Chỗ ghi trong Tập</th><th>Việc trên lớp</th></tr></thead>
+<tbody>
+<tr><td>Dự đoán cục tẩy</td><td>0–2</td><td>tr.27 · Dự đoán</td><td>khoanh, viết một dòng "Vì sao?"</td></tr>
+<tr><td>1. Đơn vị SI và thứ nguyên</td><td>2–6</td><td>tr.27–28 · Ghi chú 1</td><td>ghi bảy đơn vị, thứ nguyên → ví dụ a, b → Câu 1 (tr.28)</td></tr>
+<tr><td>2. Phép đo và các loại sai số</td><td>6–11</td><td>tr.28–29 · Ghi chú 2</td><td>ghi → hình hai dãy → bảng, Lưu ý → Câu 5 (tr.29)</td></tr>
+<tr><td>3. Sai số tuyệt đối của phép đo trực tiếp</td><td>11–17</td><td>tr.29–30 · Ghi chú 3</td><td>ghi công thức → clip con lắc → ví dụ bảng → Câu 2 (tr.30)</td></tr>
+<tr><td>4. Sai số tỉ đối</td><td>17–20</td><td>tr.30 · Ghi chú 4</td><td>ghi công thức → ví dụ gói đường, hộp sữa → Câu 6 (tr.30)</td></tr>
+<tr><td>5. Sai số của phép đo gián tiếp</td><td>20–24</td><td>tr.31 · Ghi chú 5</td><td>ghi bảng công thức → ví dụ hình chữ nhật → Câu 3 (tr.31)</td></tr>
+<tr><td>6. Ghi kết quả đo, chữ số có nghĩa</td><td>24–29</td><td>tr.31–32 · Ghi chú 6</td><td>ghi công thức, Lưu ý → ví dụ → Câu 4, 7 (tr.32)</td></tr>
+<tr><td>Khép bài, đề 1224</td><td>29–30, đề 30–45</td><td>tr.27 · Dự đoán</td><td>ghi đáp án đúng, đọc lại Mục tiêu</td></tr>
+</tbody>
+</table>
+<p class="nho">Tên phần và tên hàng (Khái niệm mới, Đặc điểm, Công thức, Lưu ý, Ví dụ…) trên màn trùng với Tập: đọc tên hàng rồi mới cho ghi. Ví dụ in sẵn đề, lớp làm vào chỗ trống trước khi mở lời giải. Màn dự phòng (phím G) không có chỗ ghi trong Tập, dùng khi dư giờ.</p>
+
+<h2>Dự đoán cục tẩy <small>phút 0–2 · tr.27 · Dự đoán</small></h2>
+<ul>
+  <li><span class="k">Gợi mở:</span> giơ một cục tẩy. "Hai bạn đo cùng cục tẩy, một bạn ra 12 mm, một bạn ra 12,05 mm. Ai đúng?"</li>
+  <li>Màn không có ô đáp án: ghi tỉ lệ biểu quyết lên góc bảng, nói "cuối giờ quay lại câu này".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> A (chỉ một con số đúng); C (ghi 12,00 cho "chính xác bằng bạn B": thêm số 0 là thêm độ chính xác không có thật).</div>
+
+<h2>1. Đơn vị SI và thứ nguyên <small>phút 2–6 · tr.27–28 · Ghi chú 1</small></h2>
+<ul>
+  <li>Bảng bảy đơn vị: lớp tự nhớ, ghi được dòng nào ghi trước, rồi mở. Không giảng từng đơn vị.</li>
+  <li>Ví dụ làm nhanh trong 1 phút: a) 54 km/h = 15 m/s; b) $a=vt$ sai thứ nguyên. Cần nói rõ: đúng thứ nguyên chưa chắc đúng công thức (thiếu hệ số vẫn đúng thứ nguyên).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> viết kilôgam là "g"; đổi km/h sang m/s bằng cách nhân 3,6; nghĩ hệ số $\tfrac12$ có thứ nguyên; Câu 1 chọn B hoặc D vì không kiểm hai số hạng cộng nhau.</div>
+
+<h2>2. Phép đo và các loại sai số <small>phút 6–11 · tr.28–29 · Ghi chú 2</small></h2>
+<ul>
+  <li>Trực tiếp/gián tiếp: cho ví dụ miệng (cân, bình chia độ / tốc độ, khối lượng riêng).</li>
+  <li>Hình hai dãy: hỏi trước khi mở "dãy nào lệch cùng một phía?".</li>
+  <li>Sai số dụng cụ theo Tập: thường lấy <b>nửa</b> ĐCNN, hoặc theo số nhà sản xuất ghi. Câu 5 chốt: đo nhiều lần không sửa được sai số hệ thống.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> tin "đo nhiều lần giảm sai số" cho cả hai loại (Câu 5 chọn B, C, D).</div>
+
+<h2>3. Sai số tuyệt đối của phép đo trực tiếp <small>phút 11–17 · tr.29–30 · Ghi chú 3</small></h2>
+<ul>
+  <li>Hai màn công thức: màn đầu chép công thức, màn sau ghi nghĩa từng kí hiệu.</li>
+  <li><span class="k">Clip con lắc (khoảng 1 phút):</span> biểu quyết trước khi chạy → C; dừng ② ra $\overline t=20{,}07$ s.</li>
+  <li>Ví dụ: lớp điền hàng $\Delta t_i$, tính trung bình $0{,}14$ s. Tập cho $\Delta t_{\mathrm{dc}}=0{,}005$ s, nên Câu 2: $0{,}145\approx0{,}15$ s, ghi $t=(20{,}07\pm0{,}15)$ s.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> B (quên cộng $\Delta t_{\mathrm{dc}}$) · C (quên chia 5) · D (lấy độ lệch lớn nhất).</div>
+
+<h2>4. Sai số tỉ đối <small>phút 17–20 · tr.30 · Ghi chú 4</small></h2>
+<ul>
+  <li>Ví dụ: gói đường 1 %, hộp sữa 0,5 %, nên phép cân hộp sữa chính xác hơn dù $\Delta m$ lớn hơn.</li>
+  <li>Câu 6 hỏi lại ý này với cùng $\Delta A$: tấm bìa 0,2 %, cục tẩy 4,2 %.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> so $\Delta A$ thay vì so $\delta A$.</div>
+
+<h2>5. Sai số của phép đo gián tiếp <small>phút 20–24 · tr.31 · Ghi chú 5</small></h2>
+<ul>
+  <li>Cộng/trừ thì cộng $\Delta$; nhân/chia thì cộng $\delta$; có số mũ thì nhân số mũ với $\delta$. Nhấn: <b>phép trừ vẫn cộng sai số</b>.</li>
+  <li>Ví dụ hình chữ nhật: $\delta S=3\,\%$ rồi mới ra $\Delta S=1{,}5\ \mathrm{cm^2}$.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> cộng $\Delta a+\Delta b$ cho diện tích; Câu 3 chọn A (quên số mũ) hoặc B.</div>
+
+<h2>6. Ghi kết quả đo, chữ số có nghĩa <small>phút 24–29 · tr.31–32 · Ghi chú 6</small></h2>
+<ul>
+  <li>Quy tắc của Tập: $\Delta A$ làm tròn tới hàng của ĐCNN, $\overline A$ viết cùng bậc thập phân với $\Delta A$.</li>
+  <li>Ví dụ: 3; 4; 2; 1 chữ số có nghĩa; $m=(18{,}35\pm0{,}02)$ g. Rồi Câu 4, Câu 7 liền nhau.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đếm số 0 đứng đầu là có nghĩa; bỏ số 0 cuối phần thập phân; giữ nguyên $1{,}5273$ khi $\Delta l$ chỉ có 3 chữ số thập phân.</div>
+
+<h2>Khép bài, đề 1224 <small>phút 29–30, đề 30–45 · tr.27 · Dự đoán</small></h2>
+<ul>
+  <li>Mở đáp án B; lớp lật tr.27 ghi đáp án đúng cạnh dòng Dự đoán.</li>
+  <li>Chiếu mã QR, cả lớp quét, làm đề 1224 trong 15 phút. Điểm xem trên web, Tập không có ô ghi điểm đề cuối tiết.</li>
+  <li>Chiếu màn "Về nhà theo Tập", lớp chụp lại; khung Đề BTVN ghi đề giao trên web (đề, số câu, hạn).</li>
+</ul>
+<div class="sai"><b>Đề 1224 so với phần học trên lớp:</b> 20 câu (14 trắc nghiệm, 6 Đúng/Sai) hỏi lại lý thuyết trọng tâm. Tiếp đầu ngữ nay nằm ở màn dự phòng: đề có câu đổi đơn vị mili, micro thì chiếu màn đó trước. Tập lấy sai số dụng cụ bằng nửa ĐCNN hoặc theo nhà sản xuất; rà đề xem có câu nào dùng quy ước "dụng cụ hiện số lấy một ĐCNN" không.</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu, số liệu khác mọi câu đã chữa</small></h2>
+<ol>
+<li>Đổi $54$ km/h sang m/s: A. $15$ m/s · B. $194{,}4$ m/s · C. $1{,}5$ m/s · D. $150$ m/s</li>
+<li>Công thức đúng thứ nguyên (v: vận tốc, a: gia tốc, s: quãng đường, t: thời gian): A. $v=a/t$ · B. $s=vt^{2}$ · C. $v=at$ · D. $s=at$</li>
+<li>Thước kẹp có sai số dụng cụ $0{,}1$ mm, đo thanh bốn lần: $40{,}2$; $40{,}4$; $40{,}2$; $40{,}4$ (mm). Ghi kết quả: A. $(40{,}3\pm0{,}1)$ mm · B. $(40{,}3\pm0{,}2)$ mm · C. $(40{,}30\pm0{,}2)$ mm · D. $(40{,}3\pm0{,}4)$ mm</li>
+<li>$\rho=m/a^{3}$, $\delta m=1{,}0$ %, $\delta a=0{,}5$ %. Sai số tỉ đối của $\rho$: A. $0{,}5$ % · B. $1{,}5$ % · C. $2{,}5$ % · D. $2{,}0$ %</li>
+<li>$\overline v=12{,}3487$ m/s, $\Delta v=0{,}24$ m/s. Ghi kết quả, giữ $\Delta v$ hai chữ số thập phân như đề cho: A. $(12{,}3487\pm0{,}24)$ m/s · B. $(12{,}35\pm0{,}24)$ m/s · C. $(12{,}3\pm0{,}2)$ m/s · D. $(12{,}35\pm0{,}2)$ m/s</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A</td><td>$54\cdot10^{3}/3600=15$ m/s</td><td>B: nhân 3,6 · C: chia 36 · D: bỏ qua đổi giờ</td></tr>
+<tr><td>2</td><td>C</td><td>$[at]=\mathrm{L\,T^{-2}\,T}=\mathrm{L\,T^{-1}}=[v]$</td><td>A: $\mathrm{L\,T^{-3}}$ · B: $\mathrm{L\,T}$ · D: $\mathrm{L\,T^{-1}}$ khác $\mathrm L$</td></tr>
+<tr><td>3</td><td>B</td><td>$\overline A=40{,}3$; mọi $\Delta A_i=0{,}1$; $\Delta A=0{,}1+0{,}1=0{,}2$</td><td>A: quên $\Delta A_{\mathrm{dc}}$ · C: thừa chữ số · D: cộng thêm lần nữa</td></tr>
+<tr><td>4</td><td>C</td><td>$\delta\rho=\delta m+3\,\delta a=1{,}0+1{,}5=2{,}5$ %</td><td>A: bỏ $m$ · B: nhân 1 · D: nhân 2 cho $a$</td></tr>
+<tr><td>5</td><td>B</td><td>$\Delta v=0{,}24$ có hai chữ số thập phân nên $\overline v$ làm tròn tới hai chữ số thập phân: $12{,}35$</td><td>A: không làm tròn · C, D: làm tròn $\Delta v$ khi đề không yêu cầu</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: ví dụ a của Ghi chú 1 làm miệng; clip con lắc chỉ chạy tới lần dừng ①; Câu 7 về nhà. Không cắt giờ làm đề 1224.</li>
+  <li>Dư: bấm G, chọn "Tiếp đầu ngữ, đổi đơn vị", "Mép cục tẩy ở vạch 12", hoặc "Bẫy 2 · đo tại lớp" nếu có thước.</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; số trong bảng con lắc có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu / lần hai ở 7 câu và câu cục tẩy; bảng bảy đơn vị có ghi kịp trong 1 phút không.</li>
+  <li>Đề 1224: điểm trung bình lớp, câu sai nhiều nhất, số học sinh chưa nộp kịp trong 15 phút.</li>
+  <li>Phần nào vượt mốc phút (đoán trước: Ghi chú 1 và 3).</li>
+</ul>
+</body>
+</html>

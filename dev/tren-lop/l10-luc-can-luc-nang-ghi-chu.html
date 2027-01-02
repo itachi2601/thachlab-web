@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lực cản và lực nâng · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Lực cản và lực nâng (L10 Bài 19) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Số trang, tên phần, tên hàng, số Câu theo Tập bản khung ghi 27–28/12/2026; từ BTVN trở đi gọi bằng tên (Đề BTVN, Bài tập mẫu).</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Hai tờ giấy A4 giống hệt nhau:</b> thả thật trước lớp, một tờ vo tròn, một tờ để phẳng, cùng độ cao, cùng lúc. Thả từ tầm đầu người trở lên cho tờ phẳng kịp chao.</li>
+  <li><b>PhET "Chuyển động ném" (Projectile Motion)</b>, bản tiếng Việt, cần mạng: mở sẵn một tab ở màn hình "Lực cản" trước giờ (màn m2b). Thử trước ô "Sức cản không khí" và chỗ đổi vật bắn.</li>
+  <li>Cuối tiết làm <b>đề 1240 "Kiểm tra nhanh — Bài 19. Lực cản và lực nâng"</b> (19 câu, 15 phút) trên điện thoại: màn m6b có mã QR và số đề để gõ tay. Hỏi trước lớp có đủ điện thoại + mạng không; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net) và clip. Mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li><b>Chiếu tivi 50 inch:</b> mỗi màn một ý, chữ thường = 5,2% chiều cao màn. Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối.</li>
+  <li><b>Chữ gạch chân xanh</b> = đúng chữ để chép vào hàng cùng tên trong khung Ghi chú của Tập; góc phải màn ghi trang và số Ghi chú. Bản điền đủ: mục "Bảng ghi chép" cuối bài lý thuyết trên web.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp, <b>G</b> hiện số phút và màn dự phòng.</li>
+  <li><b>Clip thí nghiệm dựng lại</b> bỏ phần mở đầu, <b>tự dừng ở mỗi điểm dừng</b>: cột phải hiện số vừa đo và câu hỏi. Enter (hoặc Space, bấm vào clip, nút ▶) = phát tiếp; ↺ xem lại đoạn vừa chiếu; lần dừng cuối Enter sang màn sau. Trước giờ bấm ▶ rồi ↺ để máy tải sẵn.</li>
+  <li>Hai clip: phễu giấy rơi (m2c, đầu Ghi chú 2), lực kế và bình tràn (m4a, đầu Ghi chú 5). Câu hỏi A/B/C cạnh clip chỉ giơ tay, trong Tập không có ô.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+</ul>
+
+<h2>Thứ tự màn <small>32 màn chính · 3 màn dự phòng (phím G)</small></h2>
+<table>
+<thead><tr><th>Màn</th><th>Phần</th><th>Phút</th><th>Chỗ ghi trong Tập</th></tr></thead>
+<tbody>
+<tr><td>m0</td><td>Vật lí 10 · Bài 19</td><td>6 phần ghi chú · 15 cuối làm đề</td><td>Tập · tr.87</td></tr>
+<tr><td>m1a</td><td>1/8 · Dự đoán</td><td>0–2</td><td>tr.87 · Dự đoán</td></tr>
+<tr><td>m1b</td><td>1/8 · Dự đoán</td><td>0–2</td><td>tr.87 · Dự đoán</td></tr>
+<tr><td>m2b</td><td>2/8 · Thí nghiệm ảo PhET</td><td>2–4</td><td>tr.87 · Ghi chú 1 · Đặc điểm</td></tr>
+<tr><td>m2a</td><td>2/8 · Ghi</td><td>4–5</td><td>tr.87 · Ghi chú 1</td></tr>
+<tr><td>cau3</td><td>2/8 · Câu 3</td><td>5–6 · 30 giây</td><td>tr.87 · Câu 3</td></tr>
+<tr><td>m2c</td><td>3/8 · Thí nghiệm: phễu giấy rơi</td><td>6–8 · 2 điểm dừng</td><td>tr.88 · Ghi chú 2</td></tr>
+<tr><td>m2d</td><td>3/8 · Ghi</td><td>8–10 · mỗi dãy một cột</td><td>tr.88 · Ghi chú 2</td></tr>
+<tr><td>m3a</td><td>4/8 · Ba giai đoạn rơi</td><td>10–11</td><td>tr.88 · Ghi chú 3</td></tr>
+<tr><td>m3h</td><td>4/8 · Ghi</td><td>11–12</td><td>tr.88 · Ghi chú 3 · Hình</td></tr>
+<tr><td>m3k</td><td>4/8 · Ghi</td><td>11–12</td><td>tr.88 · Ghi chú 3</td></tr>
+<tr><td>m3v</td><td>4/8 · Ví dụ</td><td>12–13 · tự làm 40 giây</td><td>tr.88 · Ghi chú 3 · Ví dụ</td></tr>
+<tr><td>m3c</td><td>4/8 · Câu 5</td><td>13–14 · 30 giây</td><td>tr.89 · Câu 5</td></tr>
+<tr><td>m4k</td><td>5/8 · Ghi</td><td>14–15</td><td>tr.89 · Ghi chú 4</td></tr>
+<tr><td>m4d</td><td>5/8 · Ghi</td><td>15–16</td><td>tr.89 · Ghi chú 4</td></tr>
+<tr><td>m4c</td><td>5/8 · Công thức</td><td>15–16</td><td>tr.89 · Ghi chú 4</td></tr>
+<tr><td>m4v</td><td>5/8 · Ví dụ</td><td>16–18 · tự làm 1 phút</td><td>tr.89 · Ghi chú 4 · Ví dụ</td></tr>
+<tr><td>cau1</td><td>5/8 · Câu 1</td><td>18–20</td><td>tr.90 · Câu 1</td></tr>
+<tr><td>cau6</td><td>5/8 · Câu 6</td><td>18–20</td><td>tr.90 · Câu 6</td></tr>
+<tr><td>cau8</td><td>5/8 · Câu 8</td><td>20–21 · 30 giây</td><td>tr.90 · Câu 8</td></tr>
+<tr><td>m4a</td><td>6/8 · Thí nghiệm: bình tràn</td><td>21–23 · 4 điểm dừng</td><td>tr.90 · Ghi chú 5</td></tr>
+<tr><td>m4b</td><td>6/8 · Ghi</td><td>23–24</td><td>tr.90 · Ghi chú 5</td></tr>
+<tr><td>m5g</td><td>6/8 · Công thức</td><td>24–25</td><td>tr.90 · Ghi chú 5</td></tr>
+<tr><td>m5a</td><td>6/8 · Ghi</td><td>24–25</td><td>tr.90 · Ghi chú 5 · Giải thích</td></tr>
+<tr><td>cau2</td><td>6/8 · Câu 2</td><td>25–26</td><td>tr.91 · Câu 2</td></tr>
+<tr><td>cau7</td><td>6/8 · Câu 7</td><td>25–26</td><td>tr.91 · Câu 7</td></tr>
+<tr><td>m5b</td><td>7/8 · Ghi</td><td>26–27</td><td>tr.91 · Ghi chú 6</td></tr>
+<tr><td>m6v</td><td>7/8 · Ví dụ</td><td>27–28 · tự làm 30 giây</td><td>tr.91 · Ghi chú 6 · Ví dụ</td></tr>
+<tr><td>cau4</td><td>7/8 · Câu 4</td><td>28–29 · 30 giây</td><td>tr.91 · Câu 4</td></tr>
+<tr><td>m6giay</td><td>8/8 · Quay lại hai tờ giấy</td><td>29–30</td><td>tr.87 · Dự đoán</td></tr>
+<tr><td>m6b</td><td>8/8 · Kiểm tra lý thuyết</td><td>30–45</td><td>làm trên điện thoại</td></tr>
+<tr><td>m6c</td><td>Về nhà theo Tập, Bài 19</td><td></td><td>chụp lại màn này</td></tr>
+</tbody>
+</table>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời và đúng mạch của Tập in</small></h2>
+<table>
+<thead><tr><th>Phần</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>2/8</td><td>cau3</td><td>Câu 3 (tr.87): <b>C</b></td></tr>
+<tr><td>4/8</td><td>m3c</td><td>Câu 5 (tr.89): <b>A</b></td></tr>
+<tr><td>5/8</td><td>cau1</td><td>Câu 1 (tr.90): <b>A</b></td></tr>
+<tr><td>5/8</td><td>cau6</td><td>Câu 6 (tr.90): <b>D</b></td></tr>
+<tr><td>5/8</td><td>cau8</td><td>Câu 8 (tr.90): <b>C</b></td></tr>
+<tr><td>6/8</td><td>cau2</td><td>Câu 2 (tr.91): <b>B</b></td></tr>
+<tr><td>6/8</td><td>cau7</td><td>Câu 7 (tr.91): <b>B</b></td></tr>
+<tr><td>7/8</td><td>cau4</td><td>Câu 4 (tr.91): <b>D</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Mỗi câu: biểu quyết xong, học sinh khoanh vào Tập rồi mới mở đáp án và tự sửa. Câu đứng ngay sau phần Ghi chú mà nó hỏi.</p>
+
+<h2>Màn dự phòng <small>bấm G mới hiện, nằm cuối tệp</small></h2>
+<table>
+<thead><tr><th>Màn</th><th>Nội dung</th><th>Khi nào</th><th>Tập</th></tr></thead>
+<tbody>
+<tr><td>m1c</td><td>Nhắc lại KHTN 8</td><td>dư giờ, trước Ghi chú 4</td><td>không in trong Tập</td></tr>
+<tr><td>m3b</td><td>Nhảy dù: trước và sau khi mở dù</td><td>dư giờ, sau Ghi chú 3</td><td>không in trong Tập</td></tr>
+<tr><td>m6a</td><td>Trả bài</td><td>dư giờ, trước khi khép bài</td><td>tr.88, 89 · Ghi chú 3, 4</td></tr>
+</tbody>
+</table>
+
+<h2>Mở bài · Dự đoán hai tờ giấy <small>phút 0–2 · tr.87 · Dự đoán</small></h2>
+<ul>
+  <li>Thả thật hai tờ giấy (màn m1a có hình lúc vừa thả). Hỏi "Hai tờ cùng giấy, cùng cỡ. Khác nhau ở đâu?".</li>
+  <li>Màn m1b: khoanh vào Tập, ghi dòng "Dự đoán:". Màn không có ô đáp án: ghi tỉ lệ biểu quyết lên góc bảng, cuối tiết quay lại (màn m6giay).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A — hỏi lại "vo tờ giấy có thêm giấy không?". Chọn D — vo hay trải thì thể tích giấy vẫn thế, lực đẩy của không khí lên giấy rất nhỏ.</div>
+
+<h2>Ghi chú 1 · Lực cản của chất lưu <small>phút 2–6 · tr.87 → Câu 3</small></h2>
+<ul>
+  <li><span class="k">PhET (khoảng 2 phút):</span> biểu quyết "ngắn hơn hay dài hơn?" rồi bắn hai lần (chưa tích / đã tích "Sức cản không khí"). Đổi sang vật nhẹ mà to, bắn lại, mở kết quả.</li>
+  <li>Màn m2a: ví dụ xoè tay chắn gió trên xe máy rồi nghiêng tay — cùng tay, cùng tốc độ, khác hình dạng; xe càng nhanh, tay càng bị đẩy mạnh.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nhầm lực cản không khí với ma sát giữa hai mặt rắn (Câu 3 chọn B).</div>
+
+<h2>Ghi chú 2 · Phễu giấy rơi đều <small>phút 6–10 · tr.88</small></h2>
+<ul>
+  <li><span class="k">Clip phễu (m2c):</span> biểu quyết A/B/C trước khi bấm ▶ (đáp án B). Dừng ①: 1 phễu 1,38 s → hỏi "4 phễu nặng gấp 4 thì tốc độ gấp mấy?" (lớp hay đoán 4). Dừng cuối: bảng đủ 4 hàng.</li>
+  <li>Màn m2d: chia dãy, mỗi dãy một chồng phễu, tính $v$ rồi $v^2/n$, ghi vào bảng, mở số. Trọng lượng gấp 4, tốc độ chỉ gấp khoảng 2. Nói "gần như", vì số liệu đo tay. Phần này trong Tập không có câu Kiểm tra nhanh.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> biểu quyết chọn A ("cùng hình dạng thì cản như nhau") hoặc C ("rơi nhanh nên ít bị cản") — quên rằng rơi <i>đều</i> thì lực cản phải bằng trọng lượng.</div>
+
+<h2>Ghi chú 3 · Vật rơi trong không khí <small>phút 10–14 · tr.88 → Câu 5 (tr.89)</small></h2>
+<ul>
+  <li>Màn m3a: "Vừa thả, tốc độ còn nhỏ: lực cản thế nào? Hợp lực? Gia tốc?" — lớp nói xong mới mở từng giai đoạn. Màn m3h là đồ thị của Tập: ghi số 1, 2, 3 vào ba ô trên đồ thị, mỗi số một dòng bên cạnh.</li>
+  <li>Màn m3v: $a=7$ m/s², rơi đều thì lực cản $700$ N.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 5 chọn B ("rơi đều là hết lực"), C ("lực cản lớn hơn nên không nhanh thêm"), D ("vẫn đi xuống thì lực cản nhỏ hơn").</div>
+
+<h2>Ghi chú 4 · Lực nâng và lực đẩy Archimedes <small>phút 14–21 · tr.89 → Câu 1, 6, 8 (tr.90)</small></h2>
+<ul>
+  <li>Màn m4k, m4d, m4c: ghi khái niệm, đặc điểm, công thức. Nhấn "$\rho$ của <b>chất lỏng</b>, $V$ là <b>phần chìm</b>".</li>
+  <li>Màn m4v: hỏi miệng "lực kế chỉ bao nhiêu?" trước khi tính; $V$ tính bằng khối lượng riêng của nhôm, $F_A$ tính bằng khối lượng riêng của nước.</li>
+  <li>Câu 1 là bước đổi đơn vị dùng ngay cho Câu 6 ($1{,}2\ \text{dm}^3=1{,}2\cdot10^{-3}\ \text{m}^3$).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 1 chọn B (nhầm với $\text{cm}^3$) hoặc C (đổi như diện tích). Câu 6 chọn A (lấy cả khối gỗ). Câu 8 chọn A (số của lúc chìm hẳn). Ví dụ: tính $V$ bằng $\rho$ của nước; lấy $2$ N làm số chỉ.</div>
+
+<h2>Ghi chú 5 · Bình tràn và nguyên nhân có lực đẩy <small>phút 21–26 · tr.90 → Câu 2, 7 (tr.91)</small></h2>
+<ul>
+  <li><span class="k">Clip bình tràn (m4a):</span> biểu quyết A/B/C trước khi bấm ▶ (đáp án A). Dừng ①: ngoài không khí 2,65 N; ②: chìm một nửa 2,16 N; ③: chìm hẳn 1,67 N → "hạ sâu thêm thì sao?"; dừng cuối: bảng số và nước tràn 0,98 N (cho sẵn, đoạn clip chiếu chưa nói).</li>
+  <li>Màn m4b: lớp tự trừ ra độ giảm, mở bảng để so. Đối chiếu: $1000\cdot9{,}8\cdot10^{-4}=0{,}98$ N. Thí nghiệm này lấy $g=9{,}8$; các bài tính khác lấy $g=10$.</li>
+  <li>Màn m5g, m5a: hai công thức áp suất, rồi giải thích. $\Delta h\cdot S=V$ là thể tích hộp. Hạ sâu thêm thì áp suất hai mặt cùng tăng, hiệu không đổi (nối với Câu 7).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 7 chọn A ("càng sâu càng đẩy mạnh"). Câu 2 chọn C (chia thay vì nhân).</div>
+
+<h2>Ghi chú 6 · Nổi, lơ lửng hay chìm <small>phút 26–29 · tr.91 → Câu 4</small></h2>
+<ul>
+  <li>Màn m5b: lớp nói miệng ba trường hợp rồi mở bảng. Hỏi "vật nằm yên trên mặt nước thì hợp lực bằng bao nhiêu?" trước khi ghi hàng Lưu ý.</li>
+  <li>Màn m6v: $F_A=35$ N, phần chìm $3{,}5\cdot10^{-3}\ \text{m}^3$.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 4 chọn B (nổi yên thì lực đẩy lớn hơn trọng lượng).</div>
+
+<h2>Khép bài và đề 1240 <small>phút 29–30 · đề 30–45</small></h2>
+<ul>
+  <li>Màn m6giay: hỏi D trước "lực đẩy của không khí lên tờ giấy lớn cỡ nào?", mở D (không khí khoảng 1,2 kg/m³, nhỏ hơn nước khoảng 800 lần), rồi mở đáp án B. Lớp lật về tr.87, ghi đáp án đúng cạnh dòng "Dự đoán:".</li>
+  <li>Chiếu mã QR, cả lớp làm đề 1240 (19 câu) trong 15 phút; điểm xem trên web. Sau đó đọc màn "Về nhà".</li>
+</ul>
+<div class="sai"><b>Đề 1240 so với phần học trên lớp:</b> chưa đối chiếu từng câu. Sau buổi dạy xem câu sai nhiều nhất rơi vào Ghi chú nào.</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu tính số, số liệu khác mọi câu đã chữa · $g=10\ \text{m/s}^2$, nước $1000\ \text{kg/m}^3$</small></h2>
+<ol>
+<li>Quả cầu thể tích $300\ \text{cm}^3$ chìm hoàn toàn trong nước. Lực đẩy Archimedes: A. $3000$ N · B. $30$ N · C. $3$ N · D. $0{,}3$ N</li>
+<li>Khúc gỗ thể tích $5\ \text{dm}^3$ nổi yên trên nước, phần chìm $3\ \text{dm}^3$. Trọng lượng khúc gỗ: A. $50$ N · B. $30$ N · C. $20$ N · D. $30\,000$ N</li>
+<li>Vật nặng $6{,}0$ N ngoài không khí, chìm hẳn trong nước lực kế chỉ $4{,}5$ N. Thể tích vật: A. $4{,}5\cdot10^{-4}\ \text{m}^3$ · B. $6\cdot10^{-4}\ \text{m}^3$ · C. $1{,}5\cdot10^{-3}\ \text{m}^3$ · D. $1{,}5\cdot10^{-4}\ \text{m}^3$</li>
+<li>Người và dù tổng $70$ kg đang rơi đều, bỏ qua lực đẩy của không khí. Lực cản: A. $0$ N · B. $70$ N · C. $700$ N · D. $1400$ N</li>
+<li>Khối nhôm ($2700\ \text{kg/m}^3$) nặng $8{,}1$ N ngoài không khí, nhúng chìm hẳn trong dầu $800\ \text{kg/m}^3$. Số chỉ lực kế: A. $5{,}1$ N · B. $5{,}7$ N · C. $2{,}4$ N · D. $10{,}5$ N</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>C</td><td>$V=3\cdot10^{-4}\ \text{m}^3$; $F_A=1000\cdot10\cdot3\cdot10^{-4}=3$ N</td><td>A: không đổi $\text{cm}^3$ · B: đổi như $\text{dm}^3$ · D: sai số mũ</td></tr>
+<tr><td>2</td><td>B</td><td>Nổi yên: $P=F_A=1000\cdot10\cdot3\cdot10^{-3}=30$ N</td><td>A: lấy $V$ cả khúc · C: lấy phần nổi · D: không đổi $\text{dm}^3$</td></tr>
+<tr><td>3</td><td>D</td><td>$F_A=6{,}0-4{,}5=1{,}5$ N; $V=\dfrac{1{,}5}{1000\cdot10}=1{,}5\cdot10^{-4}\ \text{m}^3$</td><td>A: dùng số chỉ $4{,}5$ N · B: dùng $P$ · C: quên $g$</td></tr>
+<tr><td>4</td><td>C</td><td>Rơi đều: $F_c=P=70\cdot10=700$ N</td><td>A: "rơi đều là hết lực" · B: quên $g$ · D: cộng hai lực</td></tr>
+<tr><td>5</td><td>B</td><td>$m=0{,}81$ kg; $V=\dfrac{0{,}81}{2700}=3\cdot10^{-4}\ \text{m}^3$; $F_A=800\cdot10\cdot3\cdot10^{-4}=2{,}4$ N; $T=8{,}1-2{,}4=5{,}7$ N</td><td>A: dùng $\rho$ nước · C: lấy $F_A$ · D: cộng thay vì trừ</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: bỏ PhET (nói miệng từ ví dụ bàn tay); Câu 1, 2 để về nhà; màn m5a chỉ đọc hai dòng. Không cắt giờ làm đề 1240.</li>
+  <li>Dư: bấm G, chiếu m1c (nhắc lại KHTN 8), m3b (nhảy dù trước và sau khi mở dù), m6a (trả bài 2 câu); hoặc hỏi miệng "khối gỗ 600 kg/m³ nổi yên trên nước: phần chìm chiếm bao nhiêu?" (60%).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình ($P$, $F_c$, 5,4 N, đồ thị) có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu ở câu phễu giấy (B), câu bình tràn (A), Câu 5, Câu 8.</li>
+  <li>Đề 1240: điểm trung bình lớp, câu sai nhiều nhất, số bạn chưa nộp kịp trong 15 phút.</li>
+  <li>Phần nào vượt mốc phút (đoán trước: Ghi chú 4 và Ghi chú 5); hàng nào chép không kịp.</li>
+</ul>
+</body>
+</html>

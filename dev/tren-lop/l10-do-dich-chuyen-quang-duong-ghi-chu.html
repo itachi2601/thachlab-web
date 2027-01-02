@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Độ dịch chuyển và quãng đường · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Độ dịch chuyển và quãng đường đi được (L10 Bài 4) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Bản thử, chưa đăng lên web.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Vật dụng (không bắt buộc):</b> một cây thước + xe đồ chơi (Ghi chú 3, tới rồi lùi), một sợi chỉ + đoạn ray hoặc dây uốn (Ghi chú 4). Không có thì dùng clip.</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net) và clip. Không có mạng thì công thức hiện dạng ký hiệu đô-la thô; mở trước giờ để trình duyệt nhớ sẵn.</li>
+  <li>Cuối tiết làm <b>đề 1225 "Kiểm tra nhanh — Bài 4. Độ dịch chuyển và quãng đường đi được"</b> (19 câu, 15 phút, mục Lý thuyết id 90) trên điện thoại: màn "Kiểm tra lý thuyết" có mã QR (đã giải mã lại, ra đúng đề 1225). Chưa kiểm đề trên web (câu Đúng/Sai cần đủ ý a)–d)).</li>
+  <li><b>Chiếu tivi 50 inch:</b> 30 màn chính và 6 màn dự phòng, mỗi màn một ý. Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối: màn nào không đọc được thì đổi.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ để ghi vào dòng Ghi chú trong Tập; góc phải màn ghi trang và số Ghi chú. Đọc to: "chữ gạch chân là chữ ghi vào dòng Ghi chú…".</li>
+  <li><b>Clip ray uốn</b> (Ghi chú 4): Enter (hoặc Space, bấm vào clip, nút ▶) = phát tiếp; ↺ xem lại đoạn vừa chiếu. Dừng 3 lần: ① biểu quyết $d$ nửa vòng bằng bao nhiêu (đáp án B, 20 cm); ② khoảng 21 s: hiện $d=20{,}1$ cm, lớp ghi vào hàng Kết quả; ③ khoảng 38 s, bảng đủ bốn hình ray: rút ra $|d|\le s$. Các cảnh sau của clip (nhắc lại $d\le s$, bài thử một phần tư vòng) bỏ đi để giữ giờ. Nói miệng: thước chỉ cho độ lớn $d$, chưa cho hướng.</li>
+  <li><b>Bảng ray uốn:</b> Tập tr.3 để trống hai cột $s$, $d$; lớp ghi từ màn "Kết quả" ngay sau clip. Số liệu minh hoạ.</li>
+  <li>Lời giải ví dụ và đáp án chỉ hiện khi bấm Mở; bấm lại để ẩn.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+  <li>Câu Dự đoán và Câu 1–8 có in trong Tập; riêng câu "$d$ nửa vòng bằng bao nhiêu" ở clip chỉ có trên màn.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời, đúng mạch của Tập in; bản 28/12/2026</small></h2>
+<table>
+<thead><tr><th>Sau phần</th><th>Phút</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>Ghi chú 1</td><td>5–6</td><td>Câu 1 (tr.2): <b>C</b></td></tr>
+<tr><td>Ghi chú 2</td><td>7,5–8</td><td>Câu 8 (tr.2): <b>B</b></td></tr>
+<tr><td>Ghi chú 3</td><td>12–13</td><td>Câu 2 (tr.3): <b>D</b></td></tr>
+<tr><td>Ghi chú 4</td><td>18–19</td><td>Câu 4 (tr.4): <b>A</b></td></tr>
+<tr><td>Ghi chú 4</td><td>19–20</td><td>Câu 5 (tr.4): <b>B</b></td></tr>
+<tr><td>Ghi chú 5</td><td>22–23</td><td>Câu 3 (tr.4): <b>D</b></td></tr>
+<tr><td>Ghi chú 6</td><td>27–28</td><td>Câu 6 (tr.5): <b>C</b></td></tr>
+<tr><td>Ghi chú 6</td><td>28–29</td><td>Câu 7 (tr.5): <b>D</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Mỗi câu đứng ngay sau phần Ghi chú mà nó hỏi. Trên màn: 30 màn chính, 6 màn dự phòng, 1 màn về nhà.</p>
+
+<h2>Đi theo Tập bài 4</h2>
+<table>
+<thead><tr><th>Phần</th><th>Phút</th><th>Chỗ ghi trong Tập</th><th>Việc trên lớp</th></tr></thead>
+<tbody>
+<tr><td>Dự đoán sân trường</td><td>0–2</td><td>tr.1 · Dự đoán</td><td>khoanh, viết một dòng "Vì:"</td></tr>
+<tr><td>1. Chuyển động, chất điểm, quỹ đạo</td><td>2–6</td><td>tr.1 · Ghi chú 1</td><td>ghi (2 màn) → ví dụ máy bay → Câu 1 (tr.2)</td></tr>
+<tr><td>2. Hệ quy chiếu: vị trí và thời điểm</td><td>6–8</td><td>tr.2 · Ghi chú 2</td><td>đọc hình trục toạ độ, ghi → Lưu ý → Câu 8 (tr.2)</td></tr>
+<tr><td>3. Độ dịch chuyển</td><td>8–13</td><td>tr.2, 3 · Ghi chú 3</td><td>hình xe tới rồi lùi → ghi → ví dụ → Câu 2 (tr.3)</td></tr>
+<tr><td>4. Quãng đường đi được, so với độ dịch chuyển</td><td>13–20</td><td>tr.3 · Ghi chú 4</td><td>ghi → clip ray uốn → Kết quả, Rút ra → Câu 4 (tr.4), Câu 5 (tr.4)</td></tr>
+<tr><td>5. Tốc độ trung bình</td><td>20–23</td><td>tr.4 · Ghi chú 5</td><td>ghi công thức → ví dụ vòng hồ → Câu 3 (tr.4)</td></tr>
+<tr><td>6. Tổng hợp hai độ dịch chuyển</td><td>23–29</td><td>tr.5 · Ghi chú 6</td><td>hình hai đoạn vuông góc → ghi bảng → ví dụ đạp xe → Câu 6, 7 (tr.5)</td></tr>
+<tr><td>Khép bài, đề 1225</td><td>29–30, đề 30–45</td><td>tr.1 · Dự đoán</td><td>ghi đáp án đúng, đọc lại Mục tiêu</td></tr>
+</tbody>
+</table>
+<p class="nho">Tên phần và tên hàng (Khái niệm mới, Đặc điểm, Công thức, Lưu ý, Ví dụ…) trên màn trùng với Tập: đọc tên hàng rồi mới cho ghi. Ví dụ in sẵn đề, lớp làm vào chỗ trống trước khi mở lời giải. Màn dự phòng (phím G) không có chỗ ghi trong Tập, dùng khi dư giờ.</p>
+
+<h2>Dự đoán sân trường <small>phút 0–2 · tr.1 · Dự đoán</small></h2>
+<ul>
+  <li><span class="k">Gợi mở:</span> "Đồng hồ nói đi 60 m, bạn nói không dịch chuyển tí nào. Cả hai đều nói thật?"</li>
+  <li>Màn không có ô đáp án: ghi tỉ lệ biểu quyết lên góc bảng, nói "cuối giờ quay lại câu này".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> A (đi bao nhiêu thì dịch chuyển bấy nhiêu), C (về chỗ cũ nên đồng hồ sai), D (trộn "nửa vòng" vào).</div>
+
+<h2>1. Chuyển động, chất điểm, quỹ đạo <small>phút 2–6 · tr.1 · Ghi chú 1</small></h2>
+<ul>
+  <li>Tính tương đối: hỏi "người ngồi bên cạnh có chuyển động không? so với ai?". Màn xe buýt ở phần dự phòng.</li>
+  <li>Ví dụ máy bay, Câu 1: nhấn "chất điểm không phụ thuộc vật to hay nhỏ mà so với khoảng cách đang xét".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ vật nhỏ mới là chất điểm; Câu 1 chọn D (Trái Đất tự quay).</div>
+
+<h2>2. Hệ quy chiếu: vị trí và thời điểm <small>phút 6–8 · tr.2 · Ghi chú 2</small></h2>
+<ul>
+  <li>Hình trục toạ độ: mỗi vạch 1 m. $M$ cách $O$ ba vạch về phía dương, $N$ hai vạch về phía âm; lớp đọc rồi mới mở.</li>
+  <li>Lưu ý: đổi gốc thời gian thì thời điểm đổi, $\Delta t$ giữ nguyên.</li>
+  <li>Màn Câu 8 (30 giây, câu mới 28/12, chưa có trên web): thời điểm tính từ gốc đã chọn.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đếm vạch từ mép hình thay vì từ $O$; quên dấu âm của $x_N$; lẫn thời điểm và khoảng thời gian.</div>
+
+<h2>3. Độ dịch chuyển <small>phút 8–13 · tr.2 · Ghi chú 3</small></h2>
+<ul>
+  <li>Xe tới rồi lùi: lớp tính trước ($90$ cm, $+30$ cm), rồi hỏi "lùi về $10$ cm thì sao?" → $-10$ cm.</li>
+  <li>Công thức $d=x_2-x_1$: đọc "cuối trừ đầu". Ví dụ $15-60=-45$ cm: ngược chiều dương.</li>
+  <li>Câu 2: gọi một học sinh nói $d=-30$ cm, $s=70$ cm, hỏi "vì sao $|d|\lt s$?" để nối sang Ghi chú 4.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> trừ ngược ($x_1-x_2$); bỏ dấu âm của $d$.</div>
+
+<h2>4. Quãng đường đi được, so với độ dịch chuyển <small>phút 13–20 · tr.3 · Ghi chú 4</small></h2>
+<ul>
+  <li>Làm thật nếu có ray: đo $s$ bằng chỉ, $d$ bằng thước. Không có thì chiếu clip.</li>
+  <li>Dừng ①: biểu quyết $d$ nửa vòng (B). Dừng ②: $20{,}1$ cm. Dừng ③: rút ra $|d|\le s$.</li>
+  <li>Màn Kết quả cho lớp chép đủ bốn hàng, rồi so hai cột để tự nêu Rút ra trước khi mở.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn C ($31$ cm, nửa chu vi) vì lẫn $d$ với $s$; chọn A ($10$ cm, bán kính); Câu 5 cho $s$ âm khi đi ngược chiều.</div>
+
+<h2>5. Tốc độ trung bình <small>phút 20–23 · tr.4 · Ghi chú 5</small></h2>
+<ul>
+  <li>Nhấn "$s$ chứ không phải $d$". Ví dụ vòng hồ: $2{,}5$ m/s $=9$ km/h, còn $d=0$.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> $v_{\mathrm{tb}}=d/t$ (ra $0$ cho vòng kín; Câu 3 chọn A).</div>
+
+<h2>6. Tổng hợp hai độ dịch chuyển <small>phút 23–29 · tr.4–5 · Ghi chú 6</small></h2>
+<ul>
+  <li>Hình $3$–$4$–$5$: hỏi "mũi tên nào là $\vec d$?" trước, rồi mới ghi bảng ba trường hợp. Lớp vẽ mũi tên nối đuôi vào cột giữa.</li>
+  <li>Ví dụ đạp xe: $s=1{,}4$ km, $d=1{,}0$ km, khoảng $37^\circ$ từ Đông về Bắc, $12$ km/h.</li>
+  <li>Câu 6 vuông góc, Câu 7 ngược chiều: hỏi "hai đoạn hợp nhau thế nào?" trước khi tính.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> cộng $3+4=7$ cho độ dịch chuyển; Câu 7 dùng Pi-ta-go (A) hoặc lấy $d$ chia $t$ (C).</div>
+
+<h2>Khép bài, đề 1225 <small>phút 29–30, đề 30–45 · tr.1 · Dự đoán</small></h2>
+<ul>
+  <li>Mở đáp án B, hỏi lại "đồng hồ đo $s$, người bạn nói về $d$". Lớp lật tr.1 ghi đáp án cạnh dòng "Dự đoán:".</li>
+  <li>Chiếu mã QR, cả lớp quét, làm đề 1225 trong 15 phút. Điểm xem trên web, Tập không có ô ghi điểm đề cuối tiết.</li>
+  <li>Chiếu màn "Về nhà theo Tập", lớp chụp lại; khung Đề BTVN ghi đề giao trên web (đề, số câu, hạn).</li>
+</ul>
+<div class="sai"><b>Đề 1225 so với phần học trên lớp:</b> đề 19 câu, chưa kiểm trên web; sau buổi dạy ghi câu sai nhiều nhất để biết phần nào cần dạy lại.</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>số liệu khác mọi câu đã chữa</small></h2>
+<ol>
+<li>Xe đi thẳng từ $x_1=30\ \mathrm{cm}$ tới $90\ \mathrm{cm}$ rồi lùi về $x_2=60\ \mathrm{cm}$. Độ dịch chuyển: A. $+30$ cm · B. $-30$ cm · C. $+90$ cm · D. $+60$ cm</li>
+<li>Em đi bộ quanh hồ đúng một vòng $400$ m hết $5$ phút. Độ dịch chuyển và tốc độ trung bình: A. $0$; $80$ m/phút · B. $400$ m; $80$ m/phút · C. $0$; $0$ · D. $400$ m; $0$</li>
+<li>Đi $6$ km về phía Bắc rồi $8$ km về phía Đông. Độ lớn độ dịch chuyển: A. $14$ km · B. $2$ km · C. $10$ km · D. $48$ km</li>
+<li>Chọn trục $Ox$ hướng Đông. Xe đi thẳng $4$ km về phía Tây, không đổi chiều: A. $d=4$ km; $s=-4$ km · B. $d=-4$ km; $s=4$ km · C. $d=-4$ km; $s=-4$ km · D. $d=4$ km; $s=4$ km</li>
+<li>Đạp xe thẳng $9$ km hết $30$ phút (không đổi chiều). Tốc độ trung bình: A. $18$ km/h · B. $4{,}5$ km/h · C. $270$ km/h · D. $5$ km/h</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A</td><td>$d=60-30=+30$ cm</td></tr>
+<tr><td>2</td><td>A</td><td>vòng kín $d=0$; $v_{tb}=400/5=80$ m/phút</td></tr>
+<tr><td>3</td><td>C</td><td>$\sqrt{6^2+8^2}=10$ km</td></tr>
+<tr><td>4</td><td>B</td><td>ngược chiều dương nên $d=-4$ km; $s$ luôn không âm</td></tr>
+<tr><td>5</td><td>A</td><td>$9/0{,}5=18$ km/h</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: bỏ clip ray uốn (chép thẳng màn Kết quả); Lưu ý đổi gốc thời gian hỏi miệng; Câu 7 về nhà. Không cắt giờ làm đề 1225.</li>
+  <li>Dư: bấm G, chọn "Vì sao cột $s$ lệch nhiều hơn?", bài toán mẫu đạp xe, Trả bài; hoặc hỏi "đi $1{,}5$ vòng sân tròn bán kính $50$ m thì $s$ và $d$ bao nhiêu?" ($s=471$ m, $d=100$ m), nối sang Thử thách phân tầng trong Tập.</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình (M, N, $d=?$) có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu / lần hai ở câu Dự đoán, câu $d$ nửa vòng, Câu 4.</li>
+  <li>Clip ray uốn có dừng đúng chỗ không; bảng Kết quả có ghi kịp không.</li>
+  <li>Đề 1225: điểm trung bình lớp, câu sai nhiều nhất, số học sinh chưa nộp kịp trong 15 phút.</li>
+  <li>Phần nào vượt mốc phút (đoán trước: Ghi chú 4 và 6).</li>
+</ul>
+</body>
+</html>

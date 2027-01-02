@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An toàn phòng thực hành · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Các quy tắc an toàn trong phòng thực hành Vật lí (L10 Bài 2) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Bản thử, chưa đăng lên web.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li>Tiết này học ở lớp, không cần phòng thực hành. Nếu có: mang <b>một bộ nguồn học đường</b> (núm 3; 6; 9; 12 V) để cả lớp nhìn nhãn thật lúc chiếu hình bộ nguồn (Ghi chú 1), và một lọ cồn có nhãn "dễ cháy". Không bật nguồn, không đốt đèn cồn trên lớp — hai thí nghiệm có clip.</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net) và hai clip. Mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li>Cuối tiết làm <b>đề 1223 "Kiểm tra nhanh — Bài 2. Các quy tắc an toàn trong phòng thực hành Vật lí"</b> (20 câu: 14 câu A–D + 6 câu Đúng/Sai, 15 phút, mục Lý thuyết id 84) trên điện thoại: màn QR (cao 62% màn để quét từ xa) đã giải mã lại, ra đúng <code>thachlab.id.vn/kiem-tra/lam/?id=1223&amp;item=84</code>, kèm số đề để gõ tay ở trang Quét mã. Hỏi trước lớp có đủ điện thoại + mạng không; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li><b>Chiếu tivi 50 inch:</b> 28 màn chính và 5 màn dự phòng, mỗi màn một ý. Chữ thường = 5,2% chiều cao màn (khoảng 3,2 cm trên tivi 50"). Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối: màn nào không đọc được thì ghi lại.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn (nhãn thiết bị, kí hiệu, mười quy tắc, "Rút ra" của thí nghiệm) = đúng chữ để ghi vào dòng Ghi chú trong Tập; góc phải màn ghi trang và số Ghi chú. Đọc to: "chữ gạch chân là chữ ghi vào dòng Ghi chú…".</li>
+  <li><b>Hai clip thí nghiệm dựng lại</b>, đều là clip chính (trên lớp không làm thật): núm bộ nguồn – vôn kế (Ghi chú 2) và nhiệt kế cách đèn cồn (Ghi chú 5). Clip bên trái, cột phải chữ to; clip bỏ phần mở đầu, <b>tự dừng 2 lần + lần cuối</b>: cột phải hiện số vừa đo + câu hỏi cho lớp. <b>Enter</b> (hoặc Space, bấm vào clip, nút ▶) = phát tiếp; ↺ xem lại đoạn; lần dừng cuối Enter sang màn sau. Trước giờ tới từng màn bấm ▶ rồi ↺ để máy tải sẵn.</li>
+  <li><b>Kiểm tra nhanh in thẳng trên trang lý thuyết</b> (Tập không còn ô gom kết quả). Màn chiếu dùng đúng số Câu của Tập (bảng "Thứ tự chiếu các Câu"). Mỗi câu: biểu quyết xong, học sinh khoanh vào Tập rồi mới mở đáp án và tự sửa.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp (bài này nhiều câu dễ — đừng tiêu giờ ở câu lớp đã đúng hết). &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời, đúng mạch của Tập in; bản 28/12/2026</small></h2>
+<table>
+<thead><tr><th>Sau phần</th><th>Phút</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>Ghi chú 1</td><td>6–7</td><td>Câu 1 (tr.14): <b>D</b></td></tr>
+<tr><td>Ghi chú 3</td><td>12–13</td><td>Câu 2 (tr.15): <b>A</b></td></tr>
+<tr><td>Ghi chú 4</td><td>16–17</td><td>Câu 3 (tr.16): <b>C</b></td></tr>
+<tr><td>Ghi chú 4</td><td>17–18</td><td>Câu 4 (tr.16): <b>D</b></td></tr>
+<tr><td>Ghi chú 4</td><td>18–19</td><td>Câu 6 (tr.17): <b>C</b></td></tr>
+<tr><td>Ghi chú 5</td><td>24–25</td><td>Câu 5 (tr.17): <b>A</b></td></tr>
+<tr><td>Ghi chú 6</td><td>28–29</td><td>Câu 7 (tr.18): <b>B</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Mỗi câu đứng ngay sau phần Ghi chú mà nó hỏi. Trên màn: 28 màn chính, 5 màn dự phòng, 1 màn về nhà.</p>
+
+<h2>Đi theo Tập bài 2</h2>
+<table>
+<thead><tr><th>Phần</th><th>Phút</th><th>Chỗ ghi trong Tập</th><th>Việc trên lớp</th></tr></thead>
+<tbody>
+<tr><td>Dự đoán dây chưa nối</td><td>0–2</td><td>tr.13 · Dự đoán</td><td>khoanh, viết lí do</td></tr>
+<tr><td>1. Đọc nhãn trên thiết bị</td><td>2–7</td><td>tr.13–14 · Ghi chú 1</td><td>hình bộ nguồn → ghi → ví dụ động cơ 12 V → Câu 1 (tr.14)</td></tr>
+<tr><td>2. Núm bộ nguồn và vôn kế</td><td>7–10</td><td>tr.14 · Ghi chú 2</td><td>clip núm – vôn kế → ghi bảng, Rút ra</td></tr>
+<tr><td>3. Kí hiệu cảnh báo</td><td>10–13</td><td>tr.15 · Ghi chú 3</td><td>hình năm kí hiệu → ghi bảng → Câu 2 (tr.15)</td></tr>
+<tr><td>4. Mười quy tắc an toàn</td><td>13–19</td><td>tr.16 · Ghi chú 4</td><td>ghi mười quy tắc (3 màn) → Câu 3, 4 (tr.16), Câu 6 (tr.17)</td></tr>
+<tr><td>5. Khoảng cách tới nguồn nhiệt</td><td>19–25</td><td>tr.17 · Ghi chú 5</td><td>clip nhiệt kế → ghi → ví dụ bếp nóng → Câu 5 (tr.17)</td></tr>
+<tr><td>6. Khi có sự cố bất ngờ</td><td>25–29</td><td>tr.18 · Ghi chú 6</td><td>tình huống đổ đèn cồn → ghi → Câu 7 (tr.18)</td></tr>
+<tr><td>Khép bài, đề 1223</td><td>29–30, đề 30–45</td><td>tr.13 · Dự đoán</td><td>ghi đáp án đúng, đọc lại Mục tiêu</td></tr>
+</tbody>
+</table>
+<p class="nho">Tên phần và tên hàng (Khái niệm mới, Đặc điểm, Công thức, Lưu ý, Ví dụ…) trên màn trùng với Tập: đọc tên hàng rồi mới cho ghi. Ví dụ in sẵn đề, lớp làm vào chỗ trống trước khi mở lời giải. Màn dự phòng (phím G) không có chỗ ghi trong Tập, dùng khi dư giờ.</p>
+
+<h2>Dự đoán dây chưa nối <small>phút 0–2 · tr.13 · Dự đoán</small></h2>
+<ul>
+  <li><span class="k">Gợi mở:</span> "Tiết thực hành đầu tiên, nhóm sắp xong, chuông sắp reo. Bạn giục: chỉ một giây thôi!"</li>
+  <li>Màn không có ô đáp án: ghi tỉ lệ biểu quyết lên góc bảng, nói "cuối giờ quay lại câu này".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn C (găng cao su): hỏi "găng mỏng, ẩm mồ hôi, thủng một lỗ thì sao?". Chọn A: vỏ nhựa chỉ bọc thân dây, đầu kim loại vẫn có điện. Chọn D: mẹo giảm rủi ro chứ không loại bỏ rủi ro.</div>
+
+<h2>1. Đọc nhãn trên thiết bị <small>phút 2–7 · tr.13–14 · Ghi chú 1</small></h2>
+<ul>
+  <li>Có bộ nguồn thật thì giơ lên cho lớp tìm chữ Input, Output, dấu ~. Nhấn: dấu ~ cạnh số vôn là xoay chiều; dấu "−" ở cực là cực âm.</li>
+  <li>Ví dụ động cơ 12 V: lớp soát đủ ba điều (loại dòng, chỗ nối, số vôn) rồi mới mở.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 1 chọn A (cùng 6 V là được, quên loại dòng) hoặc C (Input là chỗ "có điện").</div>
+
+<h2>2. Núm bộ nguồn và vôn kế <small>phút 7–10 · tr.14 · Ghi chú 2</small></h2>
+<ul>
+  <li>Trước khi phát hỏi miệng "vạch 3 V thì vôn kế chỉ đúng 3 V?". Ba lần dừng: ① vạch 3 V → 3,1 V, biểu quyết A–D (đáp án B); ② bảng 4 vạch; ③ chốt "cao hơn vạch một chút".</li>
+  <li>Màn ghi: lớp chép 3,1; 6,2; 9,3; 12,4 V và hàng Lệch. Nhắc: vạch núm chỉ gần đúng, đo lại bằng vôn kế.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> tin số in trên núm; hàng Lệch ghi lại số vôn kế.</div>
+
+<h2>3. Kí hiệu cảnh báo <small>phút 10–13 · tr.15 · Ghi chú 3</small></h2>
+<ul>
+  <li>Hỏi "chưa cần biết hình bên trong, nhìn khung và màu: kí hiệu nào bảo CẤM?" rồi mới sang bảng. Lớp nêu nhóm, mở, ghi.</li>
+  <li>Câu 2: nhấn "tia lửa điện ở ổ cắm, bộ nguồn cũng là lửa".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> xếp "cấm lửa" vào nhóm cảnh báo vì có hình ngọn lửa; xếp (4), (5) vào "cảnh báo". Câu 2 chọn C hoặc D (quên tia lửa điện).</div>
+
+<h2>4. Mười quy tắc an toàn <small>phút 13–19 · tr.16 · Ghi chú 4</small></h2>
+<ul>
+  <li>Ba màn ghi theo nhóm: Trước khi làm · Với điện · Với nhiệt và tia, Sau khi làm. Đọc to từng nhóm.</li>
+  <li>Ba câu liền nhau: Câu 3 (tia laser), Câu 4 (110 V cắm ổ 220 V), Câu 6 (đợi giáo viên). Trong Tập Câu 6 nằm đầu tr.17, trước Ghi chú 5. Lớp đúng &gt; 80% thì mở luôn.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> Câu 3 chọn B (nghĩ tia phản xạ yếu đi nên an toàn); Câu 4 chọn C ("bật thật nhanh rồi tắt": quá áp hỏng ngay lần đầu); Câu 6 chọn D (đọc xong hướng dẫn là đủ).</div>
+
+<h2>5. Khoảng cách tới nguồn nhiệt <small>phút 19–25 · tr.17 · Ghi chú 5</small></h2>
+<ul>
+  <li>Trước khi phát biểu quyết "ra xa ngọn lửa, nhiệt độ giảm kiểu nào". Ba lần dừng: ① 125 · 41 · 29 · 26 °C; ② phần hơn phòng 100 · 16 · 4 · 1 °C, giơ tay lại; ③ "B. gần tụt nhanh, xa tụt chậm".</li>
+  <li>Màn ghi: ở 20 cm chỉ chênh 1 °C, bằng sai số nên chưa kết luận được.</li>
+  <li>Ví dụ bếp nóng: tính phần nóng hơn phòng ở từng chỗ (32 và 4 °C), rồi giảm 28 °C, còn 1/8.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> hàng "Hơn phòng" ghi lại số nhiệt kế (quên trừ 25 °C); ví dụ lấy 28/56 = một nửa. Câu 5 chọn C (dội nước lạnh: cốc nứt).</div>
+
+<h2>6. Khi có sự cố bất ngờ <small>phút 25–29 · tr.18 · Ghi chú 6</small></h2>
+<ul>
+  <li>Hỏi "đèn cồn đổ, cồn cháy lan, việc đầu tiên?" rồi mở bốn bước, sau đó mới ghi. Đề 1223 câu 12, 20 hỏi phần này, đừng bỏ.</li>
+  <li>Lưu ý: cháy có thiết bị điện, dầu, cồn thì không dội nước; điện giật thì ngắt nguồn hoặc tách bằng vật cách điện khô.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> "tạt nước" hoặc "chạy tắt nguồn băng qua chỗ cháy"; Câu 7 chọn A (quấn tạm băng dính).</div>
+
+<h2>Khép bài, đề 1223 <small>phút 29–30, đề 30–45 · tr.13 · Dự đoán</small></h2>
+<ul>
+  <li>Mở "B. Tắt công tắc nguồn, rồi mới nối dây". Lớp lật tr.13 ghi đáp án cạnh dòng "Dự đoán:". 20 giây đọc lại Mục tiêu.</li>
+  <li>Chiếu mã QR, cả lớp quét, làm đề 1223 trong 15 phút. Điểm xem trên web, Tập không có ô ghi điểm đề cuối tiết.</li>
+  <li>Chiếu màn "Về nhà theo Tập", lớp chụp lại; khung Đề BTVN ghi đề giao trên web (đề, số câu, hạn).</li>
+</ul>
+<div class="sai"><b>Đề 1223 so với phần học trên lớp:</b> câu 1–4, 13, 14, 15, 19 thuộc Ghi chú 1–2; câu 5, 6, 7, 16 Ghi chú 3; câu 9, 10, 11, 17 Ghi chú 4–5; câu 12, 20 Ghi chú 6; câu 8 là câu Dự đoán. Câu 18 dựa trên bài toán mẫu, nay ở màn dự phòng: dư giờ thì chiếu. Câu 16 nói tới hoạt động "rà phòng thực hành" của bài web, chỉ cần biết xếp nhóm. (Đối chiếu ở mức tình huống của câu.)</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu tính số, số liệu khác mọi câu đã chữa · bộ nguồn của bài: vạch 3; 6; 9; 12 V cho 3,1; 6,2; 9,3; 12,4 V</small></h2>
+<ol>
+<li>Quạt nhỏ ghi $3$ V, DC; núm bộ nguồn đang ở vạch $9$ V. Quạt nhận khoảng bao nhiêu vôn, so với định mức? A. $3{,}1$ V, đúng định mức · B. $9{,}3$ V, khoảng $3$ lần định mức · C. $9{,}3$ V, khoảng $6$ lần định mức · D. $6{,}2$ V, gấp $2$ lần định mức</li>
+<li>Phòng $27\ ^\circ$C. Nhiệt kế cách đèn cồn $8$ cm chỉ $35\ ^\circ$C. Phần nóng hơn phòng $\Delta T$ là: A. $35\ ^\circ$C · B. $62\ ^\circ$C · C. $8\ ^\circ$C · D. $27\ ^\circ$C</li>
+<li>Phòng $26\ ^\circ$C, sai số mỗi số đọc $\pm1\ ^\circ$C. Nhiệt kế cách đèn $25$ cm chỉ $27\ ^\circ$C. Kết luận đúng: A. $\Delta T=1\ ^\circ$C, chưa kết luận được là nóng hơn phòng · B. $\Delta T=1\ ^\circ$C, chắc chắn nóng hơn phòng · C. $\Delta T=27\ ^\circ$C, rất nóng · D. $\Delta T=53\ ^\circ$C, rất nóng</li>
+<li>Phòng $24\ ^\circ$C. Nhiệt kế cách đèn $4$ cm chỉ $68\ ^\circ$C, cách $8$ cm chỉ $34\ ^\circ$C. $\Delta T$ ở $4$ cm và $8$ cm lần lượt là: A. $68$ và $34\ ^\circ$C · B. $92$ và $58\ ^\circ$C · C. $34$ và $34\ ^\circ$C · D. $44$ và $10\ ^\circ$C</li>
+<li>Bóng ghi $12$ V, DC; núm đang ở vạch $6$ V. Bóng nhận khoảng: A. $6{,}2$ V, gấp đôi định mức · B. $6{,}2$ V, khoảng một nửa định mức, sáng yếu · C. $12{,}4$ V, đúng định mức · D. $3{,}1$ V, một phần tư định mức</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>B</td><td>Vạch $9$ V cho $9{,}3$ V; $9{,}3/3=3{,}1\approx3$ lần định mức — quạt có thể cháy</td><td>A: đọc định mức thay số chỉ · C: lấy hiệu $9{,}3-3\approx6$ · D: lấy vạch $6$ V</td></tr>
+<tr><td>2</td><td>C</td><td>$\Delta T=35-27=8\ ^\circ$C</td><td>A: lấy số nhiệt kế · B: cộng thay vì trừ · D: lấy nhiệt độ phòng</td></tr>
+<tr><td>3</td><td>A</td><td>$\Delta T=27-26=1\ ^\circ$C $\le1\ ^\circ$C (sai số) nên chưa kết luận được</td><td>B: quên sai số · C: lấy số nhiệt kế · D: cộng thay vì trừ</td></tr>
+<tr><td>4</td><td>D</td><td>$68-24=44$; $34-24=10\ ^\circ$C</td><td>A: lấy số nhiệt kế · B: cộng thay vì trừ · C: trừ hai số đo cho nhau</td></tr>
+<tr><td>5</td><td>B</td><td>Vạch $6$ V cho $6{,}2$ V; $6{,}2/12\approx0{,}52$: khoảng một nửa định mức</td><td>A: đảo tỉ số · C: lấy vạch $12$ V · D: lấy vạch $3$ V</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: Câu 3, 4, 6 lớp đúng &gt; 80% thì mở luôn; ví dụ bếp nóng làm miệng; Câu 7 về nhà. Giữ màn tình huống đổ đèn cồn. Không cắt giờ làm đề 1223.</li>
+  <li>Dư: bấm G, chọn "Bài toán mẫu" (đề câu 18), rồi Ba cái bẫy, Trả bài. Bốn việc ở bài toán mẫu làm <i>trước khi bật nguồn</i>; bốn bước ở Ghi chú 6 dùng <i>khi đã có sự cố</i>.</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình (bộ nguồn, Input/Output) và số trong hai clip có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu ở câu Dự đoán, Câu 1, Câu 4; câu 12, 14, 18, 20 của đề 1223. Ghi chú 4 có ghi kịp trong 3 phút không.</li>
+  <li>Đề 1223: điểm trung bình lớp, câu sai nhiều nhất, số học sinh chưa nộp kịp trong 15 phút.</li>
+  <li>Phần nào vượt mốc phút (đoán trước: Ghi chú 4 và 5).</li>
+</ul>
+</body>
+</html>

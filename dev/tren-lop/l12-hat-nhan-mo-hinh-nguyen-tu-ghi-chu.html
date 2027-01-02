@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hạt nhân và mô hình nguyên tử · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Hạt nhân và mô hình nguyên tử (L12 · Tập: Bài 21) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Tập in số bài theo SGK: <b>Bài 21</b>, bắt đầu ở <b>tr.1</b>; trang web cùng số bài — đọc to "Tập, trang 1" để học sinh lật đúng.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net). Không có mạng thì công thức hiện dạng ký hiệu đô-la thô — mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li>Cuối tiết làm <b>đề 1191 "Kiểm tra nhanh — Bài 21. Hạt nhân và mô hình nguyên tử"</b> (18 câu: 12 câu A–D + 6 câu Đúng/Sai, 15 phút, mục Lý thuyết id 138) trên điện thoại: màn 6d có mã QR (cao 62% màn) (đã giải mã lại, ra đúng <code>thachlab.id.vn/kiem-tra/lam/?id=1191&amp;item=138</code>) và số đề để gõ tay ở trang Quét mã. Hỏi trước lớp có đủ điện thoại + mạng không; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li><b>PhET "Tán xạ Rutherford"</b> (cần mạng, bản tiếng Việt): mở sẵn một tab trước giờ, để ở màn chọn. Ở Ghi chú 1 (màn 4a) chọn "Mẫu Nguyên tử bánh pudding" bấm nút đỏ Hạt Alpha, rồi sang "Mẫu Nguyên tử Rutherford" (mặc định 79 prôtôn) bắn lại. Bật vết đường đi để bàn cuối thấy hạt bật ngược.</li>
+  <li><b>Chiếu tivi 50 inch:</b> 30 màn chính, mỗi màn một ý; thêm 7 màn dự phòng (phím G). Chữ thường = 5,2% chiều cao màn; nhãn trong hình ≥ 0,7 chữ thường. Mở toàn màn hình (F11 hoặc ⌃⌘F). Trước giờ ngồi thử ở bàn cuối: màn nào không đọc được thì ghi lại.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ cần ghi; bên trái là tên hàng y như trong Tập, góc phải là trang và số Ghi chú. Đọc to: "ghi vào hàng Kết quả…".</li>
+  <li><b>Clip "Bắn hạt alpha vào lá vàng"</b> (màn 4b, dự phòng: bấm G mới hiện, cần mạng) trùng ý PhET; chỉ chiếu khi lớp không mở được PhET. Video gần vuông, có giọng đọc và phụ đề dưới hình: <b>mở tiếng tivi</b>. Chạy từ đầu đến 60,8 s, tự dừng 3 lần + dừng cuối: ① 15,5 s alpha va êlectron → đoán A–D (C); ② 40,5 s góc 150° chỉ 33 chớp (số đo cho sẵn: 10 000 hạt → 1 hạt lệch quá 90°) → "cái gì đẩy?"; ③ 54,2 s hạt nhân đẩy alpha → "Thomson đẩy ngược được không?"; dừng cuối: bảng xa/gần/rất sát. Enter phát tiếp, ↺ xem lại đoạn. Trước giờ tới màn bấm ▶ rồi ↺ để máy tải sẵn.</li>
+  <li>Hai clip khác của bài (bắn bi mù tìm vật chắn, đếm lớp nguyên tử lá nhôm) không chiếu trên lớp: học sinh xem trên web (mục lý thuyết) khi ôn.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu.</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+  <li>Bảy câu Kiểm tra nhanh in ngay dưới phần mà nó hỏi: chiếu xong phần nào, học sinh khoanh câu của phần đó trước khi mở đáp án, mở xong tự sửa. Câu 5, 6 đứng sau Ghi chú 3 nhưng hỏi lại ý của Ghi chú 2 (nhớ lại sau vài phút).</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời và đúng mạch của Tập in; bản 28/12/2026</small></h2>
+<table>
+<thead><tr><th>Sau phần</th><th>Màn</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>Ghi chú 1</td><td>m4e</td><td>Câu 1 (tr.2): <b>C</b></td></tr>
+<tr><td>Ghi chú 1</td><td>m4f</td><td>Câu 2 (tr.2): <b>B</b></td></tr>
+<tr><td>Ghi chú 2</td><td>m2c</td><td>Câu 3 (tr.3): <b>C</b></td></tr>
+<tr><td>Ghi chú 3</td><td>m3c</td><td>Câu 4 (tr.3): <b>A</b></td></tr>
+<tr><td>Ghi chú 3</td><td>m2e</td><td>Câu 5 (tr.3): <b>A</b></td></tr>
+<tr><td>Ghi chú 3</td><td>m5f</td><td>Câu 6 (tr.4): <b>C</b></td></tr>
+<tr><td>Ghi chú 4</td><td>m5c</td><td>Câu 7 (tr.4): <b>B</b></td></tr>
+</tbody>
+</table>
+
+<h2>Đi theo Tập, Bài 21 <small>bốn phần Ghi chú: tr.1 → tr.4</small></h2>
+<table>
+<thead><tr><th>Phần</th><th>Phút</th><th>Trang</th><th>Ghi trên lớp</th></tr></thead>
+<tbody>
+<tr><td>Dự đoán</td><td>0–2</td><td>tr.1</td><td>khoanh A, B hoặc C; viết lí do</td></tr>
+<tr><td>1. Thí nghiệm tán xạ hạt alpha</td><td>2–12</td><td>tr.1–2</td><td>Kết quả, Rút ra, Mô hình Rutherford (Cách làm in sẵn); khoanh Câu 1, 2</td></tr>
+<tr><td>2. Cấu tạo hạt nhân, kí hiệu</td><td>12–17</td><td>tr.2–3</td><td>Cấu tạo, Lực hạt nhân, Kí hiệu, Ví dụ; khoanh Câu 3</td></tr>
+<tr><td>3. Đồng vị</td><td>17–22</td><td>tr.3–4</td><td>Khái niệm mới, bảng Đồng vị của hiđrô, Nhận xét; khoanh Câu 4, 5, 6</td></tr>
+<tr><td>4. Bán kính hạt nhân, đơn vị u</td><td>22–26</td><td>tr.4</td><td>Công thức, Đơn vị u, Ví dụ; khoanh Câu 7</td></tr>
+<tr><td>Bài tổng hợp (nhãn mẫu nhôm)</td><td>26–29</td><td>Bài tập mẫu</td><td>khoanh Đúng/Sai bốn ý</td></tr>
+<tr><td>Trả bài + đề 1191</td><td>29–30, đề 30–45</td><td>tr.3–4</td><td>nói miệng, tự sửa Ghi chú 3, 4</td></tr>
+</tbody>
+</table>
+<p class="nho">Tên phần và tên hàng trên màn chép y Tập: nói "ghi vào hàng Nhận xét" là học sinh tìm thấy ngay. Các trang sau tr.4 gọi bằng tên (Đề BTVN, Bài tập mẫu), không gọi số trang. Nhịp rất sát, mỗi màn ghi khoảng 1 phút: chậm 2 phút ở Ghi chú 3 thì chuyển Bài tổng hợp về nhà.</p>
+
+<h2>Dự đoán <small>phút 0–2 · tr.1</small></h2>
+<ul>
+  <li>Gợi mở: "Năm 1904 Thomson nói nguyên tử là quả cầu điện dương đặc, êlectron cắm rải rác như nho khô trong bánh. Rutherford kiểm bằng cách bắn hạt alpha (điện $+2e$) vào lá vàng mỏng." Chỉ hình: nguồn, lá vàng, máy dò quay quanh để đếm hạt ở mỗi góc $\varphi$.</li>
+  <li>Màn 1 không có ô đáp án: khoanh vào Tập, viết một dòng "Vì sao" cạnh chữ "Dự đoán:". Ghi tỉ lệ biểu quyết lên góc bảng, nói "xem thí nghiệm xong sẽ đối chiếu".</li>
+  <li>Câu hỏi về <b>sẽ thấy gì</b>, không hỏi thẳng "nguyên tử là gì", để không trùng câu trả lời thuộc lòng từ Hoá 10. Hình trên màn chỉ có bố trí thí nghiệm, không lộ kết quả.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A (như Thomson dự đoán) — hỏi "nếu có hạt bật ngược thì Thomson sai ở đâu?". Chọn C (vàng đặc) — hỏi "đặc kín thì hạt alpha có xuyên qua lá vàng được không?" (để mở, chưa chốt; đáp án B).</div>
+
+<h2>Ghi chú 1 · Thí nghiệm tán xạ hạt alpha <small>phút 2–12 · tr.1, Câu 1, 2 ở tr.2</small></h2>
+<ul>
+  <li>Màn 4a, PhET 3 phút: Thomson trước (mọi hạt gần thẳng), Rutherford sau (sát hạt nhân lệch mạnh, có hạt bật ngược). Mở "kết quả" sau khi lớp đã nói. Câu "êlectron nhẹ hơn alpha &gt;7 000 lần" là căn cứ để loại C ở Câu 1, nhấn rõ. Hàng "Cách làm" in sẵn trong Tập: đọc to, không chép.</li>
+  <li>Màn 6c "Đối chiếu dự đoán": mở đáp án B; lớp viết đáp án đúng ở dòng Dự đoán.</li>
+  <li>Màn g1a hàng Kết quả, g1b hàng Rút ra. Màn 4c hình ba mô hình chỉ nhìn, không ghi: chỉ vào hình giữa. Màn g1c hàng Mô hình Rutherford.</li>
+  <li>Bohr không có hàng ghi trong Tập nhưng đề 1191 hỏi (câu 13a, 16): nói một câu ở màn 4c "êlectron chỉ ở quỹ đạo có năng lượng xác định". Bảng ba mô hình (màn 4d) là màn dự phòng.</li>
+  <li>Màn 4e Câu 1 (phát biểu <u>sai</u>: C, do êlectron), màn 4f Câu 2 (B).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ alpha lệch do va êlectron (Câu 1 C, đề 1191 câu 13); nghĩ thí nghiệm lá vàng chứng minh quỹ đạo dừng (là Bohr bổ sung).</div>
+
+<h2>Ghi chú 2 · Cấu tạo hạt nhân, kí hiệu <small>phút 12–17 · tr.2, Ví dụ và Câu 3 ở tr.3</small></h2>
+<ul>
+  <li>Màn g2a hàng Cấu tạo: "đã biết có hạt nhân nhỏ, dương, nặng; nó gồm gì?". Dòng "nguyên tử trung hoà: số êlectron bằng số prôtôn" được hỏi ở đề 1191 câu 14 và dùng ngay trong Ví dụ.</li>
+  <li>Màn g2b hàng Lực hạt nhân: hỏi trước khi chiếu "các prôtôn cùng dấu đẩy nhau rất mạnh, sao hạt nhân không vỡ?".</li>
+  <li>Màn 2b hàng Kí hiệu: "trên là tổng, dưới là prôtôn". Màn g2v Ví dụ kali-40: lật sang tr.3, lớp tự làm 30 giây rồi mở từng dòng (19; 21; 19).</li>
+  <li>Màn 2c Câu 3 (${}^{65}_{29}\mathrm{Cu}$).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đọc ngược hai chỉ số (65 prôtôn); lấy $Z$ làm số nuclôn; nghĩ lực hạt nhân "ra xa thành lực đẩy" (Câu 5 C).</div>
+
+<h2>Ghi chú 3 · Đồng vị <small>phút 17–22 · tr.3, Câu 6 ở tr.4</small></h2>
+<ul>
+  <li>Màn 3a: hình ba đồng vị hiđrô. Lớp nói giống, khác rồi mới mở. "Vì sao cùng tính chất hoá học?" → cùng $Z$ nên cùng số êlectron ở vỏ (đề 1191 câu 4 hỏi đúng ý này).</li>
+  <li>Màn g3a hàng Khái niệm mới. Màn g3b bảng Đồng vị của hiđrô + hàng Nhận xét: bảng trong Tập để trống, chép cả bốn cột.</li>
+  <li>Màn 3c Câu 4; màn 2e Câu 5 (nhớ lại lực hạt nhân); màn 5f Câu 6 (đổi số của Câu 3; lật sang tr.4).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn cặp cùng số khối (B, C) hoặc cùng số nơtron (D). Điều kiện duy nhất cần kiểm: chỉ số dưới $Z$.</div>
+
+<h2>Ghi chú 4 · Bán kính hạt nhân, đơn vị u <small>phút 22–26 · tr.4</small></h2>
+<ul>
+  <li>Màn g4a hàng Công thức, g4u hàng Đơn vị u. Màn g4v Ví dụ $A=216$: nhắc bấm căn bậc ba, $216^{1/3}=6$.</li>
+  <li>Hỏi miệng "A gấp 27 lần thì R gấp mấy?" → 3 (đề 1191 câu 7 hỏi A gấp 8 → R gấp 2). Màn 5a (dự phòng) chiếu câu này.</li>
+  <li>Màn 5c Câu 7 ($M/N_A$).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> $R$ tỉ lệ thuận với $A$ (gấp 27 lần); nhân $M\cdot N_A$; viết 27 u thay cho 26,98 u.</div>
+
+<h2>Bài tổng hợp, trả bài, đề 1191 <small>phút 26–30 · 30–45 làm đề</small></h2>
+<ul>
+  <li>Màn 5d: mở phần Bài tập mẫu, "Bài tổng hợp: đọc nhãn mẫu kim loại"; lớp khoanh Đúng/Sai 1 phút. Màn 5e: a) làm mẫu; b) lớp tính 30 giây ($27^{1/3}=3$); c) sai vì đơn vị: $4{,}48\cdot10^{-23}$ là gam, không phải kilôgam; d) thiếu giờ thì về nhà.</li>
+  <li>Màn 6b trả bài miệng Ghi chú 3 và 4: hai nhóm đề 1191 hỏi nhiều nhất.</li>
+  <li>Màn 6d mã QR: làm đề 1191 trong 15 phút. Rồi đọc màn "Về nhà theo Tập, Bài 21".</li>
+</ul>
+<div class="sai"><b>Đề 1191 so với phần học trên lớp:</b>
+<ul>
+  <li>Đã dạy trực tiếp: câu 13, 16 ở Ghi chú 1 (13a, 16 chỉ nhờ câu nói về Bohr ở màn 4c); câu 1, 3, 14 ở Ghi chú 2; câu 2, 4, 5, 15 ở Ghi chú 3; câu 6, 8, 9, 10, 11 ở Ghi chú 4 và Bài tổng hợp. Câu 5 (C-12/C-14) trùng dòng 1 bảng màn 3b, nay là màn dự phòng.</li>
+  <li>Chuyển sang tình huống mới: câu 7 (A gấp 8 → R gấp 2).</li>
+  <li>Phần về nhà / chưa dạy: câu 12 (thể tích hạt nhân ∝ $A$); câu 18b ($m_n \gt m_p$) chỉ có ở bảng khối lượng trên web, Tập không có.</li>
+  <li>Hỏi lại đúng tình huống vừa chữa (đo "nhớ lại"): câu 17 (${}^{65}_{29}\mathrm{Cu}$ = Câu 3), câu 18c (26,98 u, cùng nguyên tử nhôm của bài tổng hợp).</li>
+</ul></div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu, số liệu khác mọi câu đã chữa · $N_A=6{,}022\cdot10^{23}$ mol$^{-1}$</small></h2>
+<ol>
+<li>Hạt nhân ${}^{56}_{26}\mathrm{Fe}$ có số nơtron là: A. $26$ · B. $30$ · C. $56$ · D. $82$</li>
+<li>Cặp nào là hai đồng vị? A. ${}^{24}_{12}\mathrm{Mg}$ và ${}^{24}_{11}\mathrm{Na}$ · B. ${}^{235}_{92}\mathrm{U}$ và ${}^{238}_{92}\mathrm{U}$ · C. ${}^{40}_{19}\mathrm{K}$ và ${}^{40}_{20}\mathrm{Ca}$ · D. ${}^{14}_{6}\mathrm{C}$ và ${}^{15}_{7}\mathrm{N}$</li>
+<li>Bán kính hạt nhân ${}^{64}_{30}\mathrm{Zn}$ ($R=1{,}2\cdot10^{-15}A^{1/3}$ m): A. $4{,}8\cdot10^{-15}$ m · B. $7{,}68\cdot10^{-14}$ m · C. $9{,}6\cdot10^{-15}$ m · D. $4{,}8\cdot10^{-10}$ m</li>
+<li>Hạt nhân X có số khối gấp 125 lần hạt nhân Y. Bán kính X gấp bán kính Y: A. $125$ lần · B. $25$ lần · C. $5$ lần · D. $11{,}2$ lần</li>
+<li>Natri có $M=22{,}99$ g/mol. Khối lượng một nguyên tử natri: A. $3{,}82\cdot10^{-26}$ kg · B. $3{,}82\cdot10^{-23}$ kg · C. $1{,}38\cdot10^{25}$ kg · D. $2{,}62\cdot10^{22}$ kg</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>B</td><td>$N=56-26=30$</td><td>A: lấy $Z$ · C: lấy $A$ · D: cộng $A+Z$</td></tr>
+<tr><td>2</td><td>B</td><td>cùng $Z=92$, $N$ là 143 và 146</td><td>A, C: chỉ cùng số khối · D: chỉ cùng 8 nơtron</td></tr>
+<tr><td>3</td><td>A</td><td>$64^{1/3}=4$ → $R=4{,}8\cdot10^{-15}$ m</td><td>B: quên mũ $1/3$ · C: lấy căn bậc hai · D: nhầm cỡ nguyên tử</td></tr>
+<tr><td>4</td><td>C</td><td>$125^{1/3}=5$</td><td>A: $R\propto A$ · B: $A^{2/3}$ · D: căn bậc hai</td></tr>
+<tr><td>5</td><td>A</td><td>$22{,}99/6{,}022\cdot10^{23}=3{,}82\cdot10^{-23}$ g $=3{,}82\cdot10^{-26}$ kg</td><td>B: quên đổi g → kg · C: nhân $M\cdot N_A$ · D: lấy $N_A/M$</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: bỏ màn 4c; bỏ biểu quyết Câu 2 (đọc nhanh đáp án); Câu 6 về nhà; Bài tổng hợp chỉ chữa b), c). Không cắt giờ làm đề 1191.</li>
+  <li>Dư, bấm <b>G</b> để hiện 7 màn dự phòng (không in trong Tập): 4b clip lá vàng (thay PhET), 4d bảng ba mô hình, 2d hình đọc kí hiệu, 3b bảng ba cặp hạt nhân, 5a hạt nhân nhỏ cỡ nào, 5b đơn vị u · MeV · g/mol, 6a ba cái bẫy. Nếu còn giờ: PhET "Đồng vị và nguyên tử khối" (neon ghi 20,18 vì sao).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình ba mô hình (màn 4c) có đọc được không.</li>
+  <li>Tỉ lệ đúng lần đầu câu dự đoán và Câu 1 (alpha lệch do êlectron?) — so với câu 13 đề 1191.</li>
+  <li>Đề 1191: điểm trung bình lớp, câu sai nhiều nhất (dự kiến 7, 12, 18), số em chưa nộp kịp trong 15 phút.</li>
+  <li>Phần Ghi chú nào vượt mốc phút.</li>
+</ul>
+
+</body>
+</html>

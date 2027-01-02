@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Làm quen với Vật lí · ghi chú dạy</title>
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex-0.17.0/katex.min.css">
+<script defer src="/vendor/katex-0.17.0/katex.min.js"></script>
+<script defer src="/vendor/katex-0.17.0/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+/* token nền sáng của web (app/globals.css) */
+:root{--bg:#f5f7fa;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em;margin:1.4em 0 .3em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:400}
+ul{margin:.3em 0;padding-left:1.3em}
+li{margin:.15em 0}
+.k{font-weight:700;color:var(--accent)}
+.sai{background:var(--warn-bg);border-left:4px solid var(--warn);padding:.3em .7em;border-radius:0 8px 8px 0;margin:.4em 0}
+table{border-collapse:collapse;width:100%;margin:.4em 0}
+th,td{border:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.nho{color:var(--muted);font-size:.92em}
+@media print{body{max-width:none;font-size:12pt}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<h1>Làm quen với Vật lí (L10 Bài 1) — ghi chú dạy một tiết</h1>
+<p class="nho">Đi kèm màn chiếu <code>tren-lop.html</code> (cùng thư mục). Trang này không chiếu. Bản thử, chưa đăng lên web.</p>
+
+<h2>Chuẩn bị trước giờ</h2>
+<ul>
+  <li><b>Thí nghiệm giọt mực (Ghi chú 2):</b> hai cốc thuỷ tinh trong cùng cỡ, một cốc nước lạnh, một cốc nước nóng khoảng $60^\circ\text{C}$ (phích nước nóng pha nguội bớt — cẩn thận bỏng), lọ mực + ống nhỏ giọt. Đặt cốc trên tờ giấy trắng, trước camera hoặc ở bàn đầu để cả lớp thấy. Thử ở nhà: sau khoảng 1 phút, cốc nóng đã loang đều rõ.</li>
+  <li><b>Thí nghiệm sách – giấy rơi (Ghi chú 6):</b> một quyển sách bìa cứng, hai tờ giấy A4 (nhỏ hơn bìa sách một chút). Thả từ ngang tầm tay giơ cao, đứng trên bục để cả lớp thấy. Phần giấy vo + đếm khung hình xem bằng clip (Ghi chú 6).</li>
+  <li>Màn chiếu cần mạng để tải công thức (KaTeX từ cdn.jsdelivr.net). Không có mạng thì công thức hiện dạng ký hiệu đô-la thô — mở trước khi vào lớp để trình duyệt nhớ sẵn.</li>
+  <li>Cuối tiết làm <b>đề 1222 "Kiểm tra nhanh — Bài 1. Làm quen với Vật lí"</b> (20 câu, 15 phút, mục Lý thuyết id 81) trên điện thoại: màn QR (cao 62% màn để quét từ xa) (đã giải mã lại, ra đúng <code>thachlab.id.vn/kiem-tra/lam/?id=1222&amp;item=81</code>) và số đề để gõ tay ở trang Quét mã. Bài 1 là tiết đầu năm: kiểm tra trước lớp đã có tài khoản thachlab, có điện thoại + mạng; thiếu máy thì dùng phiếu giấy dự phòng cuối trang này.</li>
+  <li><b>Chiếu tivi 50 inch:</b> 31 màn chính và 5 màn dự phòng, mỗi màn một ý. Cỡ chữ tính theo chiều cao màn: chữ thường = 5,2% chiều cao (khoảng 3,2 cm trên tivi 50"). Mở toàn màn hình (F11 hoặc ⌃⌘F) — thanh địa chỉ ăn mất chiều cao làm chữ nhỏ lại. Trước giờ ngồi thử ở bàn cuối: màn nào không đọc được thì ghi lại để chỉnh.</li>
+  <li><b>Chữ gạch chân xanh</b> trên màn = đúng chữ để ghi vào dòng Ghi chú trong Tập; góc phải màn ghi trang và số Ghi chú. Đọc to: "chữ gạch chân là chữ ghi vào dòng Ghi chú…".</li>
+  <li><b>Clip sách và giấy rơi (Ghi chú 6, khoảng 2 phút, cần mạng)</b> là clip chính: lớp thả thật giấy phẳng và giấy trên sách (định tính), clip thêm phần giấy vo tròn và <b>đếm khung hình</b> (lớp không quay 60 hình/giây được). Clip nằm bên trái cao hết màn, cột phải hiện chữ to; <b>tự dừng 2 lần + lần cuối</b> (15,0 s · 30,5 s · 56,5 s): ① câu đoán A–D "giấy vo rơi thế nào" (biểu quyết miệng, không ghi Tập); ② bảng số khung 3 lần → "chậm hơn thật không?"; ③ "2,7 khung &gt; ±1: giả thuyết ① bác bỏ, ② ủng hộ". Giữa ② và ③ clip chiếu giấy phẳng đặt trên sách và vai trò của không khí. Clip dừng trước câu thử nghĩ cuối (ống hút hết không khí) — để ôn trên web. <b>Enter</b> (hoặc Space, bấm vào clip, nút ▶) = phát tiếp; nút ↺ xem lại đoạn vừa chiếu; lần dừng cuối Enter sang màn sau. Trước giờ tới màn clip bấm ▶ rồi ↺ để máy tải sẵn.</li>
+  <li><b>Kiểm tra nhanh in thẳng trên trang lý thuyết</b> (Tập không còn ô gom kết quả). Màn chiếu dùng đúng số Câu của Tập (bảng "Thứ tự chiếu các Câu"). Mỗi câu: biểu quyết xong, học sinh khoanh vào Tập rồi mới mở đáp án và tự sửa.</li>
+  <li>Điều khiển: → / PageDown sang màn sau, ← / PageUp quay lại, <b>Enter</b> mở ô kế tiếp trong màn đang chiếu (bút trình chiếu thường gửi PageDown/PageUp).</li>
+</ul>
+
+<h2>Cách biểu quyết (dùng cho mọi câu A/B/C/D)</h2>
+<ul>
+  <li>Đọc câu, cho 30 giây tự nghĩ, cả lớp giơ tay theo từng phương án. Đếm nhanh, nói to tỉ lệ.</li>
+  <li>Gọi hai em chọn khác nhau, mỗi em 30 giây thuyết phục bạn. Biểu quyết lại rồi mới bấm Mở.</li>
+  <li>Đáp án đúng chiếm &gt; 80% ngay lần đầu: bỏ qua bước thuyết phục, đi tiếp. &lt; 30%: giảng lại trước khi biểu quyết lần hai.</li>
+  <li>Tiết đầu năm: nói trước "giơ tay sai không bị trừ điểm, đoán sai rồi sửa mới là học" — lớp chưa quen biểu quyết.</li>
+</ul>
+
+<h2>Thứ tự chiếu các Câu <small>đúng số, đúng lời, đúng mạch của Tập in; bản 29/12/2026</small></h2>
+<table>
+<thead><tr><th>Sau phần</th><th>Phút</th><th>Câu trong Tập · đáp án</th></tr></thead>
+<tbody>
+<tr><td>Ghi chú 1</td><td>6–6,5</td><td>Câu 1 (tr.2): <b>A</b></td></tr>
+<tr><td>Ghi chú 3</td><td>12,5–13</td><td>Câu 2 (tr.3): <b>D</b></td></tr>
+<tr><td>Ghi chú 4</td><td>16,5–17</td><td>Câu 4 (tr.3): <b>D</b></td></tr>
+<tr><td>Ghi chú 5</td><td>21,5–23</td><td>Câu 3 (tr.4): <b>B</b> · Câu 5 (tr.4): <b>A</b> · Câu 7 (tr.5): <b>C</b></td></tr>
+<tr><td>Ghi chú 6</td><td>28–29</td><td>Câu 6 (tr.5): <b>B</b></td></tr>
+</tbody>
+</table>
+<p class="nho">Mỗi câu đứng ngay sau phần Ghi chú mà nó hỏi. Trên màn: 31 màn chính, 5 màn dự phòng, 1 màn về nhà.</p>
+
+<h2>Đi theo Tập bài 1</h2>
+<table>
+<thead><tr><th>Phần</th><th>Phút</th><th>Chỗ ghi trong Tập</th><th>Việc trên lớp</th></tr></thead>
+<tbody>
+<tr><td>Dự đoán ấm nước</td><td>0–2</td><td>tr.1 · Dự đoán</td><td>khoanh, viết một dòng "Vì sao?"</td></tr>
+<tr><td>1. Đối tượng nghiên cứu của vật lí</td><td>2–6,5</td><td>tr.1 · Ghi chú 1</td><td>hình → ghi → ví dụ xếp cấp độ → Câu 1 (tr.2)</td></tr>
+<tr><td>2. Giọt mực trong nước nóng và nước lạnh</td><td>6,5–9,5</td><td>tr.2 · Ghi chú 2</td><td>thí nghiệm giọt mực → ghi Kết quả, Rút ra</td></tr>
+<tr><td>3. Mục tiêu môn học và vai trò của vật lí</td><td>9,5–13</td><td>tr.2 · Ghi chú 3</td><td>ghi mục tiêu, vai trò, bảng lĩnh vực → Câu 2 (tr.3)</td></tr>
+<tr><td>4. Hai phương pháp nghiên cứu</td><td>13–17</td><td>tr.3 · Ghi chú 4</td><td>ghi bảng, Lưu ý → ví dụ hai việc → Câu 4 (tr.3)</td></tr>
+<tr><td>5. Quy trình nghiên cứu</td><td>17–23</td><td>tr.4 · Ghi chú 5</td><td>hình 5 bước → ghi → ví dụ ly nước đá → Câu 3, 5 (tr.4), Câu 7 (tr.5)</td></tr>
+<tr><td>6. Sách và giấy rơi</td><td>23–29</td><td>tr.5 · Ghi chú 6</td><td>thả thật → clip → ghi → Câu 6 (tr.5)</td></tr>
+<tr><td>Khép bài, đề 1222</td><td>29–30, đề 30–45</td><td>tr.1 · Dự đoán</td><td>ghi đáp án đúng, đọc lại Mục tiêu</td></tr>
+</tbody>
+</table>
+<p class="nho">Tên phần và tên hàng (Khái niệm mới, Đặc điểm, Công thức, Lưu ý, Ví dụ…) trên màn trùng với Tập: đọc tên hàng rồi mới cho ghi. Ví dụ in sẵn đề, lớp làm vào chỗ trống trước khi mở lời giải. Màn dự phòng (phím G) không có chỗ ghi trong Tập, dùng khi dư giờ.</p>
+
+<h2>Dự đoán ấm nước <small>phút 0–2 · tr.1 · Dự đoán</small></h2>
+<ul>
+  <li><span class="k">Gợi mở:</span> "Ở nhà đun nước, nghe nắp ấm kêu lách cách. Cái gì làm nắp ấm rung?"</li>
+  <li>Màn không có ô đáp án: ghi tỉ lệ biểu quyết lên góc bảng, nói "cuối giờ quay lại câu này".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> chọn A (chỉ cái nhìn thấy mới là vật lí); chọn D (đun nước là "hoá": hỏi lại "nước sôi xong có thành chất khác không?"); chọn B (bỏ phần thấy được).</div>
+
+<h2>1. Đối tượng nghiên cứu của vật lí <small>phút 2–6,5 · tr.1 · Ghi chú 1</small></h2>
+<ul>
+  <li>Hình các đối tượng: hỏi "ranh giới vi mô – vĩ mô nằm giữa hai đối tượng nào?" (giữa phân tử nước và hạt cát), rồi mới sang màn ghi.</li>
+  <li>Ví dụ (hạt bụi, êlectron, con tàu, phân tử muối): lớp viết 30 giây rồi mở. Sau đó Câu 1.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> xếp hạt bụi, hạt cát vào vi mô ("rất nhỏ"). Tiêu chí là mắt thường có thấy không. Câu 1 chọn C (vũ trụ "quá lớn").</div>
+
+<h2>2. Giọt mực trong nước nóng và nước lạnh <small>phút 6,5–9,5 · tr.2 · Ghi chú 2</small></h2>
+<ul>
+  <li>Nhỏ mực vào hai cốc cùng lúc, lớp giơ tay lạnh / nóng / như nhau trong lúc chờ khoảng 1 phút. Bấm "Làm thật rồi mới mở".</li>
+  <li>Hỏi "mực loang là thứ mắt thấy, cái gì gây ra nó?" rồi sang màn ghi.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> viết "mực chuyển động nhanh" thay vì "phân tử nước chuyển động nhanh".</div>
+
+<h2>3. Mục tiêu môn học và vai trò của vật lí <small>phút 9,5–13 · tr.2 · Ghi chú 3</small></h2>
+<ul>
+  <li>Hai màn Khái niệm mới (mục tiêu, vai trò) rồi bảng Lĩnh vực – Ứng dụng: lớp nêu mỗi ô một ví dụ, mở bảng, ghi. Ví dụ khác đúng vẫn nhận.</li>
+  <li>Lưu ý "dùng sai gây hại": gọi một học sinh nêu ví dụ (ô nhiễm, bom nguyên tử).</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ ứng dụng vật lí luôn có lợi, hoặc vật lí chỉ phục vụ kĩ thuật.</div>
+
+<h2>4. Hai phương pháp nghiên cứu <small>phút 13–17 · tr.3 · Ghi chú 4</small></h2>
+<ul>
+  <li>Phần này dày nhất (4 phút): chiếu xong mới cho chép, đọc to từng dòng. Chốt "hai phương pháp <b>bổ sung nhau</b>".</li>
+  <li>Ví dụ: đo bằng video là thực nghiệm; tính trước bằng công thức là mô hình toán học. Chưa giải thích công thức, "học kĩ ở bài Sự rơi tự do".</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> gọi việc tính bằng công thức là thực nghiệm vì "có số".</div>
+
+<h2>5. Quy trình nghiên cứu <small>phút 17–23 · tr.4 · Ghi chú 5</small></h2>
+<ul>
+  <li>Hình năm bước: hỏi "không khớp thì quay về bước nào?" (bước 3), chỉ mũi tên quay lại. Mẹo <b>Thấy – Hỏi – Đoán – Thử – Chốt</b>.</li>
+  <li>Ví dụ ly nước đá: mở lần lượt vấn đề, giả thuyết, cách kiểm tra. Giả thuyết khác (nước thấm qua thành ly) vẫn nhận nếu nêu được cách thử.</li>
+  <li>Câu 3: suy luận ở bước 1 chỉ dẫn tới câu <b>hỏi</b>; đoán nguyên nhân để đem đi kiểm tra mới là giả thuyết.</li>
+  <li>Câu 5: bác bỏ giả thuyết cũng là kết quả. Câu 7: dùng lại ly nước đá ở ví dụ; nếu nước thấm qua thành ly thì phòng khô vẫn phải có giọt.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> đảo "giả thuyết" lên trước "vấn đề"; Câu 3 chọn A (thấy chữ "Lan thấy") hoặc D (câu nói nghe như kết luận, nhưng "Chắc do" là đoán).</div>
+
+<h2>6. Sách và giấy rơi <small>phút 23–29 · tr.5 · Ghi chú 6</small></h2>
+<ul>
+  <li>Hỏi "nếu Lan đúng, giấy đặt trên sách rơi thế nào?" rồi mới thả: sách + giấy phẳng, sau đó giấy đặt trên sách.</li>
+  <li><span class="k">Clip:</span> lần dừng ①: biểu quyết giấy vo (đáp án B). Lần dừng ②: đọc số khung (38 · 38 · 39 và 41 · 41 · 41). Lần dừng ③: so 2,7 khung với ±1.</li>
+  <li>Màn ghi Kết quả: số khung là số liệu minh hoạ, nói rõ với lớp. Màn sau ghi Nhận xét, Rút ra. Rồi Câu 6.</li>
+</ul>
+<div class="sai"><b>Học sinh hay mắc:</b> nghĩ giấy rơi chậm vì nhẹ: giấy trên sách và giấy vo phản bác; Câu 6 chọn C ("chỉ chênh vài khung") hoặc A (lần 39 "đo hỏng").</div>
+
+<h2>Khép bài, đề 1222 <small>phút 29–30, đề 30–45 · tr.1 · Dự đoán</small></h2>
+<ul>
+  <li>Mở "C. cả hai…". Lớp lật tr.1 ghi đáp án đúng cạnh dòng Dự đoán. 20 giây đọc lại Mục tiêu.</li>
+  <li>Chiếu mã QR, cả lớp quét, làm đề 1222 trong 15 phút. Điểm xem trên web, Tập không có ô ghi điểm đề cuối tiết.</li>
+  <li>Chiếu màn "Về nhà theo Tập", lớp chụp lại; khung Đề BTVN ghi đề giao trên web (đề, số câu, hạn).</li>
+</ul>
+<div class="sai"><b>Đề 1222 so với phần học trên lớp:</b> câu 1, 2, 4 thuộc Ghi chú 1–2; câu 5, 6 Ghi chú 3; câu 7, 8 Ghi chú 4; câu 9, 10, 12 và 20 (ly nước đá) Ghi chú 5; câu 11, 15, 17, 18 Ghi chú 6. Câu 13, 14 (tính $g$, đơn vị $g$) nằm ở màn dự phòng "Đọc bảng, tính $g$"; câu 3 ở màn dự phòng Bẫy 1; câu 16, 19 cùng ý với Câu 4, 5 của Tập. Lớp chưa xem các màn này thì đừng coi câu sai là quên bài. Phần Đúng/Sai (câu 15–20) xem trên web trước giờ.</div>
+
+<h2>Phiếu giấy dự phòng (mất mạng / thiếu điện thoại) <small>5 câu, số liệu khác mọi câu đã chữa</small></h2>
+<ol>
+<li>Robot hút bụi đi đường dài $8$ m với tốc độ $0{,}25$ m/s. Mô hình coi robot chạy đều thì dự đoán thời gian là: A. $32$ s · B. $2$ s · C. $35$ s · D. $3{,}2$ s</li>
+<li>Quay video $50$ hình/giây; mỗi lần đếm có thể lệch $\pm1$ khung hình. Sai số thời gian của mỗi lần đếm là: A. $\pm0{,}02$ s · B. $\pm0{,}05$ s · C. $\pm0{,}5$ s · D. $\pm1$ s</li>
+<li>Cũng video $50$ hình/giây, sai số $\pm1$ khung. Sách: $30 \cdot 31 \cdot 31$ khung; quả bóng giấy: $31 \cdot 31 \cdot 32$ khung. Kết luận đúng: A. Bóng giấy rơi chậm hơn thật · B. Chưa kết luận được hai vật rơi khác nhau · C. Lần đo $30$ là đo hỏng · D. Sách rơi chậm hơn thật</li>
+<li>Thả vật từ độ cao $h=1{,}8$ m, đo được thời gian rơi $t=0{,}60$ s. Tính $g=\dfrac{2h}{t^2}$: A. $10\ \text{m/s}^2$ · B. $6\ \text{m/s}^2$ · C. $2{,}5\ \text{m/s}^2$ · D. $0{,}4\ \text{m/s}^2$</li>
+<li>Bằng lí thuyết, thời gian rơi của vật thả từ độ cao $19{,}6$ m (lấy $g=9{,}8\ \text{m/s}^2$) là $t=\sqrt{\dfrac{2h}{g}}$ bằng: A. $2$ s · B. $4$ s · C. $1$ s · D. $0{,}5$ s</li>
+</ol>
+<table>
+<thead><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th><th>Phương án sai thường do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A</td><td>$t=s/v=8:0{,}25=32$ s</td><td>B: nhân $8\cdot0{,}25$ · C: lấy luôn số đo "thật" · D: chia nhầm $8:2{,}5$</td></tr>
+<tr><td>2</td><td>A</td><td>$1$ khung $=1/50=0{,}02$ s</td><td>B: lấy $1/20$ · C: nhầm $0{,}5$ · D: quên đổi khung ra giây</td></tr>
+<tr><td>3</td><td>B</td><td>TB sách $30{,}67$, bóng giấy $31{,}33$: chênh $0{,}67$ khung &lt; $\pm1$ khung → chưa kết luận được</td><td>A: thấy hai số khác nhau là khác thật (Bẫy 3) · C: coi lệch 1 khung là hỏng · D: đọc ngược</td></tr>
+<tr><td>4</td><td>A</td><td>$g=\dfrac{2\cdot1{,}8}{0{,}60^2}=\dfrac{3{,}6}{0{,}36}=10\ \text{m/s}^2$</td><td>B: quên bình phương $t$ · C: $h/(2t^2)$ · D: lộn ngược $2t^2/h$</td></tr>
+<tr><td>5</td><td>A</td><td>$t=\sqrt{2\cdot19{,}6/9{,}8}=\sqrt4=2$ s</td><td>B: quên lấy căn · C: $\sqrt{h/(2g)}$ · D: $\sqrt{g/(2h)}$</td></tr>
+</tbody>
+</table>
+
+<h2>Nếu thiếu giờ / dư giờ</h2>
+<ul>
+  <li>Thiếu: bảng Lĩnh vực chỉ đọc mỗi dòng một ví dụ; ví dụ hai phương pháp hỏi miệng; clip bỏ lần dừng ①; Câu 5, 7 về nhà làm nốt. Không cắt giờ làm đề 1222.</li>
+  <li>Dư: bấm G, chọn "Đọc bảng, tính $g$" (đề câu 13, 14), rồi Bẫy 1 (đề câu 3).</li>
+</ul>
+
+<h2>Sau buổi dạy — ghi lại để quyết có làm bài khác không</h2>
+<ul>
+  <li>Bàn cuối đọc được những màn nào; nhãn trong hình (các đối tượng, năm bước) có đọc được không; giọt mực có nhìn rõ từ cuối lớp không.</li>
+  <li>Tỉ lệ đúng lần đầu ở dự đoán ấm nước và Câu 3; câu 9, 10, 11, 20 của đề 1222. Ghi chú 4–5 có ghi kịp không.</li>
+  <li>Đề 1222: điểm trung bình lớp, câu sai nhiều nhất, số học sinh chưa nộp kịp hoặc chưa vào được tài khoản.</li>
+  <li>Phần nào vượt mốc phút (đoán trước: Ghi chú 6).</li>
+</ul>
+</body>
+</html>
